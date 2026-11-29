@@ -67,7 +67,7 @@ export function Sidebar({
         </ul>
         <div>
           {!isCollapsed && (
-            <p className="px-2.5 pb-1.5 text-[11px] font-medium uppercase tracking-wide text-stone-500">
+            <p className="px-2.5 pb-1.5 text-[11px] font-medium tracking-wide text-stone-500 uppercase">
               Workspace
             </p>
           )}
@@ -89,7 +89,7 @@ export function Sidebar({
         {!isCollapsed && counts.mine > 0 && (
           <Link
             href={`${base}/inbox?assignee=me`}
-            className="hover:bg-white/8 mb-2 block rounded-lg bg-white/5 px-3 py-2.5 text-[12.5px] transition-colors"
+            className="mb-2 block rounded-lg bg-white/5 px-3 py-2.5 text-[12.5px] transition-colors hover:bg-white/8"
           >
             <span className="tabular font-semibold text-white">{counts.mine}</span>{' '}
             <span className="text-stone-400">assigned to you</span>
@@ -151,7 +151,7 @@ function NavLink({
         />
       )}
       {isActive && !isCollapsed && (
-        <span className="bg-ember-500 absolute -left-2.5 bottom-2 top-2 w-[3px] rounded-r" />
+        <span className="bg-ember-500 absolute top-2 bottom-2 -left-2.5 w-[3px] rounded-r" />
       )}
       <Icon
         className={cn(
@@ -205,7 +205,7 @@ function WorkspaceSwitcher({
               <span className="block truncate text-[13.5px] font-semibold text-white">
                 {current.name}
               </span>
-              <span className="block text-[11px] capitalize text-stone-500">
+              <span className="block text-[11px] text-stone-500 capitalize">
                 {current.isDemo ? 'Demo' : current.plan} plan
               </span>
             </span>

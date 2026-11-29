@@ -128,7 +128,7 @@ export default async function CustomerPage({
               <CardTitle>Notes</CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-foreground/90 whitespace-pre-wrap text-[13.5px]">
+              <p className="text-foreground/90 text-[13.5px] whitespace-pre-wrap">
                 {customer.notes || <span className="text-muted-foreground">No notes yet.</span>}
               </p>
             </CardContent>

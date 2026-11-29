@@ -10,7 +10,7 @@ anything is sent.
 |        |                                                                                                                                                                                               |
 | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Stack  | Next.js 16 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 4 · Radix UI · Motion · Recharts · TanStack Table · Supabase (Postgres, Auth, RLS, Realtime) · Anthropic API · Stripe |
-| Tests  | 29 unit tests + 13 database-level RLS tests (Vitest), 16 end-to-end tests (Playwright, desktop + mobile)                                                                                      |
+| Tests  | 56 unit tests + 13 database-level RLS tests (Vitest), 16 end-to-end tests (Playwright, desktop + mobile)                                                                                      |
 | Status | Feature-complete v1, pre-launch. No users or revenue yet.                                                                                                                                     |
 
 ## Quick start (local)

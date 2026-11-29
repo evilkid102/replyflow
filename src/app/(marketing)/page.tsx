@@ -103,9 +103,9 @@ export default function LandingPage() {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 -top-40 h-[560px] bg-[radial-gradient(50%_60%_at_50%_0%,rgb(232_85_58/0.16),transparent_70%)]"
         />
-        <div className="relative mx-auto max-w-6xl px-6 pb-16 pt-20 text-center md:pt-28">
+        <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-16 text-center md:pt-28">
           <Reveal>
-            <p className="border-border bg-surface text-muted-foreground shadow-xs mx-auto inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12.5px]">
+            <p className="border-border bg-surface text-muted-foreground mx-auto inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12.5px] shadow-xs">
               <Sparkles className="text-ember-500 size-3.5" /> AI drafts, summaries and triage on
               every paid plan
             </p>
@@ -166,7 +166,7 @@ export default function LandingPage() {
         />
         <div className="relative mx-auto grid max-w-6xl gap-14 px-6 md:grid-cols-2 md:items-center">
           <Reveal onScroll>
-            <p className="text-ember-400 text-[13px] font-medium uppercase tracking-wide">
+            <p className="text-ember-400 text-[13px] font-medium tracking-wide uppercase">
               AI assistant
             </p>
             <h2 className="font-display mt-3 text-[40px] leading-tight text-white md:text-[50px]">

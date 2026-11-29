@@ -25,7 +25,7 @@ export function SettingsNav({ slug }: { slug: string }) {
             href={href}
             aria-current={isActive ? 'page' : undefined}
             className={cn(
-              'relative px-3 pb-2.5 pt-1 text-[13.5px] font-medium transition-colors',
+              'relative px-3 pt-1 pb-2.5 text-[13.5px] font-medium transition-colors',
               isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >

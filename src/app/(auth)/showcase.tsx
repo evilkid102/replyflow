@@ -24,7 +24,7 @@ export function AuthShowcase() {
   return (
     <aside aria-hidden className="bg-ink-950 relative hidden overflow-hidden lg:block">
       <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_20%,rgb(232_85_58/0.28),transparent_70%),radial-gradient(50%_40%_at_20%_90%,rgb(232_85_58/0.12),transparent_70%)]" />
-      <div className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgb(255_255_255)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255)_1px,transparent_1px)] [background-size:44px_44px]" />
+      <div className="absolute inset-0 [background-image:linear-gradient(rgb(255_255_255)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255)_1px,transparent_1px)] [background-size:44px_44px] opacity-[0.07]" />
       <div className="relative flex h-full flex-col justify-center px-14 xl:px-20">
         <p className="font-display text-[44px] leading-[1.05] text-white xl:text-[54px]">
           Support that feels <em className="text-ember-300">calm</em>,

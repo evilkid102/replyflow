@@ -180,7 +180,7 @@ export function HeroDemo() {
           type="button"
           tabIndex={-1}
           onClick={replay}
-          className="text-muted-foreground hover:text-foreground absolute -bottom-10 right-4 inline-flex items-center gap-1 text-[12.5px]"
+          className="text-muted-foreground hover:text-foreground absolute right-4 -bottom-10 inline-flex items-center gap-1 text-[12.5px]"
         >
           <RotateCcw className="size-3.5" /> Replay
         </button>

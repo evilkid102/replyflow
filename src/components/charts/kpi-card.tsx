@@ -57,7 +57,7 @@ export function KpiCard({
         )}
       </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-[26px] font-semibold leading-none tracking-tight">
+        <span className="text-[26px] leading-none font-semibold tracking-tight">
           {value === null ? (
             <span className="text-muted-foreground">-</span>
           ) : (

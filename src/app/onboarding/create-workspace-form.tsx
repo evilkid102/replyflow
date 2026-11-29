@@ -45,7 +45,7 @@ export function CreateWorkspaceForm() {
         />
       </Field>
       <Field label="Workspace URL" htmlFor="slug" error={errors.slug?.message}>
-        <div className="border-border bg-surface-muted shadow-xs focus-within:border-ember-400 focus-within:ring-3 focus-within:ring-ember-400/20 flex items-center rounded-md border">
+        <div className="border-border bg-surface-muted focus-within:border-ember-400 focus-within:ring-ember-400/20 flex items-center rounded-md border shadow-xs focus-within:ring-3">
           <span className="text-muted-foreground pl-3 text-sm">replyflow.app/w/</span>
           <Input
             id="slug"

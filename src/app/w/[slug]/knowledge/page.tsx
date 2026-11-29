@@ -62,7 +62,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ slug
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <h2 className="text-[14.5px] font-semibold">{a.title}</h2>
-                    <p className="text-muted-foreground mt-1 line-clamp-3 whitespace-pre-wrap text-[13.5px]">
+                    <p className="text-muted-foreground mt-1 line-clamp-3 text-[13.5px] whitespace-pre-wrap">
                       {a.body}
                     </p>
                     <p className="text-muted-foreground mt-2 text-[12px]">

@@ -118,7 +118,7 @@ export function Composer({
   const willEmail = channel === 'email' && !isNote
 
   return (
-    <div className="border-border bg-surface border-t px-5 pb-4 pt-3">
+    <div className="border-border bg-surface border-t px-5 pt-3 pb-4">
       <div className="mx-auto max-w-3xl">
         <div className="mb-2 flex flex-wrap items-center gap-2">
           <Segmented
@@ -172,7 +172,7 @@ export function Composer({
 
         <div
           className={cn(
-            'shadow-xs focus-within:ring-3 rounded-lg border transition-colors',
+            'rounded-lg border shadow-xs transition-colors focus-within:ring-3',
             isNote
               ? 'border-amber-300 bg-amber-50/60 focus-within:ring-amber-400/20 dark:border-amber-800 dark:bg-amber-500/5'
               : 'border-border bg-surface focus-within:border-ember-400 focus-within:ring-ember-400/20',

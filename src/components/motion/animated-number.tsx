@@ -15,20 +15,15 @@ export function AnimatedNumber({ value, format = defaultFormat, className }: Ani
   const ref = useRef<HTMLSpanElement>(null)
   const isInView = useInView(ref, { once: true })
   const shouldReduce = useReducedMotion()
-  const [display, setDisplay] = useState(shouldReduce ? value : 0)
+  const [animated, setAnimated] = useState(0)
   const previous = useRef(0)
 
   useEffect(() => {
-    if (!isInView) return
-    if (shouldReduce) {
-      setDisplay(value)
-      previous.current = value
-      return
-    }
+    if (!isInView || shouldReduce) return
     const controls = animate(previous.current, value, {
       duration: DURATION.counter,
       ease: EASE_OUT,
-      onUpdate: setDisplay,
+      onUpdate: setAnimated,
     })
     previous.current = value
     return () => controls.stop()
@@ -36,7 +31,7 @@ export function AnimatedNumber({ value, format = defaultFormat, className }: Ani
 
   return (
     <span ref={ref} className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>
-      {format(display)}
+      {format(shouldReduce ? value : animated)}
     </span>
   )
 }

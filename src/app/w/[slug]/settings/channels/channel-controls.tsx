@@ -29,7 +29,7 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
           type="button"
           onClick={copy}
           aria-label={`Copy ${label}`}
-          className="absolute right-2 top-2 rounded-md p-1.5 text-stone-400 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute top-2 right-2 rounded-md p-1.5 text-stone-400 transition-colors hover:bg-white/10 hover:text-white"
         >
           {isCopied ? <Check className="size-4 text-emerald-400" /> : <Copy className="size-4" />}
         </button>

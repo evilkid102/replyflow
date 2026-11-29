@@ -113,7 +113,7 @@ export default async function ChannelsPage({ params }: { params: Promise<{ slug:
                 <Badge>Not connected</Badge>
               </div>
               <p className="text-muted-foreground mt-1 text-[12.5px]">{i.description}</p>
-              <p className="text-muted-foreground mt-3 text-[11.5px] font-medium uppercase tracking-wide">
+              <p className="text-muted-foreground mt-3 text-[11.5px] font-medium tracking-wide uppercase">
                 Requires
               </p>
               <ul className="text-muted-foreground mt-1 list-disc space-y-0.5 pl-4 text-[12.5px]">

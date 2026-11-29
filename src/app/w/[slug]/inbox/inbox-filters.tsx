@@ -42,9 +42,9 @@ export function InboxFilterBar({
   }, [query])
 
   return (
-    <div className="border-border space-y-2.5 border-b px-4 pb-3 pt-3" aria-busy={isPending}>
+    <div className="border-border space-y-2.5 border-b px-4 pt-3 pb-3" aria-busy={isPending}>
       <div className="relative">
-        <Search className="text-muted-foreground pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2" />
+        <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
         <Input
           type="search"
           value={query}
@@ -58,7 +58,7 @@ export function InboxFilterBar({
             type="button"
             onClick={() => setQuery('')}
             aria-label="Clear search"
-            className="text-muted-foreground hover:text-foreground absolute right-2 top-1/2 -translate-y-1/2"
+            className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2"
           >
             <X className="size-3.5" />
           </button>

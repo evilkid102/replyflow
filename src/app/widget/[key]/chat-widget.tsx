@@ -230,7 +230,7 @@ function Thread({
             >
               <p
                 className={cn(
-                  'max-w-[85%] whitespace-pre-wrap rounded-2xl px-3.5 py-2 text-[14px]',
+                  'max-w-[85%] rounded-2xl px-3.5 py-2 text-[14px] whitespace-pre-wrap',
                   m.author === 'customer'
                     ? 'bg-accent rounded-br-sm text-white'
                     : 'border-border bg-surface rounded-bl-sm border',

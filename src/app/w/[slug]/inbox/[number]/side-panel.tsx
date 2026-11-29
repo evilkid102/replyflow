@@ -126,7 +126,7 @@ export function SidePanel({ slug, conversation, aiMode }: SidePanelProps) {
 
       <section className="border-border border-b p-5">
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="text-muted-foreground flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide">
+          <h3 className="text-muted-foreground flex items-center gap-1.5 text-[12px] font-semibold tracking-wide uppercase">
             <Sparkles className="text-ember-500 size-3.5" /> Summary
           </h3>
           <Button
@@ -155,7 +155,7 @@ export function SidePanel({ slug, conversation, aiMode }: SidePanelProps) {
       </section>
 
       <section className="border-border border-b p-5">
-        <h3 className="text-muted-foreground mb-3 text-[12px] font-semibold uppercase tracking-wide">
+        <h3 className="text-muted-foreground mb-3 text-[12px] font-semibold tracking-wide uppercase">
           Triage
         </h3>
         <dl className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-2.5 text-[13px]">

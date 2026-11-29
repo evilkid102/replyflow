@@ -26,7 +26,7 @@ export function DialogContent({
       <DialogPrimitive.Content className={cn(panel, className)} {...props}>
         {children}
         <DialogPrimitive.Close
-          className="text-muted-foreground hover:bg-surface-muted hover:text-foreground absolute right-4 top-4 rounded-md p-1 transition-colors"
+          className="text-muted-foreground hover:bg-surface-muted hover:text-foreground absolute top-4 right-4 rounded-md p-1 transition-colors"
           aria-label="Close"
         >
           <X className="size-4" />

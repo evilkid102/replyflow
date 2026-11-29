@@ -76,14 +76,14 @@ export function Thread({
               className={cn('flex gap-3', !isCustomer && 'flex-row-reverse')}
             >
               <Avatar name={author} className="mt-5" />
-              <div className={cn('min-w-0 max-w-[78%]', !isCustomer && 'items-end text-right')}>
+              <div className={cn('max-w-[78%] min-w-0', !isCustomer && 'items-end text-right')}>
                 <p className="text-muted-foreground mb-1 text-[12px]">
                   <span className="text-foreground/80 font-medium">{author}</span> ·{' '}
                   {timeFormat.format(new Date(m.created_at))}
                 </p>
                 <div
                   className={cn(
-                    'whitespace-pre-wrap break-words rounded-xl px-4 py-2.5 text-left text-[14px] leading-relaxed',
+                    'rounded-xl px-4 py-2.5 text-left text-[14px] leading-relaxed break-words whitespace-pre-wrap',
                     isCustomer && 'border-border bg-surface shadow-card rounded-tl-sm border',
                     !isCustomer &&
                       !m.is_internal &&
@@ -93,7 +93,7 @@ export function Thread({
                   )}
                 >
                   {m.is_internal && (
-                    <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+                    <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold tracking-wide text-amber-700 uppercase dark:text-amber-300">
                       <Lock className="size-3" /> Internal note
                     </span>
                   )}

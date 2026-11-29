@@ -14,7 +14,7 @@ export default function MarketingLayout({ children }: { children: ReactNode }) {
     <div className="bg-background flex min-h-dvh flex-col">
       <a
         href="#content"
-        className="focus:bg-surface sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2"
+        className="focus:bg-surface sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:px-3 focus:py-2"
       >
         Skip to content
       </a>

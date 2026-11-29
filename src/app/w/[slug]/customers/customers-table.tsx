@@ -126,7 +126,7 @@ export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow
     <Card className="overflow-hidden">
       <div className="border-border flex items-center gap-3 border-b p-3">
         <div className="relative w-full max-w-xs">
-          <Search className="text-muted-foreground pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2" />
+          <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
           <Input
             value={filter}
             onChange={(e) => setFilter(e.target.value)}

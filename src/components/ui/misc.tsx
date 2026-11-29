@@ -62,7 +62,7 @@ export function Switch({ className, ...props }: ComponentProps<typeof SwitchPrim
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="shadow-xs block size-4 translate-x-0.5 rounded-full bg-white transition-transform duration-200 ease-[var(--ease-out-quint)] data-[state=checked]:translate-x-[18px]" />
+      <SwitchPrimitive.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow-xs transition-transform duration-200 ease-[var(--ease-out-quint)] data-[state=checked]:translate-x-[18px]" />
     </SwitchPrimitive.Root>
   )
 }
@@ -107,7 +107,7 @@ export function Segmented<T extends string>({
             {isActive && (
               <motion.span
                 layoutId={layoutId}
-                className="bg-surface shadow-xs absolute inset-0 rounded-md"
+                className="bg-surface absolute inset-0 rounded-md shadow-xs"
                 transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
               />
             )}

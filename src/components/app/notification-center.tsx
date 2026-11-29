@@ -58,7 +58,7 @@ export function NotificationCenter({ items, slug }: { items: NotificationItem[];
       >
         <Bell className="size-4" />
         {unread > 0 && (
-          <span className="bg-accent ring-surface absolute right-1.5 top-1.5 size-2 rounded-full ring-2" />
+          <span className="bg-accent ring-surface absolute top-1.5 right-1.5 size-2 rounded-full ring-2" />
         )}
       </PopoverTrigger>
       <PopoverContent className="w-80">

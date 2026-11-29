@@ -37,7 +37,7 @@ export function CommandMenu({ slug }: { slug: string }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="border-border bg-surface text-muted-foreground shadow-xs hover:border-border-strong hover:text-foreground flex h-8 items-center gap-2 rounded-md border px-2.5 text-[13px] transition-colors"
+        className="border-border bg-surface text-muted-foreground hover:border-border-strong hover:text-foreground flex h-8 items-center gap-2 rounded-md border px-2.5 text-[13px] shadow-xs transition-colors"
       >
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search or jump to…</span>
@@ -47,14 +47,14 @@ export function CommandMenu({ slug }: { slug: string }) {
       <DialogPrimitive.Root open={isOpen} onOpenChange={setIsOpen}>
         <DialogPrimitive.Portal>
           <DialogPrimitive.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[2px]" />
-          <DialogPrimitive.Content className="border-border bg-surface shadow-pop data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out fixed left-1/2 top-[18%] z-50 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border">
+          <DialogPrimitive.Content className="border-border bg-surface shadow-pop data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out fixed top-[18%] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border">
             <DialogPrimitive.Title className="sr-only">Command menu</DialogPrimitive.Title>
             <DialogPrimitive.Description className="sr-only">
               Search conversations or jump to a page
             </DialogPrimitive.Description>
             <Command
               loop
-              className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium"
+              className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium"
             >
               <div className="border-border flex items-center gap-2 border-b px-4">
                 <Search className="text-muted-foreground size-4" />
