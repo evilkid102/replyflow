@@ -43,6 +43,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(login)
   }
   if (isSignedIn && AUTH_PAGES.includes(pathname)) {
+    // A valid JWT can outlive its user (deleted/banned). Confirm with the auth server before
+    // redirecting away from /login, otherwise /login ↔ /onboarding would loop forever.
+    const { data: current } = await supabase.auth.getUser()
+    if (!current.user) return response
     const home = request.nextUrl.clone()
     home.pathname = '/onboarding'
     home.search = ''
