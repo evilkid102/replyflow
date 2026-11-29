@@ -11,7 +11,7 @@ interface KpiCardProps {
   label: string
   value: number | null
   /** Serializable format kind (functions can't cross the server→client boundary). */
-  kind?: 'number' | 'duration' | 'percent'
+  kind?: 'number' | 'decimal' | 'duration' | 'percent'
   /** Percent change vs previous period. */
   delta?: number | null
   /** Whether an increase is good (e.g. CSAT) or bad (e.g. response time). */
@@ -22,6 +22,7 @@ interface KpiCardProps {
 
 const FORMATTERS = {
   number: (n: number) => Math.round(n).toLocaleString('en-US'),
+  decimal: (n: number) => n.toFixed(1),
   duration: (n: number) => formatDuration(n),
   percent: (n: number) => `${Math.round(n)}%`,
 } as const

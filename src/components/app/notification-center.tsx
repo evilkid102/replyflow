@@ -2,8 +2,9 @@
 
 import { formatRelativeTime } from '@side-projects/shared-utils'
 import { Bell, BellOff } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/menu'
+import { useStoredValue } from '@/lib/hooks/use-stored-value'
 
 export interface NotificationItem {
   id: number
@@ -30,20 +31,20 @@ function describe(item: NotificationItem): string {
 
 /** Recent teammate activity from the audit log, with unread state stored per browser. */
 export function NotificationCenter({ items, slug }: { items: NotificationItem[]; slug: string }) {
-  const [lastSeen, setLastSeen] = useState<number | null>(null)
-  const key = `${SEEN_KEY}:${slug}`
-
-  useEffect(() => {
-    setLastSeen(Number(localStorage.getItem(key) ?? 0))
-  }, [key])
+  const [stored, setStored] = useStoredValue(`${SEEN_KEY}:${slug}`)
+  // While the panel is open, keep showing the pre-open unread markers so they don't vanish instantly.
+  const [shownSince, setShownSince] = useState<number | null>(null)
+  const lastSeen = shownSince ?? Number(stored ?? 0)
 
   const unread = lastSeen === null ? 0 : items.filter((i) => new Date(i.createdAt).getTime() > lastSeen).length
 
   function markSeen(open: boolean) {
-    if (!open) return
-    const now = Date.now()
-    localStorage.setItem(key, String(now))
-    setTimeout(() => setLastSeen(now), 1200)
+    if (open) {
+      setShownSince(lastSeen ?? 0)
+      setStored(String(Date.now()))
+    } else {
+      setShownSince(null)
+    }
   }
 
   return (

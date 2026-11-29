@@ -71,7 +71,7 @@ create table public.workspaces (
   name text not null check (char_length(name) between 2 and 80),
   slug text not null unique check (slug ~ '^[a-z0-9](?:[a-z0-9-]{1,46}[a-z0-9])$'),
   owner_id uuid not null references auth.users (id) on delete restrict,
-  plan public.plan_tier not null default 'free',
+  plan public.plan_tier not null default 'free' references public.plan_limits (plan),
   status public.workspace_status not null default 'active',
   is_demo boolean not null default false,
   -- Brand voice used by the AI assistant.

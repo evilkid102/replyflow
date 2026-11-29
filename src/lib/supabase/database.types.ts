@@ -267,7 +267,13 @@ isOneToOne: false
                     "ai_tone"?: string,"created_at"?: string,"id"?: string,"inbound_token"?: string,"is_demo"?: boolean,"name"?: string,"next_conversation_number"?: number,"owner_id"?: string,"plan"?: Database["public"]['Enums']["plan_tier"],"slug"?: string,"status"?: Database["public"]['Enums']["workspace_status"],"updated_at"?: string,"widget_key"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "workspaces_plan_fkey"
+      columns: ["plan"]
+isOneToOne: false
+      referencedRelation: "plan_limits"
+      referencedColumns: ["plan"]
+    }
                   ]
                 }
           }
@@ -333,6 +339,9 @@ isOneToOne: false
                            },
 "is_workspace_member":
 { Args: { "ws": string }; Returns: boolean
+                           },
+"rotate_inbound_token":
+{ Args: { "ws": string }; Returns: string
                            },
 "search_conversations":
 { Args: { "max_results"?: number,"q": string,"ws": string }; Returns: string[]

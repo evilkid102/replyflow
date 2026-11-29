@@ -3,7 +3,7 @@
 import { Check, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { useStoredValue } from '@/lib/hooks/use-stored-value'
 import { cn } from '@/lib/utils'
 
 interface Steps {
@@ -22,9 +22,9 @@ const STEP_COPY: Array<{ key: keyof Steps; title: string; body: string; path: st
 
 /** First-run guidance. Hides itself when complete or dismissed. */
 export function OnboardingChecklist({ slug, steps }: { slug: string; steps: Steps }) {
-  const key = `rf-checklist-dismissed:${slug}`
-  const [isDismissed, setIsDismissed] = useState(true)
-  useEffect(() => setIsDismissed(localStorage.getItem(key) === '1'), [key])
+  // Hidden on the server; animates in after hydration unless previously dismissed (no flash).
+  const [dismissed, setDismissed] = useStoredValue(`rf-checklist-dismissed:${slug}`, '1')
+  const isDismissed = dismissed === '1'
 
   const done = STEP_COPY.filter((s) => steps[s.key]).length
   const isVisible = !isDismissed && done < STEP_COPY.length
@@ -47,10 +47,7 @@ export function OnboardingChecklist({ slug, steps }: { slug: string; steps: Step
             <button
               type="button"
               aria-label="Dismiss getting started"
-              onClick={() => {
-                localStorage.setItem(key, '1')
-                setIsDismissed(true)
-              }}
+              onClick={() => setDismissed('1')}
               className="rounded-md p-1 text-muted-foreground hover:bg-surface-muted hover:text-foreground"
             >
               <X className="size-4" />

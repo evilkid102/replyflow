@@ -4,9 +4,10 @@ import { Menu as MenuIcon, Sparkles } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { TooltipProvider } from '@/components/ui/menu'
+import { useStoredValue } from '@/lib/hooks/use-stored-value'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from './breadcrumbs'
 import { CommandMenu } from './command-menu'
@@ -37,19 +38,18 @@ const COLLAPSE_KEY = 'rf-sidebar-collapsed'
 export function AppShell(props: AppShellProps) {
   const { workspace, children } = props
   const pathname = usePathname()
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useStoredValue(COLLAPSE_KEY)
+  const isCollapsed = collapsed === '1'
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-
-  useEffect(() => {
-    setIsCollapsed(localStorage.getItem(COLLAPSE_KEY) === '1')
-  }, [])
-  useEffect(() => setIsMobileOpen(false), [pathname])
+  // Close the mobile drawer on navigation (adjusting state during render, not in an effect).
+  const [lastPath, setLastPath] = useState(pathname)
+  if (lastPath !== pathname) {
+    setLastPath(pathname)
+    setIsMobileOpen(false)
+  }
 
   function toggleCollapsed() {
-    setIsCollapsed((v) => {
-      localStorage.setItem(COLLAPSE_KEY, v ? '0' : '1')
-      return !v
-    })
+    setCollapsed(isCollapsed ? '0' : '1')
   }
 
   const sidebar = (
