@@ -6,8 +6,22 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? ''
 const secretKey = process.env.SUPABASE_SECRET_KEY ?? ''
 
-/** Integration tests need a running Supabase (pnpm db:start) and .env.local. */
-export const hasDatabase = Boolean(url && publishableKey && secretKey)
+/** True only when credentials are configured *and* the local Supabase is actually up. */
+async function isReachable(): Promise<boolean> {
+  if (!url || !publishableKey || !secretKey) return false
+  try {
+    const res = await fetch(`${url}/auth/v1/health`, {
+      headers: { apikey: publishableKey },
+      signal: AbortSignal.timeout(2000),
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+/** Integration tests run against a live Supabase (pnpm db:start); otherwise they are skipped. */
+export const hasDatabase = await isReachable()
 
 export type Client = SupabaseClient<Database>
 
@@ -43,7 +57,7 @@ export async function createUser(name: string): Promise<TestUser> {
 }
 
 export async function createWorkspace(user: TestUser, name: string) {
-  const slug = `${name.toLowerCase()}-${randomUUID().slice(0, 6)}`
+  const slug = `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${randomUUID().slice(0, 6)}`
   const { data, error } = await user.client.rpc('create_workspace', { p_name: name, p_slug: slug })
   if (error) throw error
   return data
