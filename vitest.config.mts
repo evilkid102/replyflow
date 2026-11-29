@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
+import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -12,6 +13,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Loads .env / .env.local so integration tests can reach the local Supabase.
+    env: loadEnv('test', process.cwd(), ''),
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],

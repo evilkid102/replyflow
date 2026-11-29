@@ -1,7 +1,13 @@
 import type { ReactNode } from 'react'
 import { SettingsNav } from './settings-nav'
 
-export default async function SettingsLayout({ children, params }: { children: ReactNode; params: Promise<{ slug: string }> }) {
+export default async function SettingsLayout({
+  children,
+  params,
+}: {
+  children: ReactNode
+  params: Promise<{ slug: string }>
+}) {
   const { slug } = await params
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-8">

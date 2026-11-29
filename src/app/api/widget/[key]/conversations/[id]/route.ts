@@ -1,7 +1,12 @@
 import type { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { channelErrorResponse, json } from '@/lib/channels/http'
-import { addCustomerMessage, ChannelError, verifyToken, workspaceByWidgetKey } from '@/lib/channels/ingest'
+import {
+  addCustomerMessage,
+  ChannelError,
+  verifyToken,
+  workspaceByWidgetKey,
+} from '@/lib/channels/ingest'
 import { ipFromRequest, limiters } from '@/lib/rate-limit'
 import { createAdminClient } from '@/lib/supabase/admin'
 
@@ -17,7 +22,8 @@ type Admin = ReturnType<typeof createAdminClient>
 /** Loads a conversation only if the visitor token matches. Same 404 for missing and forbidden. */
 async function authorise(admin: Admin, key: string, id: string, token: string) {
   const workspace = await workspaceByWidgetKey(admin, key)
-  if (!z.string().uuid().safeParse(id).success) throw new ChannelError(404, 'Conversation not found.')
+  if (!z.string().uuid().safeParse(id).success)
+    throw new ChannelError(404, 'Conversation not found.')
   const { data } = await admin
     .from('conversations')
     .select('id, status, csat_score, visitor_token_hash')
@@ -25,12 +31,16 @@ async function authorise(admin: Admin, key: string, id: string, token: string) {
     .eq('workspace_id', workspace.id)
     .eq('channel', 'chat')
     .maybeSingle()
-  if (!data || !verifyToken(token, data.visitor_token_hash)) throw new ChannelError(404, 'Conversation not found.')
+  if (!data || !verifyToken(token, data.visitor_token_hash))
+    throw new ChannelError(404, 'Conversation not found.')
   return { workspace, conversation: data }
 }
 
 /** Public: the visitor polls their own thread. Internal notes and system messages are never exposed. */
-export async function GET(request: NextRequest, { params }: { params: Promise<{ key: string; id: string }> }) {
+export async function GET(
+  request: NextRequest,
+  { params }: { params: Promise<{ key: string; id: string }> },
+) {
   try {
     const { key, id } = await params
     const token = tokenSchema.parse(request.nextUrl.searchParams.get('token'))
@@ -47,7 +57,12 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return json({
       status: conversation.status,
       csatScore: conversation.csat_score,
-      messages: messages.map((m) => ({ id: m.id, author: m.author_type, body: m.body, createdAt: m.created_at })),
+      messages: messages.map((m) => ({
+        id: m.id,
+        author: m.author_type,
+        body: m.body,
+        createdAt: m.created_at,
+      })),
     })
   } catch (err) {
     return channelErrorResponse(err, 'widget.poll')
@@ -55,7 +70,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
 }
 
 /** Public: the visitor sends a follow-up message or a satisfaction rating. */
-export async function POST(request: NextRequest, { params }: { params: Promise<{ key: string; id: string }> }) {
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ key: string; id: string }> },
+) {
   try {
     if (!limiters.widget.check(`widget:${ipFromRequest(request)}`).allowed) {
       return json({ error: 'Too many messages. Please wait a minute.' }, 429)
@@ -67,8 +85,12 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
 
     if (body.message) await addCustomerMessage(admin, workspace.id, conversation.id, body.message)
     if (body.rating) {
-      if (conversation.status !== 'resolved') throw new ChannelError(409, 'You can rate the conversation once it’s resolved.')
-      const { error } = await admin.from('conversations').update({ csat_score: body.rating }).eq('id', conversation.id)
+      if (conversation.status !== 'resolved')
+        throw new ChannelError(409, 'You can rate the conversation once it’s resolved.')
+      const { error } = await admin
+        .from('conversations')
+        .update({ csat_score: body.rating })
+        .eq('id', conversation.id)
       if (error) throw error
     }
     return json({ ok: true })

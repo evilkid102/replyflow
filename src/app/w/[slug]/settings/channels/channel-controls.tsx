@@ -20,10 +20,17 @@ export function CodeBlock({ code, label }: { code: string; label: string }) {
   }
   return (
     <div>
-      <p className="mb-1.5 text-[12px] font-medium text-muted-foreground">{label}</p>
-      <div className="group relative rounded-lg border border-border bg-ink-950 text-stone-200">
-        <pre className="overflow-x-auto p-3.5 pr-12 font-mono text-[12.5px] leading-relaxed"><code>{code}</code></pre>
-        <button type="button" onClick={copy} aria-label={`Copy ${label}`} className="absolute top-2 right-2 rounded-md p-1.5 text-stone-400 transition-colors hover:bg-white/10 hover:text-white">
+      <p className="text-muted-foreground mb-1.5 text-[12px] font-medium">{label}</p>
+      <div className="border-border bg-ink-950 group relative rounded-lg border text-stone-200">
+        <pre className="overflow-x-auto p-3.5 pr-12 font-mono text-[12.5px] leading-relaxed">
+          <code>{code}</code>
+        </pre>
+        <button
+          type="button"
+          onClick={copy}
+          aria-label={`Copy ${label}`}
+          className="absolute right-2 top-2 rounded-md p-1.5 text-stone-400 transition-colors hover:bg-white/10 hover:text-white"
+        >
           {isCopied ? <Check className="size-4 text-emerald-400" /> : <Copy className="size-4" />}
         </button>
       </div>
@@ -35,7 +42,11 @@ export function RotateTokenButton({ slug }: { slug: string }) {
   const [isPending, startTransition] = useTransition()
   return (
     <ConfirmDialog
-      trigger={<Button size="sm" variant="secondary"><RefreshCw /> Rotate URL</Button>}
+      trigger={
+        <Button size="sm" variant="secondary">
+          <RefreshCw /> Rotate URL
+        </Button>
+      }
       title="Rotate the inbound email URL?"
       description="The current URL stops working immediately. Update your email provider with the new URL afterwards."
       confirmLabel="Rotate"

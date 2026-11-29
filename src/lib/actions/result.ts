@@ -48,7 +48,8 @@ export function toActionError(err: unknown, context: string): ActionResult<never
 }
 
 function fromPostgrest(err: PostgrestError, context: string): ActionResult<never> {
-  if (err.hint === 'upgrade_required') return fail('upgrade_required', capitalise(err.message) + '.')
+  if (err.hint === 'upgrade_required')
+    return fail('upgrade_required', capitalise(err.message) + '.')
   switch (err.code) {
     case '42501':
       return fail('forbidden', 'You do not have permission to do that.')
@@ -65,7 +66,9 @@ function fromPostgrest(err: PostgrestError, context: string): ActionResult<never
 }
 
 function isPostgrestError(err: unknown): err is PostgrestError {
-  return typeof err === 'object' && err !== null && 'code' in err && 'message' in err && 'details' in err
+  return (
+    typeof err === 'object' && err !== null && 'code' in err && 'message' in err && 'details' in err
+  )
 }
 
 function capitalise(s: string): string {

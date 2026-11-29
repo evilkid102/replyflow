@@ -1,7 +1,12 @@
 'use client'
 
 import { Check, ChevronDown } from 'lucide-react'
-import { DropdownMenu as Menu, Popover as PopoverPrimitive, Select as SelectPrimitive, Tooltip as TooltipPrimitive } from 'radix-ui'
+import {
+  DropdownMenu as Menu,
+  Popover as PopoverPrimitive,
+  Select as SelectPrimitive,
+  Tooltip as TooltipPrimitive,
+} from 'radix-ui'
 import type { ComponentProps, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 import { fieldBase } from './input'
@@ -16,10 +21,22 @@ export const DropdownMenu = Menu.Root
 export const DropdownMenuTrigger = Menu.Trigger
 export const DropdownMenuGroup = Menu.Group
 
-export function DropdownMenuContent({ className, sideOffset = 6, ...props }: ComponentProps<typeof Menu.Content>) {
+export function DropdownMenuContent({
+  className,
+  sideOffset = 6,
+  ...props
+}: ComponentProps<typeof Menu.Content>) {
   return (
     <Menu.Portal>
-      <Menu.Content sideOffset={sideOffset} className={cn(popSurface, 'origin-[var(--radix-dropdown-menu-content-transform-origin)]', className)} {...props} />
+      <Menu.Content
+        sideOffset={sideOffset}
+        className={cn(
+          popSurface,
+          'origin-[var(--radix-dropdown-menu-content-transform-origin)]',
+          className,
+        )}
+        {...props}
+      />
     </Menu.Portal>
   )
 }
@@ -31,31 +48,50 @@ export function DropdownMenuItem({
 }: ComponentProps<typeof Menu.Item> & { isDestructive?: boolean }) {
   return (
     <Menu.Item
-      className={cn(itemBase, isDestructive && 'text-red-600 data-[highlighted]:bg-red-50 dark:data-[highlighted]:bg-red-500/10 [&_svg]:text-red-500', className)}
+      className={cn(
+        itemBase,
+        isDestructive &&
+          'text-red-600 data-[highlighted]:bg-red-50 dark:data-[highlighted]:bg-red-500/10 [&_svg]:text-red-500',
+        className,
+      )}
       {...props}
     />
   )
 }
 
 export function DropdownMenuLabel({ className, ...props }: ComponentProps<typeof Menu.Label>) {
-  return <Menu.Label className={cn('px-2 py-1.5 text-[11.5px] font-medium text-muted-foreground', className)} {...props} />
+  return (
+    <Menu.Label
+      className={cn('text-muted-foreground px-2 py-1.5 text-[11.5px] font-medium', className)}
+      {...props}
+    />
+  )
 }
 
 export function DropdownMenuSeparator() {
-  return <Menu.Separator className="-mx-1 my-1 h-px bg-border" />
+  return <Menu.Separator className="bg-border -mx-1 my-1 h-px" />
 }
 
 // ─── Popover ────────────────────────────────────────────────────────────────
 export const Popover = PopoverPrimitive.Root
 export const PopoverTrigger = PopoverPrimitive.Trigger
 
-export function PopoverContent({ className, sideOffset = 6, align = 'end', ...props }: ComponentProps<typeof PopoverPrimitive.Content>) {
+export function PopoverContent({
+  className,
+  sideOffset = 6,
+  align = 'end',
+  ...props
+}: ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         sideOffset={sideOffset}
         align={align}
-        className={cn(popSurface, 'origin-[var(--radix-popover-content-transform-origin)] p-0', className)}
+        className={cn(
+          popSurface,
+          'origin-[var(--radix-popover-content-transform-origin)] p-0',
+          className,
+        )}
         {...props}
       />
     </PopoverPrimitive.Portal>
@@ -80,27 +116,45 @@ interface SelectProps {
   disabled?: boolean
 }
 
-export function Select({ value, onValueChange, options, placeholder, id, className, size = 'md', disabled, ...aria }: SelectProps) {
+export function Select({
+  value,
+  onValueChange,
+  options,
+  placeholder,
+  id,
+  className,
+  size = 'md',
+  disabled,
+  ...aria
+}: SelectProps) {
   return (
     <SelectPrimitive.Root value={value} onValueChange={onValueChange} disabled={disabled}>
       <SelectPrimitive.Trigger
         id={id}
         aria-label={aria['aria-label']}
-        className={cn(fieldBase, 'flex items-center justify-between gap-2 text-left', size === 'sm' ? 'h-8 text-[13px]' : 'h-9', className)}
+        className={cn(
+          fieldBase,
+          'flex items-center justify-between gap-2 text-left',
+          size === 'sm' ? 'h-8 text-[13px]' : 'h-9',
+          className,
+        )}
       >
         {/* Render the label ourselves: Radix only knows item text once the content has mounted. */}
         <SelectPrimitive.Value placeholder={placeholder}>
           <span className="truncate">{options.find((o) => o.value === value)?.label}</span>
         </SelectPrimitive.Value>
         <SelectPrimitive.Icon>
-          <ChevronDown className="size-4 text-muted-foreground" />
+          <ChevronDown className="text-muted-foreground size-4" />
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Content
           position="popper"
           sideOffset={6}
-          className={cn(popSurface, 'max-h-72 w-[var(--radix-select-trigger-width)] origin-[var(--radix-select-content-transform-origin)]')}
+          className={cn(
+            popSurface,
+            'max-h-72 w-[var(--radix-select-trigger-width)] origin-[var(--radix-select-content-transform-origin)]',
+          )}
         >
           <SelectPrimitive.Viewport>
             {options.map((o) => (
@@ -121,7 +175,15 @@ export function Select({ value, onValueChange, options, placeholder, id, classNa
 // ─── Tooltip ────────────────────────────────────────────────────────────────
 export const TooltipProvider = TooltipPrimitive.Provider
 
-export function Tooltip({ content, children, side = 'top' }: { content: ReactNode; children: ReactNode; side?: 'top' | 'right' | 'bottom' | 'left' }) {
+export function Tooltip({
+  content,
+  children,
+  side = 'top',
+}: {
+  content: ReactNode
+  children: ReactNode
+  side?: 'top' | 'right' | 'bottom' | 'left'
+}) {
   return (
     <TooltipPrimitive.Root>
       <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
@@ -129,7 +191,7 @@ export function Tooltip({ content, children, side = 'top' }: { content: ReactNod
         <TooltipPrimitive.Content
           side={side}
           sideOffset={6}
-          className="z-50 rounded-md bg-ink-900 px-2 py-1 text-[12px] font-medium text-stone-100 shadow-pop data-[state=delayed-open]:animate-pop-in data-[state=closed]:animate-pop-out dark:bg-stone-100 dark:text-stone-900"
+          className="bg-ink-900 shadow-pop data-[state=delayed-open]:animate-pop-in data-[state=closed]:animate-pop-out z-50 rounded-md px-2 py-1 text-[12px] font-medium text-stone-100 dark:bg-stone-100 dark:text-stone-900"
         >
           {content}
         </TooltipPrimitive.Content>

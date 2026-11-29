@@ -24,7 +24,8 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       channel: 'chat',
       email: values.email,
       name: values.name,
-      subject: firstLine.length > SUBJECT_MAX ? `${firstLine.slice(0, SUBJECT_MAX - 1)}…` : firstLine,
+      subject:
+        firstLine.length > SUBJECT_MAX ? `${firstLine.slice(0, SUBJECT_MAX - 1)}…` : firstLine,
       text: values.message,
       visitorTokenHash: hash,
     })

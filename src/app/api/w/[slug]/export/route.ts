@@ -19,7 +19,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('conversations')
-    .select('number, subject, status, priority, channel, category, sentiment, csat_score, tags, created_at, first_response_at, resolved_at, customers(name, email), assignee:profiles!conversations_assignee_profiles_fkey(full_name)')
+    .select(
+      'number, subject, status, priority, channel, category, sentiment, csat_score, tags, created_at, first_response_at, resolved_at, customers(name, email), assignee:profiles!conversations_assignee_profiles_fkey(full_name)',
+    )
     .eq('workspace_id', ctx.workspace.id)
     .gte('created_at', since)
     .order('created_at', { ascending: false })
@@ -30,10 +32,39 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const csv = toCsv(
-    ['Number', 'Subject', 'Status', 'Priority', 'Channel', 'Category', 'Sentiment', 'CSAT', 'Tags', 'Customer', 'Customer email', 'Assignee', 'Created', 'First response', 'Resolved'],
+    [
+      'Number',
+      'Subject',
+      'Status',
+      'Priority',
+      'Channel',
+      'Category',
+      'Sentiment',
+      'CSAT',
+      'Tags',
+      'Customer',
+      'Customer email',
+      'Assignee',
+      'Created',
+      'First response',
+      'Resolved',
+    ],
     data.map((c) => [
-      c.number, c.subject, c.status, c.priority, c.channel, c.category ?? '', c.sentiment ?? '', c.csat_score ?? '', c.tags.join(' '),
-      c.customers?.name ?? '', c.customers?.email ?? '', c.assignee?.full_name ?? '', c.created_at, c.first_response_at ?? '', c.resolved_at ?? '',
+      c.number,
+      c.subject,
+      c.status,
+      c.priority,
+      c.channel,
+      c.category ?? '',
+      c.sentiment ?? '',
+      c.csat_score ?? '',
+      c.tags.join(' '),
+      c.customers?.name ?? '',
+      c.customers?.email ?? '',
+      c.assignee?.full_name ?? '',
+      c.created_at,
+      c.first_response_at ?? '',
+      c.resolved_at ?? '',
     ]),
   )
   const filename = `replyflow-${slug}-last-${range}-days.csv`

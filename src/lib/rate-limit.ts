@@ -1,12 +1,17 @@
 import 'server-only'
-import { createRateLimiter } from '@side-projects/shared-utils'
+import { createRateLimiter, optionalEnv } from '@side-projects/shared-utils'
 import { headers } from 'next/headers'
 
 const MINUTE = 60_000
+const DEFAULT_AUTH_ATTEMPTS = 10
+
+/** Auth attempts per IP per 10 minutes. Override only for automated test environments. */
+const authLimit =
+  Number(optionalEnv('AUTH_RATE_LIMIT') ?? DEFAULT_AUTH_ATTEMPTS) || DEFAULT_AUTH_ATTEMPTS
 
 /** Per-instance limiters (see shared-utils docs for multi-instance deployments). */
 export const limiters = {
-  auth: createRateLimiter({ limit: 10, windowMs: 10 * MINUTE }),
+  auth: createRateLimiter({ limit: authLimit, windowMs: 10 * MINUTE }),
   passwordReset: createRateLimiter({ limit: 5, windowMs: 60 * MINUTE }),
   ai: createRateLimiter({ limit: 30, windowMs: MINUTE }),
   widget: createRateLimiter({ limit: 20, windowMs: MINUTE }),
@@ -21,5 +26,9 @@ export async function clientIp(): Promise<string> {
 }
 
 export function ipFromRequest(request: Request): string {
-  return request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown'
+  return (
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
+    request.headers.get('x-real-ip') ||
+    'unknown'
+  )
 }

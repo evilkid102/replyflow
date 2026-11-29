@@ -22,12 +22,30 @@ function toneFor(seed: string): string {
   return AVATAR_TONES[Math.abs(hash) % AVATAR_TONES.length]!
 }
 
-export function Avatar({ name, size = 'md', className }: { name: string; size?: 'xs' | 'sm' | 'md' | 'lg'; className?: string }) {
-  const sizes = { xs: 'size-5 text-[9px]', sm: 'size-6 text-[10px]', md: 'size-8 text-xs', lg: 'size-11 text-sm' }
+export function Avatar({
+  name,
+  size = 'md',
+  className,
+}: {
+  name: string
+  size?: 'xs' | 'sm' | 'md' | 'lg'
+  className?: string
+}) {
+  const sizes = {
+    xs: 'size-5 text-[9px]',
+    sm: 'size-6 text-[10px]',
+    md: 'size-8 text-xs',
+    lg: 'size-11 text-sm',
+  }
   return (
     <span
       aria-hidden
-      className={cn('inline-flex shrink-0 items-center justify-center rounded-full font-semibold', sizes[size], toneFor(name), className)}
+      className={cn(
+        'inline-flex shrink-0 items-center justify-center rounded-full font-semibold',
+        sizes[size],
+        toneFor(name),
+        className,
+      )}
     >
       {initials(name) || '?'}
     </span>
@@ -39,12 +57,12 @@ export function Switch({ className, ...props }: ComponentProps<typeof SwitchPrim
   return (
     <SwitchPrimitive.Root
       className={cn(
-        'peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-stone-300 transition-colors duration-200 data-[state=checked]:bg-accent disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
+        'data-[state=checked]:bg-accent peer inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border border-transparent bg-stone-300 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-stone-700',
         className,
       )}
       {...props}
     >
-      <SwitchPrimitive.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow-xs transition-transform duration-200 ease-[var(--ease-out-quint)] data-[state=checked]:translate-x-[18px]" />
+      <SwitchPrimitive.Thumb className="shadow-xs block size-4 translate-x-0.5 rounded-full bg-white transition-transform duration-200 ease-[var(--ease-out-quint)] data-[state=checked]:translate-x-[18px]" />
     </SwitchPrimitive.Root>
   )
 }
@@ -58,10 +76,20 @@ interface SegmentedProps<T extends string> {
   className?: string
 }
 
-export function Segmented<T extends string>({ value, onChange, options, className, ...aria }: SegmentedProps<T>) {
+export function Segmented<T extends string>({
+  value,
+  onChange,
+  options,
+  className,
+  ...aria
+}: SegmentedProps<T>) {
   const layoutId = useId()
   return (
-    <div role="tablist" aria-label={aria['aria-label']} className={cn('inline-flex rounded-lg bg-surface-muted p-0.5', className)}>
+    <div
+      role="tablist"
+      aria-label={aria['aria-label']}
+      className={cn('bg-surface-muted inline-flex rounded-lg p-0.5', className)}
+    >
       {options.map((o) => {
         const isActive = o.value === value
         return (
@@ -79,13 +107,15 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
             {isActive && (
               <motion.span
                 layoutId={layoutId}
-                className="absolute inset-0 rounded-md bg-surface shadow-xs"
+                className="bg-surface shadow-xs absolute inset-0 rounded-md"
                 transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
               />
             )}
             <span className="relative flex items-center gap-1.5">
               {o.label}
-              {o.count !== undefined && <span className="tabular text-[11.5px] text-muted-foreground">{o.count}</span>}
+              {o.count !== undefined && (
+                <span className="tabular text-muted-foreground text-[11.5px]">{o.count}</span>
+              )}
             </span>
           </button>
         )
@@ -95,14 +125,28 @@ export function Segmented<T extends string>({ value, onChange, options, classNam
 }
 
 // ─── Empty state ────────────────────────────────────────────────────────────
-export function EmptyState({ icon, title, description, action, className }: { icon: ReactNode; title: string; description: ReactNode; action?: ReactNode; className?: string }) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  className,
+}: {
+  icon: ReactNode
+  title: string
+  description: ReactNode
+  action?: ReactNode
+  className?: string
+}) {
   return (
-    <div className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}>
-      <div className="mb-4 flex size-11 items-center justify-center rounded-xl border border-border bg-surface text-muted-foreground shadow-card [&_svg]:size-5">
+    <div
+      className={cn('flex flex-col items-center justify-center px-6 py-14 text-center', className)}
+    >
+      <div className="border-border bg-surface text-muted-foreground shadow-card mb-4 flex size-11 items-center justify-center rounded-xl border [&_svg]:size-5">
         {icon}
       </div>
       <h3 className="text-sm font-semibold">{title}</h3>
-      <p className="mt-1 max-w-sm text-[13px] text-muted-foreground">{description}</p>
+      <p className="text-muted-foreground mt-1 max-w-sm text-[13px]">{description}</p>
       {action && <div className="mt-5">{action}</div>}
     </div>
   )

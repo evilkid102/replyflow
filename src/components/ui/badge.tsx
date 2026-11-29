@@ -8,12 +8,16 @@ const badgeVariants = cva(
     variants: {
       tone: {
         neutral: 'border-border bg-surface-muted text-muted-foreground',
-        accent: 'border-ember-200 bg-ember-50 text-ember-700 dark:border-ember-900 dark:bg-ember-500/10 dark:text-ember-300',
-        green: 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-300',
-        amber: 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-500/10 dark:text-amber-300',
+        accent:
+          'border-ember-200 bg-ember-50 text-ember-700 dark:border-ember-900 dark:bg-ember-500/10 dark:text-ember-300',
+        green:
+          'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-500/10 dark:text-emerald-300',
+        amber:
+          'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-500/10 dark:text-amber-300',
         red: 'border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-500/10 dark:text-red-300',
         blue: 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900 dark:bg-sky-500/10 dark:text-sky-300',
-        violet: 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900 dark:bg-violet-500/10 dark:text-violet-300',
+        violet:
+          'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900 dark:bg-violet-500/10 dark:text-violet-300',
       },
     },
     defaultVariants: { tone: 'neutral' },
@@ -22,10 +26,16 @@ const badgeVariants = cva(
 
 export type BadgeTone = NonNullable<VariantProps<typeof badgeVariants>['tone']>
 
-export function Badge({ className, tone, ...props }: ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
+export function Badge({
+  className,
+  tone,
+  ...props
+}: ComponentProps<'span'> & VariantProps<typeof badgeVariants>) {
   return <span className={cn(badgeVariants({ tone }), className)} {...props} />
 }
 
 export function Dot({ className }: { className?: string }) {
-  return <span aria-hidden className={cn('inline-block size-1.5 rounded-full bg-current', className)} />
+  return (
+    <span aria-hidden className={cn('inline-block size-1.5 rounded-full bg-current', className)} />
+  )
 }

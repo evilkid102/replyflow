@@ -21,12 +21,47 @@ export function createDemoAssistant(): AiAssistant {
   }
 }
 
-const NEGATIVE = ['not', "hasn't", "isn't", "can't", 'wrong', 'broken', 'stale', 'twice', 'refund', 'angry', 'terrible', 'disappointed', 'still', 'late', 'missing', 'error', 'invalid', 'squeak', 'cancel', 'charged']
-const POSITIVE = ['love', 'great', 'amazing', 'thanks', 'thank', 'perfect', 'awesome', 'happy', 'excellent', 'wonderful']
+const NEGATIVE = [
+  'not',
+  "hasn't",
+  "isn't",
+  "can't",
+  'wrong',
+  'broken',
+  'stale',
+  'twice',
+  'refund',
+  'angry',
+  'terrible',
+  'disappointed',
+  'still',
+  'late',
+  'missing',
+  'error',
+  'invalid',
+  'squeak',
+  'cancel',
+  'charged',
+]
+const POSITIVE = [
+  'love',
+  'great',
+  'amazing',
+  'thanks',
+  'thank',
+  'perfect',
+  'awesome',
+  'happy',
+  'excellent',
+  'wonderful',
+]
 const URGENT = ['charged twice', 'fraud', 'security', 'hacked', 'outage', 'down', 'urgent', 'asap']
 
 const CATEGORY_KEYWORDS: Array<[Analysis['category'], string[]]> = [
-  ['Billing', ['charge', 'charged', 'refund', 'invoice', 'payment', 'promo', 'code', 'gift card', 'price']],
+  [
+    'Billing',
+    ['charge', 'charged', 'refund', 'invoice', 'payment', 'promo', 'code', 'gift card', 'price'],
+  ],
   ['Shipping', ['ship', 'shipping', 'delivery', 'tracking', 'courier', 'arrived', 'parcel']],
   ['Subscriptions', ['subscription', 'pause', 'skip', 'renew']],
   ['Order issue', ['wrong', 'missing', 'damaged', 'received the']],
@@ -47,12 +82,24 @@ export function demoAnalyze(input: ConversationInput): Analysis {
   const sentiment: Analysis['sentiment'] =
     negatives > positives ? 'negative' : positives > negatives ? 'positive' : 'neutral'
 
-  const scored = CATEGORY_KEYWORDS.map(([cat, words]) => [cat, countMatches(allText, words)] as const)
-  const [category, score] = scored.reduce((best, cur) => (cur[1] > best[1] ? cur : best), ['Other', 0] as const)
+  const scored = CATEGORY_KEYWORDS.map(
+    ([cat, words]) => [cat, countMatches(allText, words)] as const,
+  )
+  const [category, score] = scored.reduce((best, cur) => (cur[1] > best[1] ? cur : best), [
+    'Other',
+    0,
+  ] as const)
 
   const isUrgent = URGENT.some((w) => allText.includes(w))
-  const priority: Analysis['priority'] = isUrgent ? 'urgent' : sentiment === 'negative' ? 'high' : 'normal'
-  const tags = [category.toLowerCase().replace(/\s+/g, '-'), ...(sentiment === 'negative' ? ['needs-care'] : [])]
+  const priority: Analysis['priority'] = isUrgent
+    ? 'urgent'
+    : sentiment === 'negative'
+      ? 'high'
+      : 'normal'
+  const tags = [
+    category.toLowerCase().replace(/\s+/g, '-'),
+    ...(sentiment === 'negative' ? ['needs-care'] : []),
+  ]
 
   return {
     sentiment,
@@ -86,7 +133,9 @@ export function demoSummary(input: ConversationInput): string {
     : 'No one has replied yet.'
   const last = input.messages.at(-1)
   const outstanding =
-    last?.author === 'customer' ? 'The customer is waiting on a response.' : 'Waiting on the customer.'
+    last?.author === 'customer'
+      ? 'The customer is waiting on a response.'
+      : 'Waiting on the customer.'
   return `${input.customerName || 'The customer'} wrote about “${input.subject}”: ${ask} ${progress} ${outstanding}`
 }
 
@@ -100,7 +149,9 @@ export function demoRewrite(text: string, style: RewriteStyle): string {
         .slice(0, 4)
         .join(' ')
     case 'professional':
-      return expandContractions(cleaned).replace(/!+/g, '.').replace(/\bhey\b/gi, 'Hello')
+      return expandContractions(cleaned)
+        .replace(/!+/g, '.')
+        .replace(/\bhey\b/gi, 'Hello')
     case 'friendly':
       return /[!]/.test(cleaned) ? cleaned : cleaned.replace(/\.(\s*)$/, '!$1')
     case 'empathetic':
@@ -139,7 +190,10 @@ function bestArticle(articles: KnowledgeSnippet[], query: string): KnowledgeSnip
 }
 
 function firstSentences(text: string, n: number): string {
-  return text.split(/(?<=[.!?])\s+/).slice(0, n).join(' ')
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .slice(0, n)
+    .join(' ')
 }
 
 const CONTRACTIONS: Record<string, string> = {

@@ -10,16 +10,39 @@ export function LogoMark({ className }: { className?: string }) {
         d="M9 21.5V11.8c0-1.6 1.3-2.8 2.8-2.8h6.4a4.6 4.6 0 0 1 0 9.2H14l-5 3.3Z"
         className="fill-white"
       />
-      <path d="M17.5 18.2 23 23v-4.2a4.6 4.6 0 0 0-1.6-8.4" fill="none" className="stroke-white/70" strokeWidth="2" strokeLinecap="round" />
+      <path
+        d="M17.5 18.2 23 23v-4.2a4.6 4.6 0 0 0-1.6-8.4"
+        fill="none"
+        className="stroke-white/70"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
     </svg>
   )
 }
 
-export function Logo({ href = '/', className, inverted }: { href?: string; className?: string; inverted?: boolean }) {
+export function Logo({
+  href = '/',
+  className,
+  inverted,
+}: {
+  href?: string
+  className?: string
+  inverted?: boolean
+}) {
   return (
-    <Link href={href} className={cn('inline-flex items-center gap-2', className)} aria-label="ReplyFlow home">
+    <Link
+      href={href}
+      className={cn('inline-flex items-center gap-2', className)}
+      aria-label="ReplyFlow home"
+    >
       <LogoMark />
-      <span className={cn('text-[17px] font-semibold tracking-tight', inverted ? 'text-white' : 'text-foreground')}>
+      <span
+        className={cn(
+          'text-[17px] font-semibold tracking-tight',
+          inverted ? 'text-white' : 'text-foreground',
+        )}
+      >
         ReplyFlow
       </span>
     </Link>

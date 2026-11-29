@@ -32,7 +32,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/widget/:path*',
-        headers: [...securityHeaders, { key: 'Content-Security-Policy', value: 'frame-ancestors *' }],
+        headers: [
+          ...securityHeaders,
+          { key: 'Content-Security-Policy', value: 'frame-ancestors *' },
+        ],
       },
     ]
   },

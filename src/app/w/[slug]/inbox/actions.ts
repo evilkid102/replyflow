@@ -48,9 +48,19 @@ export async function sendReply(slug: string, input: unknown) {
     if (insertError) throw insertError
 
     if (values.resolveAfter && conversation.status !== 'resolved') {
-      const { error: statusError } = await supabase.from('conversations').update({ status: 'resolved' }).eq('id', conversation.id)
+      const { error: statusError } = await supabase
+        .from('conversations')
+        .update({ status: 'resolved' })
+        .eq('id', conversation.id)
       if (statusError) throw statusError
-      await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'conversation.resolved', entityType: 'conversation', entityId: conversation.id, metadata: { number: conversation.number, actorName: ctx.user.fullName } })
+      await logActivity({
+        workspaceId: ctx.workspace.id,
+        actorId: ctx.user.id,
+        action: 'conversation.resolved',
+        entityType: 'conversation',
+        entityId: conversation.id,
+        metadata: { number: conversation.number, actorName: ctx.user.fullName },
+      })
     } else if (!values.isInternal && conversation.status === 'open') {
       // Replying hands the ball to the customer.
       await supabase.from('conversations').update({ status: 'pending' }).eq('id', conversation.id)
@@ -88,10 +98,28 @@ export async function updateConversation(slug: string, conversationId: string, p
       const { data: assignee } = values.assigneeId
         ? await supabase.from('profiles').select('full_name').eq('id', values.assigneeId).single()
         : { data: null }
-      await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'conversation.assigned', entityType: 'conversation', entityId: data.id, metadata: { number: data.number, actorName: ctx.user.fullName, assigneeName: assignee?.full_name ?? 'nobody' } })
+      await logActivity({
+        workspaceId: ctx.workspace.id,
+        actorId: ctx.user.id,
+        action: 'conversation.assigned',
+        entityType: 'conversation',
+        entityId: data.id,
+        metadata: {
+          number: data.number,
+          actorName: ctx.user.fullName,
+          assigneeName: assignee?.full_name ?? 'nobody',
+        },
+      })
     }
     if (values.status === 'resolved') {
-      await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'conversation.resolved', entityType: 'conversation', entityId: data.id, metadata: { number: data.number, actorName: ctx.user.fullName } })
+      await logActivity({
+        workspaceId: ctx.workspace.id,
+        actorId: ctx.user.id,
+        action: 'conversation.resolved',
+        entityType: 'conversation',
+        entityId: data.id,
+        metadata: { number: data.number, actorName: ctx.user.fullName },
+      })
     }
     revalidatePath(`/w/${slug}/inbox`, 'layout')
     return ok()
@@ -105,11 +133,19 @@ export async function createConversation(slug: string, input: unknown) {
     const used = await countConversationsThisMonth(ctx.workspace.id)
     const limit = checkLimit(used, ctx.limits.conversations_per_month)
     if (!limit.allowed) {
-      return fail('upgrade_required', `Your ${ctx.workspace.plan} plan includes ${limit.limit} conversations a month. Upgrade to add more.`)
+      return fail(
+        'upgrade_required',
+        `Your ${ctx.workspace.plan} plan includes ${limit.limit} conversations a month. Upgrade to add more.`,
+      )
     }
 
     const supabase = await createClient()
-    const customerId = await findOrCreateCustomer(supabase, ctx.workspace.id, values.customerEmail, values.customerName)
+    const customerId = await findOrCreateCustomer(
+      supabase,
+      ctx.workspace.id,
+      values.customerEmail,
+      values.customerName,
+    )
 
     const { data: conversation, error } = await supabase
       .from('conversations')
@@ -135,7 +171,14 @@ export async function createConversation(slug: string, input: unknown) {
     })
     if (messageError) throw messageError
 
-    await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'conversation.created', entityType: 'conversation', entityId: conversation.id, metadata: { number: conversation.number, channel: 'manual' } })
+    await logActivity({
+      workspaceId: ctx.workspace.id,
+      actorId: ctx.user.id,
+      action: 'conversation.created',
+      entityType: 'conversation',
+      entityId: conversation.id,
+      metadata: { number: conversation.number, channel: 'manual' },
+    })
     revalidatePath(`/w/${slug}/inbox`, 'layout')
     return ok({ number: conversation.number })
   })
@@ -152,7 +195,13 @@ export async function deleteConversation(slug: string, conversationId: string) {
       .eq('workspace_id', ctx.workspace.id)
     if (error) throw error
     if (!count) return fail('not_found', 'That conversation no longer exists.')
-    await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'conversation.deleted', entityType: 'conversation', entityId: conversationId })
+    await logActivity({
+      workspaceId: ctx.workspace.id,
+      actorId: ctx.user.id,
+      action: 'conversation.deleted',
+      entityType: 'conversation',
+      entityId: conversationId,
+    })
     revalidatePath(`/w/${slug}/inbox`, 'layout')
     return ok()
   })

@@ -25,7 +25,10 @@ function read(key: string): string | null {
  * Reads a localStorage value as external state (no setState-in-effect, no hydration mismatch:
  * the server snapshot is `serverValue`). Writes notify every subscriber in this tab.
  */
-export function useStoredValue(key: string, serverValue: string | null = null): [string | null, (value: string | null) => void] {
+export function useStoredValue(
+  key: string,
+  serverValue: string | null = null,
+): [string | null, (value: string | null) => void] {
   const value = useSyncExternalStore(
     subscribe,
     () => read(key),

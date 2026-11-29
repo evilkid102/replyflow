@@ -25,23 +25,40 @@ export function PlanGrid({ plans, currentPlan, highlight = 'pro', renderAction }
           <div
             key={p.plan}
             className={cn(
-              'relative flex flex-col rounded-xl border bg-surface p-6 shadow-card transition-shadow hover:shadow-pop',
-              isHighlighted ? 'border-ember-300 ring-1 ring-ember-300 dark:border-ember-700 dark:ring-ember-700' : 'border-border',
+              'bg-surface shadow-card hover:shadow-pop relative flex flex-col rounded-xl border p-6 transition-shadow',
+              isHighlighted
+                ? 'border-ember-300 ring-ember-300 dark:border-ember-700 dark:ring-ember-700 ring-1'
+                : 'border-border',
             )}
           >
-            {isHighlighted && <span className="absolute -top-2.5 left-6 rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-white">Most popular</span>}
+            {isHighlighted && (
+              <span className="bg-accent absolute -top-2.5 left-6 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white">
+                Most popular
+              </span>
+            )}
             <div className="flex items-center justify-between">
               <h3 className="text-[15px] font-semibold">{details.name}</h3>
-              {isCurrent && <span className="rounded-full bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">Current plan</span>}
+              {isCurrent && (
+                <span className="bg-surface-muted text-muted-foreground rounded-full px-2 py-0.5 text-[11px] font-medium">
+                  Current plan
+                </span>
+              )}
             </div>
-            <p className="mt-1 text-[13px] text-muted-foreground">{details.tagline}</p>
+            <p className="text-muted-foreground mt-1 text-[13px]">{details.tagline}</p>
             <p className="mt-5 flex items-baseline gap-1">
-              <span className="text-3xl font-semibold tracking-tight">{p.price_monthly_cents === 0 ? '$0' : formatCurrency(p.price_monthly_cents).replace('.00', '')}</span>
-              <span className="text-[13px] text-muted-foreground">/ month</span>
+              <span className="text-3xl font-semibold tracking-tight">
+                {p.price_monthly_cents === 0
+                  ? '$0'
+                  : formatCurrency(p.price_monthly_cents).replace('.00', '')}
+              </span>
+              <span className="text-muted-foreground text-[13px]">/ month</span>
             </p>
             <ul className="mt-5 flex-1 space-y-2 text-[13.5px]">
               {details.highlights.map((h) => (
-                <li key={h} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-accent" />{h}</li>
+                <li key={h} className="flex gap-2">
+                  <Check className="text-accent mt-0.5 size-4 shrink-0" />
+                  {h}
+                </li>
               ))}
             </ul>
             <div className="mt-6">{renderAction(p.plan)}</div>

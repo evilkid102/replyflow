@@ -19,5 +19,10 @@ export interface ChannelAdapter {
   /** Verify the provider's request signature/secret and normalise the payload. */
   parseInbound(request: Request): Promise<NormalizedInboundMessage[]>
   /** Deliver an agent reply. Must never throw for provider errors; return the outcome instead. */
-  sendReply?(input: { to: string; subject: string; text: string; threadId?: string }): Promise<'sent' | 'failed'>
+  sendReply?(input: {
+    to: string
+    subject: string
+    text: string
+    threadId?: string
+  }): Promise<'sent' | 'failed'>
 }

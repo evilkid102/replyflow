@@ -53,7 +53,11 @@ export const getWorkspaceContext = cache(async (slug: string): Promise<Workspace
   const user = await requireUser(`/w/${slug}`)
   const supabase = await createClient()
 
-  const { data: workspace } = await supabase.from('workspaces').select('*').eq('slug', slug).maybeSingle()
+  const { data: workspace } = await supabase
+    .from('workspaces')
+    .select('*')
+    .eq('slug', slug)
+    .maybeSingle()
   if (!workspace) notFound()
 
   const [{ data: membership }, { data: limits }] = await Promise.all([

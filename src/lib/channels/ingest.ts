@@ -42,7 +42,10 @@ interface ActiveWorkspace {
   conversationsPerMonth: number | null
 }
 
-export async function workspaceByWidgetKey(admin: Admin, key: string): Promise<ActiveWorkspace & { name: string }> {
+export async function workspaceByWidgetKey(
+  admin: Admin,
+  key: string,
+): Promise<ActiveWorkspace & { name: string }> {
   if (!/^[a-f0-9]{24}$/.test(key)) throw new ChannelError(404, 'Chat is unavailable.')
   const { data } = await admin
     .from('workspaces')
@@ -50,10 +53,18 @@ export async function workspaceByWidgetKey(admin: Admin, key: string): Promise<A
     .eq('widget_key', key)
     .maybeSingle()
   if (!data || data.status !== 'active') throw new ChannelError(404, 'Chat is unavailable.')
-  return { id: data.id, name: data.name, plan: data.plan, conversationsPerMonth: data.plan_limits?.conversations_per_month ?? null }
+  return {
+    id: data.id,
+    name: data.name,
+    plan: data.plan,
+    conversationsPerMonth: data.plan_limits?.conversations_per_month ?? null,
+  }
 }
 
-export async function workspaceByInboundToken(admin: Admin, token: string): Promise<ActiveWorkspace> {
+export async function workspaceByInboundToken(
+  admin: Admin,
+  token: string,
+): Promise<ActiveWorkspace> {
   if (!/^[a-f0-9]{48}$/.test(token)) throw new ChannelError(404, 'Not found')
   const { data } = await admin
     .from('workspaces')
@@ -61,7 +72,11 @@ export async function workspaceByInboundToken(admin: Admin, token: string): Prom
     .eq('inbound_token', token)
     .maybeSingle()
   if (!data || data.status !== 'active') throw new ChannelError(404, 'Not found')
-  return { id: data.id, plan: data.plan, conversationsPerMonth: data.plan_limits?.conversations_per_month ?? null }
+  return {
+    id: data.id,
+    plan: data.plan,
+    conversationsPerMonth: data.plan_limits?.conversations_per_month ?? null,
+  }
 }
 
 interface NewConversationInput {
@@ -75,15 +90,23 @@ interface NewConversationInput {
 }
 
 /** Creates a customer conversation from a public channel, enforcing the plan's monthly cap. */
-export async function startConversation(admin: Admin, input: NewConversationInput): Promise<{ id: string; number: number }> {
-  const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString()
+export async function startConversation(
+  admin: Admin,
+  input: NewConversationInput,
+): Promise<{ id: string; number: number }> {
+  const monthStart = new Date(
+    Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1),
+  ).toISOString()
   const { count } = await admin
     .from('conversations')
     .select('id', { count: 'exact', head: true })
     .eq('workspace_id', input.workspace.id)
     .gte('created_at', monthStart)
   if (!checkLimit(count ?? 0, input.workspace.conversationsPerMonth).allowed) {
-    throw new ChannelError(429, 'This inbox is not accepting new conversations right now. Please try again later.')
+    throw new ChannelError(
+      429,
+      'This inbox is not accepting new conversations right now. Please try again later.',
+    )
   }
 
   const customerId = await findOrCreateCustomer(admin, input.workspace.id, input.email, input.name)
@@ -111,7 +134,12 @@ export async function startConversation(admin: Admin, input: NewConversationInpu
   return conversation
 }
 
-export async function addCustomerMessage(admin: Admin, workspaceId: string, conversationId: string, text: string): Promise<void> {
+export async function addCustomerMessage(
+  admin: Admin,
+  workspaceId: string,
+  conversationId: string,
+  text: string,
+): Promise<void> {
   const { error } = await admin.from('messages').insert({
     workspace_id: workspaceId,
     conversation_id: conversationId,

@@ -8,12 +8,24 @@ import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/dialog'
 import { deleteCustomer } from '../actions'
 
-export function DeleteCustomerButton({ slug, customerId, name }: { slug: string; customerId: string; name: string }) {
+export function DeleteCustomerButton({
+  slug,
+  customerId,
+  name,
+}: {
+  slug: string
+  customerId: string
+  name: string
+}) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   return (
     <ConfirmDialog
-      trigger={<Button size="sm" variant="ghost" aria-label="Delete customer"><Trash2 /></Button>}
+      trigger={
+        <Button size="sm" variant="ghost" aria-label="Delete customer">
+          <Trash2 />
+        </Button>
+      }
       title={`Delete ${name}?`}
       description="This permanently deletes the customer and all of their conversations and messages. This can’t be undone."
       confirmLabel="Delete customer"

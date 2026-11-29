@@ -28,5 +28,8 @@ export async function runWorkspaceAction<T>(
 
 function isNextControlFlow(err: unknown): boolean {
   const digest = (err as { digest?: unknown } | null)?.digest
-  return typeof digest === 'string' && (digest.startsWith('NEXT_') || digest.startsWith('NEXT_HTTP_ERROR_FALLBACK'))
+  return (
+    typeof digest === 'string' &&
+    (digest.startsWith('NEXT_') || digest.startsWith('NEXT_HTTP_ERROR_FALLBACK'))
+  )
 }

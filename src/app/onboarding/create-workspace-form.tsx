@@ -37,13 +37,16 @@ export function CreateWorkspaceForm() {
           {...nameField}
           onChange={(e) => {
             void nameField.onChange(e)
-            if (!isSlugEdited) form.setValue('slug', slugify(e.target.value), { shouldValidate: form.formState.isSubmitted })
+            if (!isSlugEdited)
+              form.setValue('slug', slugify(e.target.value), {
+                shouldValidate: form.formState.isSubmitted,
+              })
           }}
         />
       </Field>
       <Field label="Workspace URL" htmlFor="slug" error={errors.slug?.message}>
-        <div className="flex items-center rounded-md border border-border bg-surface-muted shadow-xs focus-within:border-ember-400 focus-within:ring-3 focus-within:ring-ember-400/20">
-          <span className="pl-3 text-sm text-muted-foreground">replyflow.app/w/</span>
+        <div className="border-border bg-surface-muted shadow-xs focus-within:border-ember-400 focus-within:ring-3 focus-within:ring-ember-400/20 flex items-center rounded-md border">
+          <span className="text-muted-foreground pl-3 text-sm">replyflow.app/w/</span>
           <Input
             id="slug"
             className="border-0 bg-transparent pl-0.5 shadow-none focus-visible:ring-0"

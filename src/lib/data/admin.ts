@@ -12,10 +12,23 @@ export async function loadAdminOverview() {
   const db = createAdminClient()
   const started = Date.now()
   const [workspaces, users, conversations, activity, subs] = await Promise.all([
-    db.from('workspaces').select('id, name, slug, plan, status, is_demo, created_at, memberships(count), conversations(count)').order('created_at', { ascending: false }).limit(MAX_WORKSPACES),
+    db
+      .from('workspaces')
+      .select(
+        'id, name, slug, plan, status, is_demo, created_at, memberships(count), conversations(count)',
+      )
+      .order('created_at', { ascending: false })
+      .limit(MAX_WORKSPACES),
     db.from('profiles').select('id', { count: 'exact', head: true }),
-    db.from('conversations').select('id', { count: 'exact', head: true }).gte('created_at', new Date(started - 30 * DAY_MS).toISOString()),
-    db.from('activity_log').select('id, action, created_at, workspaces(name)').order('created_at', { ascending: false }).limit(25),
+    db
+      .from('conversations')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', new Date(started - 30 * DAY_MS).toISOString()),
+    db
+      .from('activity_log')
+      .select('id, action, created_at, workspaces(name)')
+      .order('created_at', { ascending: false })
+      .limit(25),
     db.from('subscriptions').select('status'),
   ])
   return {
@@ -25,6 +38,7 @@ export async function loadAdminOverview() {
     userCount: users.count ?? 0,
     conversations30d: conversations.count ?? 0,
     activity: activity.data ?? [],
-    payingCount: (subs.data ?? []).filter((s) => s.status === 'active' || s.status === 'trialing').length,
+    payingCount: (subs.data ?? []).filter((s) => s.status === 'active' || s.status === 'trialing')
+      .length,
   }
 }

@@ -4,7 +4,13 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { fail, ok, type ActionResult } from '@/lib/actions/result'
 import { runWorkspaceAction } from '@/lib/actions/run'
-import { AiError, getAssistant, REWRITE_STYLES, type Analysis, type ConversationInput } from '@/lib/ai'
+import {
+  AiError,
+  getAssistant,
+  REWRITE_STYLES,
+  type Analysis,
+  type ConversationInput,
+} from '@/lib/ai'
 import type { WorkspaceContext } from '@/lib/auth/dal'
 import { limiters } from '@/lib/rate-limit'
 import { createClient } from '@/lib/supabase/server'
@@ -15,7 +21,10 @@ const MAX_REWRITE_CHARS = 8000
 type AiMode = 'live' | 'demo'
 
 /** Rate limit + plan quota + error mapping shared by every AI action. */
-async function withAiBudget<T>(ctx: WorkspaceContext, fn: () => Promise<T>): Promise<ActionResult<{ result: T; mode: AiMode; remaining: number | null }>> {
+async function withAiBudget<T>(
+  ctx: WorkspaceContext,
+  fn: () => Promise<T>,
+): Promise<ActionResult<{ result: T; mode: AiMode; remaining: number | null }>> {
   if (!limiters.ai.check(`ai:${ctx.user.id}`).allowed) {
     return fail('rate_limited', 'Too many AI requests in a minute. Please wait a moment.')
   }
@@ -24,12 +33,19 @@ async function withAiBudget<T>(ctx: WorkspaceContext, fn: () => Promise<T>): Pro
   if (error) throw error
   const quota = data[0]
   if (!quota?.allowed) {
-    return fail('upgrade_required', `You’ve used all ${quota?.cap ?? ''} AI actions included in your plan this month. Upgrade for more.`)
+    return fail(
+      'upgrade_required',
+      `You’ve used all ${quota?.cap ?? ''} AI actions included in your plan this month. Upgrade for more.`,
+    )
   }
   const assistant = getAssistant()
   try {
     const result = await fn()
-    return ok({ result, mode: assistant.mode, remaining: quota.cap === null ? null : quota.cap - quota.used })
+    return ok({
+      result,
+      mode: assistant.mode,
+      remaining: quota.cap === null ? null : quota.cap - quota.used,
+    })
   } catch (err) {
     if (err instanceof AiError) {
       console.error('[ai]', err.message)
@@ -40,36 +56,43 @@ async function withAiBudget<T>(ctx: WorkspaceContext, fn: () => Promise<T>): Pro
 }
 
 /** Loads the conversation context the assistant sees. Internal notes are deliberately excluded. */
-async function loadConversationInput(ctx: WorkspaceContext, conversationId: string): Promise<ConversationInput> {
+async function loadConversationInput(
+  ctx: WorkspaceContext,
+  conversationId: string,
+): Promise<ConversationInput> {
   const supabase = await createClient()
-  const [{ data: conversation, error }, { data: messages }, { data: knowledge }] = await Promise.all([
-    supabase
-      .from('conversations')
-      .select('subject, customers(name)')
-      .eq('id', conversationId)
-      .eq('workspace_id', ctx.workspace.id)
-      .single(),
-    supabase
-      .from('messages')
-      .select('author_type, body')
-      .eq('conversation_id', conversationId)
-      .eq('is_internal', false)
-      .neq('author_type', 'system')
-      .order('created_at', { ascending: true }),
-    supabase
-      .from('knowledge_articles')
-      .select('title, body')
-      .eq('workspace_id', ctx.workspace.id)
-      .order('updated_at', { ascending: false })
-      .limit(MAX_KNOWLEDGE_ARTICLES),
-  ])
+  const [{ data: conversation, error }, { data: messages }, { data: knowledge }] =
+    await Promise.all([
+      supabase
+        .from('conversations')
+        .select('subject, customers(name)')
+        .eq('id', conversationId)
+        .eq('workspace_id', ctx.workspace.id)
+        .single(),
+      supabase
+        .from('messages')
+        .select('author_type, body')
+        .eq('conversation_id', conversationId)
+        .eq('is_internal', false)
+        .neq('author_type', 'system')
+        .order('created_at', { ascending: true }),
+      supabase
+        .from('knowledge_articles')
+        .select('title, body')
+        .eq('workspace_id', ctx.workspace.id)
+        .order('updated_at', { ascending: false })
+        .limit(MAX_KNOWLEDGE_ARTICLES),
+    ])
   if (error) throw error
   return {
     subject: conversation.subject,
     customerName: conversation.customers?.name ?? '',
     tone: ctx.workspace.ai_tone,
     knowledge: knowledge ?? [],
-    messages: (messages ?? []).map((m) => ({ author: m.author_type === 'customer' ? 'customer' : 'agent', body: m.body })),
+    messages: (messages ?? []).map((m) => ({
+      author: m.author_type === 'customer' ? 'customer' : 'agent',
+      body: m.body,
+    })),
   }
 }
 
@@ -90,7 +113,10 @@ export async function aiSummarize(slug: string, conversationId: string) {
     if (res.ok) {
       // Saving a summary is non-destructive and helps teammates; it's shown as AI-generated.
       const supabase = await createClient()
-      await supabase.from('conversations').update({ summary: res.data.result.slice(0, 2000) }).eq('id', id)
+      await supabase
+        .from('conversations')
+        .update({ summary: res.data.result.slice(0, 2000) })
+        .eq('id', id)
       revalidatePath(`/w/${slug}/inbox`, 'layout')
     }
     return res
@@ -98,7 +124,10 @@ export async function aiSummarize(slug: string, conversationId: string) {
 }
 
 /** Returns a suggestion only; the agent decides whether to apply it. */
-export async function aiAnalyze(slug: string, conversationId: string): Promise<ActionResult<{ result: Analysis; mode: AiMode; remaining: number | null }>> {
+export async function aiAnalyze(
+  slug: string,
+  conversationId: string,
+): Promise<ActionResult<{ result: Analysis; mode: AiMode; remaining: number | null }>> {
   return runWorkspaceAction(slug, 'ai.analyze', async (ctx) => {
     const input = await loadConversationInput(ctx, idSchema.parse(conversationId))
     return withAiBudget(ctx, () => getAssistant().analyze(input))

@@ -65,7 +65,7 @@ export function AppShell(props: AppShellProps) {
 
   return (
     <TooltipProvider delayDuration={300}>
-      <div className="flex h-dvh overflow-hidden bg-background">
+      <div className="bg-background flex h-dvh overflow-hidden">
         {/* Desktop sidebar */}
         <motion.aside
           initial={false}
@@ -102,16 +102,28 @@ export function AppShell(props: AppShellProps) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           {workspace.isDemo && (
-            <div className="flex items-center justify-center gap-2 bg-ink-900 px-4 py-1.5 text-center text-[12.5px] text-stone-300">
-              <Sparkles className="size-3.5 text-ember-400" />
-              You’re exploring a shared demo workspace with fictional data. It resets nightly.
-              <Link href="/signup" className="font-medium text-ember-300 underline-offset-2 hover:underline">
+            <div className="bg-ink-900 flex items-center justify-center gap-2 px-4 py-1.5 text-center text-[12.5px] text-stone-300">
+              <Sparkles className="text-ember-400 size-3.5" />
+              <span className="sm:hidden">Demo workspace · fictional data</span>
+              <span className="hidden sm:inline">
+                You’re exploring a shared demo workspace with fictional data. It resets nightly.
+              </span>
+              <Link
+                href="/signup"
+                className="text-ember-300 shrink-0 font-medium underline-offset-2 hover:underline"
+              >
                 Create your own →
               </Link>
             </div>
           )}
-          <header className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-surface/80 px-4 backdrop-blur md:px-6">
-            <Button variant="ghost" size="icon-sm" className="md:hidden" onClick={() => setIsMobileOpen(true)} aria-label="Open navigation">
+          <header className="border-border bg-surface/80 flex h-14 shrink-0 items-center gap-3 border-b px-4 backdrop-blur md:px-6">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="md:hidden"
+              onClick={() => setIsMobileOpen(true)}
+              aria-label="Open navigation"
+            >
               <MenuIcon />
             </Button>
             <Breadcrumbs slug={workspace.slug} workspaceName={workspace.name} />

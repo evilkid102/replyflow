@@ -40,11 +40,16 @@ const ENTITLED_STATUSES = new Set<Stripe.Subscription.Status>(['active', 'triali
  * Mirrors a Stripe subscription into our database and sets the workspace plan.
  * `past_due` keeps access during Stripe's retry window; anything else drops to Free.
  */
-export async function syncSubscription(admin: Admin, subscription: Stripe.Subscription, workspaceId: string): Promise<void> {
+export async function syncSubscription(
+  admin: Admin,
+  subscription: Stripe.Subscription,
+  workspaceId: string,
+): Promise<void> {
   const item = subscription.items.data[0]
   const paidPlan = planForPrice(item?.price.id)
   const isEntitled = ENTITLED_STATUSES.has(subscription.status) && paidPlan !== null
-  const customerId = typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id
+  const customerId =
+    typeof subscription.customer === 'string' ? subscription.customer : subscription.customer.id
 
   const { error: subError } = await admin.from('subscriptions').upsert({
     workspace_id: workspaceId,
@@ -58,7 +63,10 @@ export async function syncSubscription(admin: Admin, subscription: Stripe.Subscr
   })
   if (subError) throw subError
 
-  const { error: wsError } = await admin.from('workspaces').update({ plan: isEntitled ? paidPlan : 'free' }).eq('id', workspaceId)
+  const { error: wsError } = await admin
+    .from('workspaces')
+    .update({ plan: isEntitled ? paidPlan : 'free' })
+    .eq('id', workspaceId)
   if (wsError) throw wsError
 
   await admin.from('activity_log').insert({

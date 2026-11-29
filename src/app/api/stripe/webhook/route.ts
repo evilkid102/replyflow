@@ -11,7 +11,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 export async function POST(request: NextRequest) {
   const stripe = getStripe()
   const secret = optionalEnv('STRIPE_WEBHOOK_SECRET')
-  if (!stripe || !secret) return NextResponse.json({ error: 'Billing not configured' }, { status: 501 })
+  if (!stripe || !secret)
+    return NextResponse.json({ error: 'Billing not configured' }, { status: 501 })
 
   const signature = request.headers.get('stripe-signature')
   if (!signature) return NextResponse.json({ error: 'Missing signature' }, { status: 400 })
@@ -29,7 +30,11 @@ export async function POST(request: NextRequest) {
       case 'checkout.session.completed': {
         const session = event.data.object
         const workspaceId = session.client_reference_id
-        if (session.mode === 'subscription' && workspaceId && typeof session.subscription === 'string') {
+        if (
+          session.mode === 'subscription' &&
+          workspaceId &&
+          typeof session.subscription === 'string'
+        ) {
           const subscription = await stripe.subscriptions.retrieve(session.subscription)
           await syncSubscription(admin, subscription, workspaceId)
         }

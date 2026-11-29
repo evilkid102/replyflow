@@ -26,7 +26,7 @@ export function DialogContent({
       <DialogPrimitive.Content className={cn(panel, className)} {...props}>
         {children}
         <DialogPrimitive.Close
-          className="absolute top-4 right-4 rounded-md p-1 text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
+          className="text-muted-foreground hover:bg-surface-muted hover:text-foreground absolute right-4 top-4 rounded-md p-1 transition-colors"
           aria-label="Close"
         >
           <X className="size-4" />
@@ -39,9 +39,11 @@ export function DialogContent({
 export function DialogHeader({ title, description }: { title: string; description?: ReactNode }) {
   return (
     <div className="mb-5 pr-8">
-      <DialogPrimitive.Title className="text-base font-semibold tracking-tight">{title}</DialogPrimitive.Title>
+      <DialogPrimitive.Title className="text-base font-semibold tracking-tight">
+        {title}
+      </DialogPrimitive.Title>
       {description ? (
-        <DialogPrimitive.Description className="mt-1 text-sm text-muted-foreground">
+        <DialogPrimitive.Description className="text-muted-foreground mt-1 text-sm">
           {description}
         </DialogPrimitive.Description>
       ) : (
@@ -81,8 +83,10 @@ export function ConfirmDialog({
       <AlertPrimitive.Portal>
         <AlertPrimitive.Overlay className={overlay} />
         <AlertPrimitive.Content className={cn(panel, 'max-w-md')}>
-          <AlertPrimitive.Title className="text-base font-semibold tracking-tight">{title}</AlertPrimitive.Title>
-          <AlertPrimitive.Description className="mt-2 text-sm text-muted-foreground">
+          <AlertPrimitive.Title className="text-base font-semibold tracking-tight">
+            {title}
+          </AlertPrimitive.Title>
+          <AlertPrimitive.Description className="text-muted-foreground mt-2 text-sm">
             {description}
           </AlertPrimitive.Description>
           <div className="mt-6 flex justify-end gap-2">

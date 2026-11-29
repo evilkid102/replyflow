@@ -20,7 +20,10 @@ export async function createCustomer(slug: string, input: unknown) {
       .insert({ ...values, workspace_id: ctx.workspace.id })
       .select('id')
       .single()
-    if (error?.code === '23505') return fail('conflict', 'A customer with this email already exists.', { email: 'Already exists' })
+    if (error?.code === '23505')
+      return fail('conflict', 'A customer with this email already exists.', {
+        email: 'Already exists',
+      })
     if (error) throw error
     revalidatePath(`/w/${slug}/customers`)
     return ok({ id: data.id })
@@ -36,7 +39,10 @@ export async function updateCustomer(slug: string, customerId: string, input: un
       .update(values)
       .eq('id', idSchema.parse(customerId))
       .eq('workspace_id', ctx.workspace.id)
-    if (error?.code === '23505') return fail('conflict', 'Another customer already uses this email.', { email: 'Already in use' })
+    if (error?.code === '23505')
+      return fail('conflict', 'Another customer already uses this email.', {
+        email: 'Already in use',
+      })
     if (error) throw error
     revalidatePath(`/w/${slug}/customers`, 'layout')
     return ok({ id: customerId })
@@ -54,7 +60,13 @@ export async function deleteCustomer(slug: string, customerId: string) {
       .eq('workspace_id', ctx.workspace.id)
     if (error) throw error
     if (!count) return fail('not_found', 'That customer no longer exists.')
-    await logActivity({ workspaceId: ctx.workspace.id, actorId: ctx.user.id, action: 'customer.deleted', entityType: 'customer', entityId: customerId })
+    await logActivity({
+      workspaceId: ctx.workspace.id,
+      actorId: ctx.user.id,
+      action: 'customer.deleted',
+      entityType: 'customer',
+      entityId: customerId,
+    })
     revalidatePath(`/w/${slug}/customers`)
     return ok()
   })

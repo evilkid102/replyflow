@@ -9,7 +9,9 @@ export const metadata: Metadata = { title: 'Settings' }
 export default async function SettingsPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const ctx = await getWorkspaceContext(slug)
-  const canEdit = can(ctx.role, 'workspace.settings') && !(ctx.workspace.is_demo && isBlockedInDemo('workspace.settings'))
+  const canEdit =
+    can(ctx.role, 'workspace.settings') &&
+    !(ctx.workspace.is_demo && isBlockedInDemo('workspace.settings'))
   const canDelete = can(ctx.role, 'workspace.delete') && !ctx.workspace.is_demo
 
   return (
@@ -18,11 +20,21 @@ export default async function SettingsPage({ params }: { params: Promise<{ slug:
         <CardHeader>
           <div>
             <CardTitle>Workspace</CardTitle>
-            <CardDescription>{canEdit ? 'Name and AI brand voice.' : ctx.workspace.is_demo ? 'Settings are read-only in the shared demo.' : 'Only owners and admins can change these settings.'}</CardDescription>
+            <CardDescription>
+              {canEdit
+                ? 'Name and AI brand voice.'
+                : ctx.workspace.is_demo
+                  ? 'Settings are read-only in the shared demo.'
+                  : 'Only owners and admins can change these settings.'}
+            </CardDescription>
           </div>
         </CardHeader>
         <CardContent>
-          <GeneralSettingsForm slug={slug} initial={{ name: ctx.workspace.name, aiTone: ctx.workspace.ai_tone }} isDisabled={!canEdit} />
+          <GeneralSettingsForm
+            slug={slug}
+            initial={{ name: ctx.workspace.name, aiTone: ctx.workspace.ai_tone }}
+            isDisabled={!canEdit}
+          />
         </CardContent>
       </Card>
       {canDelete && <DangerZone slug={slug} />}

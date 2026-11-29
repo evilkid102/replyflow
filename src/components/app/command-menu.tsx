@@ -37,7 +37,7 @@ export function CommandMenu({ slug }: { slug: string }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="flex h-8 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-[13px] text-muted-foreground shadow-xs transition-colors hover:border-border-strong hover:text-foreground"
+        className="border-border bg-surface text-muted-foreground shadow-xs hover:border-border-strong hover:text-foreground flex h-8 items-center gap-2 rounded-md border px-2.5 text-[13px] transition-colors"
       >
         <Search className="size-3.5" />
         <span className="hidden sm:inline">Search or jump to…</span>
@@ -46,25 +46,41 @@ export function CommandMenu({ slug }: { slug: string }) {
 
       <DialogPrimitive.Root open={isOpen} onOpenChange={setIsOpen}>
         <DialogPrimitive.Portal>
-          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[2px] data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out" />
-          <DialogPrimitive.Content className="fixed top-[18%] left-1/2 z-50 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-surface shadow-pop data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out">
+          <DialogPrimitive.Overlay className="data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out fixed inset-0 z-50 bg-stone-950/40 backdrop-blur-[2px]" />
+          <DialogPrimitive.Content className="border-border bg-surface shadow-pop data-[state=open]:animate-pop-in data-[state=closed]:animate-pop-out fixed left-1/2 top-[18%] z-50 w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border">
             <DialogPrimitive.Title className="sr-only">Command menu</DialogPrimitive.Title>
-            <DialogPrimitive.Description className="sr-only">Search conversations or jump to a page</DialogPrimitive.Description>
-            <Command loop className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground">
-              <div className="flex items-center gap-2 border-b border-border px-4">
-                <Search className="size-4 text-muted-foreground" />
+            <DialogPrimitive.Description className="sr-only">
+              Search conversations or jump to a page
+            </DialogPrimitive.Description>
+            <Command
+              loop
+              className="[&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium"
+            >
+              <div className="border-border flex items-center gap-2 border-b px-4">
+                <Search className="text-muted-foreground size-4" />
                 <Command.Input
                   value={query}
                   onValueChange={setQuery}
                   placeholder="Search conversations, or type a command…"
-                  className="h-12 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground"
+                  className="placeholder:text-muted-foreground h-12 flex-1 bg-transparent text-[14px] outline-none"
                 />
               </div>
               <Command.List className="max-h-80 overflow-y-auto p-1.5">
-                <Command.Empty className="py-8 text-center text-sm text-muted-foreground">No matches.</Command.Empty>
+                <Command.Empty className="text-muted-foreground py-8 text-center text-sm">
+                  No matches.
+                </Command.Empty>
                 {query.trim().length > 1 && (
                   <Command.Group heading="Search">
-                    <Item onSelect={() => run(() => router.push(`${base}/inbox?status=all&q=${encodeURIComponent(query.trim())}`))} value={`search ${query}`}>
+                    <Item
+                      onSelect={() =>
+                        run(() =>
+                          router.push(
+                            `${base}/inbox?status=all&q=${encodeURIComponent(query.trim())}`,
+                          ),
+                        )
+                      }
+                      value={`search ${query}`}
+                    >
                       <Search /> Search conversations for “{query.trim()}”
                     </Item>
                   </Command.Group>
@@ -79,7 +95,10 @@ export function CommandMenu({ slug }: { slug: string }) {
                 </Command.Group>
                 <Command.Group heading="Go to">
                   {[...PRIMARY_NAV, ...SECONDARY_NAV].map((item) => (
-                    <Item key={item.label} onSelect={() => run(() => router.push(base + item.path))}>
+                    <Item
+                      key={item.label}
+                      onSelect={() => run(() => router.push(base + item.path))}
+                    >
                       <item.icon /> {item.label}
                     </Item>
                   ))}
@@ -93,12 +112,20 @@ export function CommandMenu({ slug }: { slug: string }) {
   )
 }
 
-function Item({ children, onSelect, value }: { children: React.ReactNode; onSelect: () => void; value?: string }) {
+function Item({
+  children,
+  onSelect,
+  value,
+}: {
+  children: React.ReactNode
+  onSelect: () => void
+  value?: string
+}) {
   return (
     <Command.Item
       value={value}
       onSelect={onSelect}
-      className="flex cursor-default items-center gap-2.5 rounded-md px-3 py-2 text-[13.5px] transition-colors data-[selected=true]:bg-surface-muted [&_svg]:size-4 [&_svg]:text-muted-foreground"
+      className="data-[selected=true]:bg-surface-muted [&_svg]:text-muted-foreground flex cursor-default items-center gap-2.5 rounded-md px-3 py-2 text-[13.5px] transition-colors [&_svg]:size-4"
     >
       {children}
     </Command.Item>

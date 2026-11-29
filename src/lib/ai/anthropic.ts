@@ -41,16 +41,19 @@ export function createAnthropicAssistant(apiKey: string): AiAssistant {
       .flatMap((block) => (block.type === 'text' ? [block.text] : []))
       .join('')
       .trim()
-    if (!out) throw new AiError('empty AI response', 'The AI returned an empty response. Try again.')
+    if (!out)
+      throw new AiError('empty AI response', 'The AI returned an empty response. Try again.')
     return out
   }
 
   return {
     mode: 'live',
 
-    draftReply: (input) => text(buildSystemPrompt(input), `${formatThread(input)}\n\n${TASKS.draft}`),
+    draftReply: (input) =>
+      text(buildSystemPrompt(input), `${formatThread(input)}\n\n${TASKS.draft}`),
 
-    summarize: (input) => text(buildSystemPrompt(input), `${formatThread(input)}\n\n${TASKS.summarize}`),
+    summarize: (input) =>
+      text(buildSystemPrompt(input), `${formatThread(input)}\n\n${TASKS.summarize}`),
 
     async analyze(input: ConversationInput): Promise<Analysis> {
       const response = await call(() =>
@@ -81,7 +84,10 @@ export function createAnthropicAssistant(apiKey: string): AiAssistant {
 
 function assertUsable(stopReason: string | null): void {
   if (stopReason === 'refusal') {
-    throw new AiError('model refused', 'The AI declined to help with this conversation. Please reply manually.')
+    throw new AiError(
+      'model refused',
+      'The AI declined to help with this conversation. Please reply manually.',
+    )
   }
   if (stopReason === 'max_tokens') {
     throw new AiError('output truncated', 'The AI response was cut off. Try again.')
@@ -94,20 +100,35 @@ async function call<T>(fn: () => Promise<T>): Promise<T> {
     return await fn()
   } catch (err) {
     if (err instanceof AiError) throw err
-    if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
-      throw new AiError(`anthropic auth ${err.status}`, 'The AI integration is misconfigured. An admin should check the API key.')
+    if (
+      err instanceof Anthropic.AuthenticationError ||
+      err instanceof Anthropic.PermissionDeniedError
+    ) {
+      throw new AiError(
+        `anthropic auth ${err.status}`,
+        'The AI integration is misconfigured. An admin should check the API key.',
+      )
     }
     if (err instanceof Anthropic.RateLimitError) {
-      throw new AiError('anthropic rate limited', 'The AI is busy right now. Try again in a moment.')
+      throw new AiError(
+        'anthropic rate limited',
+        'The AI is busy right now. Try again in a moment.',
+      )
     }
     if (err instanceof Anthropic.BadRequestError) {
-      throw new AiError(`anthropic bad request: ${err.message}`, 'The AI could not process this conversation.')
+      throw new AiError(
+        `anthropic bad request: ${err.message}`,
+        'The AI could not process this conversation.',
+      )
     }
     if (err instanceof Anthropic.APIConnectionError) {
       throw new AiError('anthropic connection error', 'Could not reach the AI service. Try again.')
     }
     if (err instanceof Anthropic.APIError) {
-      throw new AiError(`anthropic api error ${err.status}`, 'The AI service had a problem. Try again.')
+      throw new AiError(
+        `anthropic api error ${err.status}`,
+        'The AI service had a problem. Try again.',
+      )
     }
     throw err
   }

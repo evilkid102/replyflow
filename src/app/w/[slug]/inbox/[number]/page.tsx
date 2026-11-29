@@ -7,7 +7,11 @@ import { features } from '@/lib/env'
 import { InboxView } from '../inbox-view'
 import { ConversationView } from './conversation-view'
 
-export async function generateMetadata({ params }: { params: Promise<{ number: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ number: string }>
+}): Promise<Metadata> {
   const { number } = await params
   return { title: `#${number} · Inbox` }
 }
@@ -24,7 +28,10 @@ export default async function ConversationPage({
   if (!Number.isInteger(number) || number < 1) notFound()
 
   const ctx = await getWorkspaceContext(slug)
-  const [conversation, members] = await Promise.all([getConversationByNumber(ctx, number), listMembers(ctx)])
+  const [conversation, members] = await Promise.all([
+    getConversationByNumber(ctx, number),
+    listMembers(ctx),
+  ])
   if (!conversation) notFound()
 
   return (

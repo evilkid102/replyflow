@@ -19,20 +19,41 @@ export default async function AdminPage() {
   const isDbHealthy = data.isDbHealthy
 
   const health = [
-    { label: 'Database', isOk: isDbHealthy, detail: isDbHealthy ? `${data.dbLatencyMs} ms` : 'Query failed' },
-    { label: 'AI (Anthropic)', isOk: features.ai, detail: features.ai ? 'Configured' : 'Demo AI in use' },
-    { label: 'Outbound email', isOk: features.email, detail: features.email ? 'Resend configured' : 'Not configured' },
-    { label: 'Billing (Stripe)', isOk: features.billing, detail: features.billing ? 'Configured' : 'Disabled' },
+    {
+      label: 'Database',
+      isOk: isDbHealthy,
+      detail: isDbHealthy ? `${data.dbLatencyMs} ms` : 'Query failed',
+    },
+    {
+      label: 'AI (Anthropic)',
+      isOk: features.ai,
+      detail: features.ai ? 'Configured' : 'Demo AI in use',
+    },
+    {
+      label: 'Outbound email',
+      isOk: features.email,
+      detail: features.email ? 'Resend configured' : 'Not configured',
+    },
+    {
+      label: 'Billing (Stripe)',
+      isOk: features.billing,
+      detail: features.billing ? 'Configured' : 'Disabled',
+    },
     { label: 'Public demo', isOk: features.demo, detail: features.demo ? 'Enabled' : 'Disabled' },
   ]
 
   return (
-    <div className="min-h-dvh bg-background">
-      <header className="flex h-14 items-center gap-3 border-b border-border bg-surface px-6">
+    <div className="bg-background min-h-dvh">
+      <header className="border-border bg-surface flex h-14 items-center gap-3 border-b px-6">
         <Logo />
         <Badge tone="red">Platform admin</Badge>
-        <span className="ml-auto text-[13px] text-muted-foreground">{admin.email}</span>
-        <Link href="/onboarding" className="text-[13px] text-muted-foreground hover:text-foreground">Exit</Link>
+        <span className="text-muted-foreground ml-auto text-[13px]">{admin.email}</span>
+        <Link
+          href="/onboarding"
+          className="text-muted-foreground hover:text-foreground text-[13px]"
+        >
+          Exit
+        </Link>
       </header>
       <main className="mx-auto max-w-7xl space-y-6 px-6 py-8">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -43,7 +64,7 @@ export default async function AdminPage() {
             ['Paying subscriptions', data.payingCount],
           ].map(([label, value]) => (
             <Card key={label} className="p-4">
-              <p className="text-[12.5px] text-muted-foreground">{label}</p>
+              <p className="text-muted-foreground text-[12.5px]">{label}</p>
               <p className="tabular mt-1 text-2xl font-semibold">{value}</p>
             </Card>
           ))}
@@ -51,20 +72,43 @@ export default async function AdminPage() {
 
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
           <Card className="overflow-hidden">
-            <CardHeader><CardTitle>Workspaces</CardTitle></CardHeader>
-            <div className="overflow-x-auto border-t border-border">
+            <CardHeader>
+              <CardTitle>Workspaces</CardTitle>
+            </CardHeader>
+            <div className="border-border overflow-x-auto border-t">
               <table className="w-full text-[13px]">
-                <thead className="bg-surface-muted/50 text-[12px] text-muted-foreground">
-                  <tr>{['Workspace', 'Members', 'Conversations', 'Created', 'Plan / status'].map((h) => <th key={h} scope="col" className="px-4 py-2 text-left font-medium">{h}</th>)}</tr>
+                <thead className="bg-surface-muted/50 text-muted-foreground text-[12px]">
+                  <tr>
+                    {['Workspace', 'Members', 'Conversations', 'Created', 'Plan / status'].map(
+                      (h) => (
+                        <th key={h} scope="col" className="px-4 py-2 text-left font-medium">
+                          {h}
+                        </th>
+                      ),
+                    )}
+                  </tr>
                 </thead>
-                <tbody className="divide-y divide-border">
+                <tbody className="divide-border divide-y">
                   {rows.map((w) => (
                     <tr key={w.id}>
-                      <td className="px-4 py-2.5"><p className="font-medium">{w.name} {w.is_demo && <Badge tone="amber">demo</Badge>}</p><p className="text-[12px] text-muted-foreground">/{w.slug}</p></td>
+                      <td className="px-4 py-2.5">
+                        <p className="font-medium">
+                          {w.name} {w.is_demo && <Badge tone="amber">demo</Badge>}
+                        </p>
+                        <p className="text-muted-foreground text-[12px]">/{w.slug}</p>
+                      </td>
                       <td className="tabular px-4 py-2.5">{w.memberships[0]?.count ?? 0}</td>
                       <td className="tabular px-4 py-2.5">{w.conversations[0]?.count ?? 0}</td>
-                      <td className="px-4 py-2.5 text-muted-foreground">{formatRelativeTime(w.created_at)}</td>
-                      <td className="px-4 py-2.5"><WorkspaceAdminControls workspaceId={w.id} plan={w.plan} status={w.status} /></td>
+                      <td className="text-muted-foreground px-4 py-2.5">
+                        {formatRelativeTime(w.created_at)}
+                      </td>
+                      <td className="px-4 py-2.5">
+                        <WorkspaceAdminControls
+                          workspaceId={w.id}
+                          plan={w.plan}
+                          status={w.status}
+                        />
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -74,24 +118,34 @@ export default async function AdminPage() {
 
           <div className="space-y-4">
             <Card>
-              <CardHeader><CardTitle>System health</CardTitle></CardHeader>
+              <CardHeader>
+                <CardTitle>System health</CardTitle>
+              </CardHeader>
               <CardContent className="space-y-2.5">
                 {health.map((h) => (
                   <p key={h.label} className="flex items-center gap-2 text-[13px]">
-                    {h.isOk ? <CheckCircle2 className="size-4 text-emerald-600" /> : <XCircle className="size-4 text-muted-foreground" />}
+                    {h.isOk ? (
+                      <CheckCircle2 className="size-4 text-emerald-600" />
+                    ) : (
+                      <XCircle className="text-muted-foreground size-4" />
+                    )}
                     <span className="flex-1">{h.label}</span>
-                    <span className="text-[12px] text-muted-foreground">{h.detail}</span>
+                    <span className="text-muted-foreground text-[12px]">{h.detail}</span>
                   </p>
                 ))}
               </CardContent>
             </Card>
             <Card>
-              <CardHeader><CardTitle>Recent audit activity</CardTitle></CardHeader>
-              <ul className="max-h-96 divide-y divide-border overflow-y-auto border-t border-border">
+              <CardHeader>
+                <CardTitle>Recent audit activity</CardTitle>
+              </CardHeader>
+              <ul className="divide-border border-border max-h-96 divide-y overflow-y-auto border-t">
                 {data.activity.map((a) => (
                   <li key={a.id} className="px-5 py-2 text-[12.5px]">
                     <span className="font-mono">{a.action}</span>
-                    <span className="block text-muted-foreground">{a.workspaces?.name ?? 'Platform'} · {formatRelativeTime(a.created_at)}</span>
+                    <span className="text-muted-foreground block">
+                      {a.workspaces?.name ?? 'Platform'} · {formatRelativeTime(a.created_at)}
+                    </span>
                   </li>
                 ))}
               </ul>

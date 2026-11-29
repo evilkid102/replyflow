@@ -18,7 +18,9 @@ const GENERIC_SIGN_IN_ERROR = 'Incorrect email or password.'
 
 async function enforceAuthLimit(): Promise<ActionResult<never> | null> {
   const result = limiters.auth.check(`auth:${await clientIp()}`)
-  return result.allowed ? null : fail('rate_limited', 'Too many attempts. Please wait a few minutes and try again.')
+  return result.allowed
+    ? null
+    : fail('rate_limited', 'Too many attempts. Please wait a few minutes and try again.')
 }
 
 export async function signUp(
@@ -41,8 +43,10 @@ export async function signUp(
     })
     if (error) {
       // Supabase returns specific codes for weak passwords; other errors stay generic.
-      if (error.code === 'weak_password') return fail('validation', error.message, { password: error.message })
-      if (error.code === 'user_already_exists') return fail('conflict', 'An account with this email already exists. Try signing in.')
+      if (error.code === 'weak_password')
+        return fail('validation', error.message, { password: error.message })
+      if (error.code === 'user_already_exists')
+        return fail('conflict', 'An account with this email already exists. Try signing in.')
       console.error('[auth.signUp]', error.code)
       return fail('unknown', 'We could not create your account. Please try again.')
     }
@@ -52,7 +56,10 @@ export async function signUp(
   }
 }
 
-export async function signIn(input: unknown, next?: string): Promise<ActionResult<{ redirectTo: string }>> {
+export async function signIn(
+  input: unknown,
+  next?: string,
+): Promise<ActionResult<{ redirectTo: string }>> {
   const limited = await enforceAuthLimit()
   if (limited) return limited
   try {
@@ -115,8 +122,12 @@ export async function updatePassword(input: unknown): Promise<ActionResult> {
     if (!userData.user) return fail('forbidden', 'Your reset link has expired. Request a new one.')
     const { error } = await supabase.auth.updateUser({ password })
     if (error) {
-      if (error.code === 'same_password') return fail('validation', 'Choose a password you have not used before.', { password: 'Choose a new password' })
-      if (error.code === 'weak_password') return fail('validation', error.message, { password: error.message })
+      if (error.code === 'same_password')
+        return fail('validation', 'Choose a password you have not used before.', {
+          password: 'Choose a new password',
+        })
+      if (error.code === 'weak_password')
+        return fail('validation', error.message, { password: error.message })
       console.error('[auth.updatePassword]', error.code)
       return fail('unknown', 'We could not update your password. Please try again.')
     }

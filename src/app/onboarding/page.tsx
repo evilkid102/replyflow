@@ -7,7 +7,11 @@ import { CreateWorkspaceForm } from './create-workspace-form'
 
 export const metadata: Metadata = { title: 'Set up your workspace' }
 
-export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ new?: string }> }) {
+export default async function OnboardingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ new?: string }>
+}) {
   const user = await requireUser('/onboarding')
   const { new: isCreatingAnother } = await searchParams
   const supabase = await createClient()
@@ -25,15 +29,17 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
   if (!isCreatingAnother && user.isPlatformAdmin) redirect('/admin')
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background px-6 py-8">
+    <div className="bg-background flex min-h-dvh flex-col px-6 py-8">
       <Logo />
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
-        <p className="text-[13px] font-medium text-accent">Step 1 of 1</p>
+        <p className="text-accent text-[13px] font-medium">Step 1 of 1</p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight">
-          {user.fullName ? `Welcome, ${user.fullName.split(' ')[0]}.` : 'Welcome.'} Let’s set up your inbox.
+          {user.fullName ? `Welcome, ${user.fullName.split(' ')[0]}.` : 'Welcome.'} Let’s set up
+          your inbox.
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          A workspace holds your team’s conversations, customers and knowledge base. You can invite teammates next.
+        <p className="text-muted-foreground mt-2 text-sm">
+          A workspace holds your team’s conversations, customers and knowledge base. You can invite
+          teammates next.
         </p>
         <div className="mt-8">
           <CreateWorkspaceForm />

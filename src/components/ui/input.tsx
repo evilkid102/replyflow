@@ -9,11 +9,16 @@ export function Input({ className, ...props }: ComponentProps<'input'>) {
 }
 
 export function Textarea({ className, ...props }: ComponentProps<'textarea'>) {
-  return <textarea className={cn(fieldBase, 'min-h-24 resize-y py-2 leading-relaxed', className)} {...props} />
+  return (
+    <textarea
+      className={cn(fieldBase, 'min-h-24 resize-y py-2 leading-relaxed', className)}
+      {...props}
+    />
+  )
 }
 
 export function Label({ className, ...props }: ComponentProps<'label'>) {
-  return <label className={cn('text-[13px] font-medium text-foreground', className)} {...props} />
+  return <label className={cn('text-foreground text-[13px] font-medium', className)} {...props} />
 }
 
 interface FieldProps {
@@ -32,11 +37,15 @@ export function Field({ label, htmlFor, error, hint, children, className }: Fiel
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} role="alert" className="text-[12.5px] text-red-600 dark:text-red-400">
+        <p
+          id={`${htmlFor}-error`}
+          role="alert"
+          className="text-[12.5px] text-red-600 dark:text-red-400"
+        >
           {error}
         </p>
       ) : hint ? (
-        <p id={`${htmlFor}-hint`} className="text-[12.5px] text-muted-foreground">
+        <p id={`${htmlFor}-hint`} className="text-muted-foreground text-[12.5px]">
           {hint}
         </p>
       ) : null}

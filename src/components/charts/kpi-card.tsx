@@ -27,40 +27,63 @@ const FORMATTERS = {
   percent: (n: number) => `${Math.round(n)}%`,
 } as const
 
-export function KpiCard({ label, value, kind = 'number', delta, isIncreaseGood = true, hint, footer }: KpiCardProps) {
-  const hasDelta = delta !== null && delta !== undefined && Number.isFinite(delta) && Math.abs(delta) >= 0.5
+export function KpiCard({
+  label,
+  value,
+  kind = 'number',
+  delta,
+  isIncreaseGood = true,
+  hint,
+  footer,
+}: KpiCardProps) {
+  const hasDelta =
+    delta !== null && delta !== undefined && Number.isFinite(delta) && Math.abs(delta) >= 0.5
   const isUp = (delta ?? 0) > 0
   const isGood = isUp === isIncreaseGood
   return (
-    <div className="group h-full rounded-lg border border-border bg-surface p-4 shadow-card transition-[box-shadow,transform] duration-200 hover:-translate-y-px hover:shadow-pop">
-      <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground">
+    <div className="border-border bg-surface shadow-card hover:shadow-pop group h-full rounded-lg border p-4 transition-[box-shadow,transform] duration-200 hover:-translate-y-px">
+      <div className="text-muted-foreground flex items-center gap-1.5 text-[12.5px] font-medium">
         {label}
         {hint && (
           <Tooltip content={hint}>
-            <button type="button" aria-label={`About ${label}`} className="text-muted-foreground/60 hover:text-foreground">
+            <button
+              type="button"
+              aria-label={`About ${label}`}
+              className="text-muted-foreground/60 hover:text-foreground"
+            >
               <Info className="size-3.5" />
             </button>
           </Tooltip>
         )}
       </div>
       <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-[26px] leading-none font-semibold tracking-tight">
-          {value === null ? <span className="text-muted-foreground">-</span> : <AnimatedNumber value={value} format={FORMATTERS[kind]} />}
+        <span className="text-[26px] font-semibold leading-none tracking-tight">
+          {value === null ? (
+            <span className="text-muted-foreground">-</span>
+          ) : (
+            <AnimatedNumber value={value} format={FORMATTERS[kind]} />
+          )}
         </span>
         {hasDelta && (
           <span
             className={cn(
               'inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11.5px] font-medium',
-              isGood ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' : 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300',
+              isGood
+                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300'
+                : 'bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300',
             )}
           >
-            {isUp ? <ArrowUpRight className="size-3" aria-hidden /> : <ArrowDownRight className="size-3" aria-hidden />}
+            {isUp ? (
+              <ArrowUpRight className="size-3" aria-hidden />
+            ) : (
+              <ArrowDownRight className="size-3" aria-hidden />
+            )}
             <span className="sr-only">{isUp ? 'Up' : 'Down'}</span>
             {Math.abs(delta!).toFixed(0)}%
           </span>
         )}
       </div>
-      {footer && <div className="mt-2 text-[12px] text-muted-foreground">{footer}</div>}
+      {footer && <div className="text-muted-foreground mt-2 text-[12px]">{footer}</div>}
     </div>
   )
 }

@@ -16,15 +16,26 @@ export async function GET(request: NextRequest) {
   }
 
   const db = createAdminClient()
-  const { data: owner } = await db.from('profiles').select('id').eq('email', demoEmail.toLowerCase()).maybeSingle()
-  if (!owner) return NextResponse.json({ error: 'Demo user not found. See docs/deployment.md → Demo workspace.' }, { status: 404 })
+  const { data: owner } = await db
+    .from('profiles')
+    .select('id')
+    .eq('email', demoEmail.toLowerCase())
+    .maybeSingle()
+  if (!owner)
+    return NextResponse.json(
+      { error: 'Demo user not found. See docs/deployment.md → Demo workspace.' },
+      { status: 404 },
+    )
 
   const { data: demo } = await db.from('workspaces').select('id').eq('slug', 'demo').maybeSingle()
   const { data: agents } = demo
     ? await db.from('memberships').select('user_id').eq('workspace_id', demo.id).eq('role', 'agent')
     : { data: [] }
 
-  const { error } = await db.rpc('seed_demo_workspace', { p_owner: owner.id, p_agents: (agents ?? []).map((a) => a.user_id) })
+  const { error } = await db.rpc('seed_demo_workspace', {
+    p_owner: owner.id,
+    p_agents: (agents ?? []).map((a) => a.user_id),
+  })
   if (error) {
     console.error('[cron.reset-demo]', error.code)
     return NextResponse.json({ error: 'Reset failed' }, { status: 500 })

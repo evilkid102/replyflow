@@ -8,7 +8,15 @@ import { updateConversation } from '../actions'
 
 const TAG_PATTERN = /^[a-z0-9][a-z0-9-]{0,29}$/
 
-export function TagEditor({ slug, conversationId, tags }: { slug: string; conversationId: string; tags: string[] }) {
+export function TagEditor({
+  slug,
+  conversationId,
+  tags,
+}: {
+  slug: string
+  conversationId: string
+  tags: string[]
+}) {
   const [isAdding, setIsAdding] = useState(false)
   const [draft, setDraft] = useState('')
   const [, startTransition] = useTransition()
@@ -45,10 +53,15 @@ export function TagEditor({ slug, conversationId, tags }: { slug: string; conver
             initial={{ opacity: 0, scale: 0.85 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.85 }}
-            className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[12px]"
+            className="border-border bg-surface-muted inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px]"
           >
             #{t}
-            <button type="button" aria-label={`Remove tag ${t}`} onClick={() => save(optimisticTags.filter((x) => x !== t))} className="text-muted-foreground hover:text-foreground">
+            <button
+              type="button"
+              aria-label={`Remove tag ${t}`}
+              onClick={() => save(optimisticTags.filter((x) => x !== t))}
+              className="text-muted-foreground hover:text-foreground"
+            >
               <X className="size-3" />
             </button>
           </motion.span>
@@ -73,10 +86,14 @@ export function TagEditor({ slug, conversationId, tags }: { slug: string; conver
           }}
           aria-label="New tag"
           placeholder="tag-name"
-          className="h-6 w-28 rounded-full border border-ember-300 bg-surface px-2 text-[12px] outline-none"
+          className="border-ember-300 bg-surface h-6 w-28 rounded-full border px-2 text-[12px] outline-none"
         />
       ) : (
-        <button type="button" onClick={() => setIsAdding(true)} className="inline-flex items-center gap-1 rounded-full border border-dashed border-border-strong px-2 py-0.5 text-[12px] text-muted-foreground transition-colors hover:border-ember-300 hover:text-foreground">
+        <button
+          type="button"
+          onClick={() => setIsAdding(true)}
+          className="border-border-strong text-muted-foreground hover:border-ember-300 hover:text-foreground inline-flex items-center gap-1 rounded-full border border-dashed px-2 py-0.5 text-[12px] transition-colors"
+        >
           <Plus className="size-3" /> Tag
         </button>
       )}

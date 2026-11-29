@@ -36,16 +36,27 @@ export async function InboxView({ slug, searchParams, activeNumber, children }: 
       <RealtimeRefresh workspaceId={ctx.workspace.id} />
       <section
         aria-label="Conversations"
-        className={cn('flex w-full flex-col border-r border-border bg-surface md:w-[380px] md:shrink-0 xl:w-[420px]', activeNumber && 'hidden md:flex')}
+        className={cn(
+          'border-border bg-surface flex w-full flex-col border-r md:w-[380px] md:shrink-0 xl:w-[420px]',
+          activeNumber && 'hidden md:flex',
+        )}
       >
         <div className="flex items-center justify-between px-4 pt-4">
           <h1 className="text-[15px] font-semibold tracking-tight">Inbox</h1>
           <ComposeDialog slug={slug} openInitially={first(searchParams.compose) === '1'} />
         </div>
         <InboxFilterBar filters={filters} counts={counts} />
-        <ConversationList slug={slug} items={conversations} members={members} activeNumber={activeNumber} filters={filters} />
+        <ConversationList
+          slug={slug}
+          items={conversations}
+          members={members}
+          activeNumber={activeNumber}
+          filters={filters}
+        />
       </section>
-      <section className={cn('min-w-0 flex-1', !activeNumber && 'hidden md:block')}>{children}</section>
+      <section className={cn('min-w-0 flex-1', !activeNumber && 'hidden md:block')}>
+        {children}
+      </section>
     </div>
   )
 }

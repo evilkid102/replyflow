@@ -18,19 +18,22 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
   const invite = data?.[0]
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-6">
-      <div className="w-full max-w-sm rounded-xl border border-border bg-surface p-8 text-center shadow-card">
+    <div className="bg-background flex min-h-dvh flex-col items-center justify-center px-6">
+      <div className="border-border bg-surface shadow-card w-full max-w-sm rounded-xl border p-8 text-center">
         <Logo className="justify-center" />
         {!invite || invite.expired ? (
           <>
             <h1 className="mt-6 text-lg font-semibold">This invitation is no longer valid</h1>
-            <p className="mt-2 text-sm text-muted-foreground">It may have expired or already been used. Ask your teammate to send a new one.</p>
+            <p className="text-muted-foreground mt-2 text-sm">
+              It may have expired or already been used. Ask your teammate to send a new one.
+            </p>
           </>
         ) : (
           <>
             <h1 className="mt-6 text-lg font-semibold">Join {invite.workspace_name}</h1>
-            <p className="mt-2 text-sm text-muted-foreground">
-              You’ve been invited as {invite.role === 'admin' ? 'an admin' : 'an agent'} ({invite.email}).
+            <p className="text-muted-foreground mt-2 text-sm">
+              You’ve been invited as {invite.role === 'admin' ? 'an admin' : 'an agent'} (
+              {invite.email}).
             </p>
             <div className="mt-6">
               {user ? (

@@ -34,7 +34,10 @@ function rangeBounds(days: number, offsetDays = 0) {
 }
 
 /** Current period plus the previous period of the same length, for trend deltas. */
-export async function getOverview(ctx: WorkspaceContext, days: number): Promise<{ current: Overview; previous: Overview }> {
+export async function getOverview(
+  ctx: WorkspaceContext,
+  days: number,
+): Promise<{ current: Overview; previous: Overview }> {
   const supabase = await createClient()
   const [current, previous] = await Promise.all([
     supabase.rpc('workspace_overview', { ws: ctx.workspace.id, ...rangeBounds(days) }),
@@ -42,26 +45,38 @@ export async function getOverview(ctx: WorkspaceContext, days: number): Promise<
   ])
   if (current.error) throw current.error
   if (previous.error) throw previous.error
-  return { current: overviewSchema.parse(current.data), previous: overviewSchema.parse(previous.data) }
+  return {
+    current: overviewSchema.parse(current.data),
+    previous: overviewSchema.parse(previous.data),
+  }
 }
 
 export async function getVolume(ctx: WorkspaceContext, days: number) {
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('conversation_volume', { ws: ctx.workspace.id, ...rangeBounds(days) })
+  const { data, error } = await supabase.rpc('conversation_volume', {
+    ws: ctx.workspace.id,
+    ...rangeBounds(days),
+  })
   if (error) throw error
   return data.map((d) => ({ day: d.day, created: Number(d.created), resolved: Number(d.resolved) }))
 }
 
 export async function getCategories(ctx: WorkspaceContext, days: number) {
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('category_breakdown', { ws: ctx.workspace.id, ...rangeBounds(days) })
+  const { data, error } = await supabase.rpc('category_breakdown', {
+    ws: ctx.workspace.id,
+    ...rangeBounds(days),
+  })
   if (error) throw error
   return data.map((d) => ({ category: d.category, total: Number(d.total) }))
 }
 
 export async function getAgentPerformance(ctx: WorkspaceContext, days: number) {
   const supabase = await createClient()
-  const { data, error } = await supabase.rpc('agent_performance', { ws: ctx.workspace.id, ...rangeBounds(days) })
+  const { data, error } = await supabase.rpc('agent_performance', {
+    ws: ctx.workspace.id,
+    ...rangeBounds(days),
+  })
   if (error) throw error
   return data.map((a) => ({
     userId: a.user_id,

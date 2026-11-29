@@ -4,22 +4,32 @@ import { cn } from '@/lib/utils'
 export function Card({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
-      className={cn('rounded-lg border border-border bg-surface shadow-card', className)}
+      className={cn('border-border bg-surface shadow-card rounded-lg border', className)}
       {...props}
     />
   )
 }
 
 export function CardHeader({ className, ...props }: ComponentProps<'div'>) {
-  return <div className={cn('flex items-start justify-between gap-4 px-5 pt-4 pb-3', className)} {...props} />
+  return (
+    <div
+      className={cn('flex items-start justify-between gap-4 px-5 pb-3 pt-4', className)}
+      {...props}
+    />
+  )
 }
 
 export function CardTitle({ className, ...props }: ComponentProps<'h2'>) {
-  return <h2 className={cn('text-sm font-semibold tracking-tight text-foreground', className)} {...props} />
+  return (
+    <h2
+      className={cn('text-foreground text-sm font-semibold tracking-tight', className)}
+      {...props}
+    />
+  )
 }
 
 export function CardDescription({ className, ...props }: ComponentProps<'p'>) {
-  return <p className={cn('mt-0.5 text-[13px] text-muted-foreground', className)} {...props} />
+  return <p className={cn('text-muted-foreground mt-0.5 text-[13px]', className)} {...props} />
 }
 
 export function CardContent({ className, ...props }: ComponentProps<'div'>) {
@@ -34,7 +44,7 @@ export function Kbd({ className, ...props }: ComponentProps<'kbd'>) {
   return (
     <kbd
       className={cn(
-        'inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-surface-muted px-1 font-sans text-[11px] font-medium text-muted-foreground',
+        'border-border bg-surface-muted text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center rounded border px-1 font-sans text-[11px] font-medium',
         className,
       )}
       {...props}

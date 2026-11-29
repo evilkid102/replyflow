@@ -5,9 +5,22 @@ import { useState, useTransition } from 'react'
 import { toast } from 'sonner'
 import { FormError } from '@/app/(auth)/form-parts'
 import { Button } from '@/components/ui/button'
-import { ConfirmDialog, Dialog, DialogContent, DialogFooter, DialogHeader, DialogTrigger } from '@/components/ui/dialog'
+import {
+  ConfirmDialog,
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import { Field, Input } from '@/components/ui/input'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Select } from '@/components/ui/menu'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+  Select,
+} from '@/components/ui/menu'
 import { useActionForm } from '@/lib/hooks/use-action-form'
 import { inviteSchema } from '@/lib/validation'
 import { changeRole, inviteMember, removeMember, revokeInvitation } from './actions'
@@ -45,39 +58,77 @@ export function InviteDialog({ slug, canInviteAdmin }: { slug: string; canInvite
 
   return (
     <Dialog open={isOpen} onOpenChange={close}>
-      <DialogTrigger asChild><Button><UserPlus /> Invite teammate</Button></DialogTrigger>
+      <DialogTrigger asChild>
+        <Button>
+          <UserPlus /> Invite teammate
+        </Button>
+      </DialogTrigger>
       <DialogContent>
         {result ? (
           <>
             <DialogHeader
               title="Invitation created"
-              description={result.emailed ? `We emailed ${form.getValues('email')} an invitation. You can also share this link:` : 'Email sending isn’t configured, so share this link with your teammate directly. It expires in 7 days.'}
+              description={
+                result.emailed
+                  ? `We emailed ${form.getValues('email')} an invitation. You can also share this link:`
+                  : 'Email sending isn’t configured, so share this link with your teammate directly. It expires in 7 days.'
+              }
             />
             <div className="flex gap-2">
-              <Input readOnly value={result.link} aria-label="Invitation link" onFocus={(e) => e.target.select()} className="font-mono text-[12px]" />
-              <Button variant="secondary" onClick={() => copy(result.link)} aria-label="Copy link">{isCopied ? <Check /> : <Copy />}</Button>
+              <Input
+                readOnly
+                value={result.link}
+                aria-label="Invitation link"
+                onFocus={(e) => e.target.select()}
+                className="font-mono text-[12px]"
+              />
+              <Button variant="secondary" onClick={() => copy(result.link)} aria-label="Copy link">
+                {isCopied ? <Check /> : <Copy />}
+              </Button>
             </div>
-            <DialogFooter><Button onClick={() => close(false)}>Done</Button></DialogFooter>
+            <DialogFooter>
+              <Button onClick={() => close(false)}>Done</Button>
+            </DialogFooter>
           </>
         ) : (
           <>
-            <DialogHeader title="Invite a teammate" description="They’ll get access to this workspace once they accept." />
+            <DialogHeader
+              title="Invite a teammate"
+              description="They’ll get access to this workspace once they accept."
+            />
             <FormError message={formError} />
             <form onSubmit={onSubmit} noValidate className="grid gap-4">
               <Field label="Email" htmlFor="invite-email" error={errors.email?.message}>
-                <Input id="invite-email" type="email" autoFocus aria-invalid={!!errors.email} {...form.register('email')} />
+                <Input
+                  id="invite-email"
+                  type="email"
+                  autoFocus
+                  aria-invalid={!!errors.email}
+                  {...form.register('email')}
+                />
               </Field>
-              <Field label="Role" htmlFor="invite-role" hint={canInviteAdmin ? undefined : 'Admins are available on the Business plan.'}>
+              <Field
+                label="Role"
+                htmlFor="invite-role"
+                hint={canInviteAdmin ? undefined : 'Admins are available on the Business plan.'}
+              >
                 <Select
                   id="invite-role"
                   value={role}
                   onValueChange={(v) => form.setValue('role', v as 'agent' | 'admin')}
-                  options={[{ value: 'agent', label: 'Agent' }, ...(canInviteAdmin ? [{ value: 'admin', label: 'Admin' }] : [])]}
+                  options={[
+                    { value: 'agent', label: 'Agent' },
+                    ...(canInviteAdmin ? [{ value: 'admin', label: 'Admin' }] : []),
+                  ]}
                 />
               </Field>
               <DialogFooter>
-                <Button type="button" variant="secondary" onClick={() => close(false)}>Cancel</Button>
-                <Button type="submit" isLoading={isPending}>Send invitation</Button>
+                <Button type="button" variant="secondary" onClick={() => close(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" isLoading={isPending}>
+                  Send invitation
+                </Button>
               </DialogFooter>
             </form>
           </>
@@ -87,7 +138,15 @@ export function InviteDialog({ slug, canInviteAdmin }: { slug: string; canInvite
   )
 }
 
-export function MemberActions({ slug, member, canPromote }: { slug: string; member: { id: string; name: string; role: string }; canPromote: boolean }) {
+export function MemberActions({
+  slug,
+  member,
+  canPromote,
+}: {
+  slug: string
+  member: { id: string; name: string; role: string }
+  canPromote: boolean
+}) {
   const [isPending, startTransition] = useTransition()
   const run = (fn: () => Promise<{ ok: boolean; error?: string }>, success: string) =>
     startTransition(async () => {
@@ -99,13 +158,40 @@ export function MemberActions({ slug, member, canPromote }: { slug: string; memb
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="icon-sm" variant="ghost" aria-label={`Manage ${member.name}`} isLoading={isPending}>{!isPending && <MoreHorizontal />}</Button>
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          aria-label={`Manage ${member.name}`}
+          isLoading={isPending}
+        >
+          {!isPending && <MoreHorizontal />}
+        </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {member.role === 'agent' && canPromote && <DropdownMenuItem onSelect={() => run(() => changeRole(slug, member.id, 'admin'), `${member.name} is now an admin`)}>Make admin</DropdownMenuItem>}
-        {member.role === 'admin' && <DropdownMenuItem onSelect={() => run(() => changeRole(slug, member.id, 'agent'), `${member.name} is now an agent`)}>Change to agent</DropdownMenuItem>}
+        {member.role === 'agent' && canPromote && (
+          <DropdownMenuItem
+            onSelect={() =>
+              run(() => changeRole(slug, member.id, 'admin'), `${member.name} is now an admin`)
+            }
+          >
+            Make admin
+          </DropdownMenuItem>
+        )}
+        {member.role === 'admin' && (
+          <DropdownMenuItem
+            onSelect={() =>
+              run(() => changeRole(slug, member.id, 'agent'), `${member.name} is now an agent`)
+            }
+          >
+            Change to agent
+          </DropdownMenuItem>
+        )}
         <ConfirmDialog
-          trigger={<DropdownMenuItem isDestructive onSelect={(e) => e.preventDefault()}><X /> Remove from workspace</DropdownMenuItem>}
+          trigger={
+            <DropdownMenuItem isDestructive onSelect={(e) => e.preventDefault()}>
+              <X /> Remove from workspace
+            </DropdownMenuItem>
+          }
           title={`Remove ${member.name}?`}
           description="They’ll lose access immediately. Their open conversations become unassigned. Their past replies stay in history."
           confirmLabel="Remove"
@@ -116,7 +202,15 @@ export function MemberActions({ slug, member, canPromote }: { slug: string; memb
   )
 }
 
-export function RevokeInviteButton({ slug, invitationId, email }: { slug: string; invitationId: string; email: string }) {
+export function RevokeInviteButton({
+  slug,
+  invitationId,
+  email,
+}: {
+  slug: string
+  invitationId: string
+  email: string
+}) {
   const [isPending, startTransition] = useTransition()
   return (
     <Button

@@ -24,8 +24,16 @@ export function RealtimeRefresh({ workspaceId }: { workspaceId: string }) {
     const filter = `workspace_id=eq.${workspaceId}`
     const channel = supabase
       .channel(`ws-${workspaceId}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'conversations', filter }, refresh)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages', filter }, refresh)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'conversations', filter },
+        refresh,
+      )
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'messages', filter },
+        refresh,
+      )
       .subscribe()
     return () => {
       if (timer.current) clearTimeout(timer.current)

@@ -26,7 +26,10 @@ export async function listConversations(ctx: WorkspaceContext, filters: InboxFil
   if (filters.tag) query = query.contains('tags', [filters.tag])
 
   if (filters.q) {
-    const { data: ids, error } = await supabase.rpc('search_conversations', { ws: ctx.workspace.id, q: filters.q })
+    const { data: ids, error } = await supabase.rpc('search_conversations', {
+      ws: ctx.workspace.id,
+      q: filters.q,
+    })
     if (error) throw error
     if (!ids?.length) return []
     query = query.in('id', ids)
@@ -55,7 +58,10 @@ export async function getStatusCounts(ctx: WorkspaceContext) {
         .eq('status', s),
     ),
   )
-  return Object.fromEntries(statuses.map((s, i) => [s, results[i]?.count ?? 0])) as Record<(typeof statuses)[number], number>
+  return Object.fromEntries(statuses.map((s, i) => [s, results[i]?.count ?? 0])) as Record<
+    (typeof statuses)[number],
+    number
+  >
 }
 
 export async function getConversationByNumber(ctx: WorkspaceContext, number: number) {

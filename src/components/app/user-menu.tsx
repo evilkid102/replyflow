@@ -16,13 +16,16 @@ import { toggleTheme } from './theme'
 export function UserMenu({ user, slug }: { user: { name: string; email: string }; slug: string }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="ml-1 rounded-full transition-shadow hover:ring-2 hover:ring-border" aria-label="Account menu">
+      <DropdownMenuTrigger
+        className="hover:ring-border ml-1 rounded-full transition-shadow hover:ring-2"
+        aria-label="Account menu"
+      >
         <Avatar name={user.name} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-60">
         <div className="px-2 py-2">
           <p className="truncate text-[13px] font-medium">{user.name}</p>
-          <p className="truncate text-[12px] text-muted-foreground">{user.email}</p>
+          <p className="text-muted-foreground truncate text-[12px]">{user.email}</p>
         </div>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

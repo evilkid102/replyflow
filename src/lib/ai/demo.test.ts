@@ -2,7 +2,10 @@ import { describe, expect, test } from 'vitest'
 import { demoAnalyze, demoDraft, demoRewrite, demoSummary } from './demo'
 import type { ConversationInput } from './types'
 
-function conversation(customerText: string, overrides: Partial<ConversationInput> = {}): ConversationInput {
+function conversation(
+  customerText: string,
+  overrides: Partial<ConversationInput> = {},
+): ConversationInput {
   return {
     subject: 'Help needed',
     customerName: 'Maya Patel',
@@ -41,7 +44,10 @@ describe('demoDraft', () => {
       conversation('How long does shipping take to New Zealand?', {
         knowledge: [
           { title: 'Warranty', body: 'Grinders carry a 12-month warranty.' },
-          { title: 'Shipping times', body: 'New Zealand shipping takes 5–8 business days. Free over $90.' },
+          {
+            title: 'Shipping times',
+            body: 'New Zealand shipping takes 5–8 business days. Free over $90.',
+          },
         ],
       }),
     )
@@ -58,9 +64,13 @@ describe('demoSummary', () => {
 
 describe('demoRewrite', () => {
   test('professional expands contractions and removes exclamation marks', () => {
-    expect(demoRewrite("I'm on it! We can't wait!", 'professional')).toBe('I am on it. We cannot wait.')
+    expect(demoRewrite("I'm on it! We can't wait!", 'professional')).toBe(
+      'I am on it. We cannot wait.',
+    )
   })
   test('empathetic adds acknowledgement when missing', () => {
-    expect(demoRewrite('Your refund is processed.', 'empathetic')).toMatch(/^I completely understand/)
+    expect(demoRewrite('Your refund is processed.', 'empathetic')).toMatch(
+      /^I completely understand/,
+    )
   })
 })

@@ -10,7 +10,13 @@ import type { InboxFilters } from '@/lib/validation'
 
 const SEARCH_DEBOUNCE_MS = 300
 
-export function InboxFilterBar({ filters, counts }: { filters: InboxFilters; counts: Record<'open' | 'pending' | 'resolved', number> }) {
+export function InboxFilterBar({
+  filters,
+  counts,
+}: {
+  filters: InboxFilters
+  counts: Record<'open' | 'pending' | 'resolved', number>
+}) {
   const router = useRouter()
   const pathname = usePathname()
   const params = useSearchParams()
@@ -36,9 +42,9 @@ export function InboxFilterBar({ filters, counts }: { filters: InboxFilters; cou
   }, [query])
 
   return (
-    <div className="space-y-2.5 border-b border-border px-4 pt-3 pb-3" aria-busy={isPending}>
+    <div className="border-border space-y-2.5 border-b px-4 pb-3 pt-3" aria-busy={isPending}>
       <div className="relative">
-        <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="text-muted-foreground pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2" />
         <Input
           type="search"
           value={query}
@@ -48,7 +54,12 @@ export function InboxFilterBar({ filters, counts }: { filters: InboxFilters; cou
           className="h-8 pl-8 text-[13px]"
         />
         {query && (
-          <button type="button" onClick={() => setQuery('')} aria-label="Clear search" className="absolute top-1/2 right-2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label="Clear search"
+            className="text-muted-foreground hover:text-foreground absolute right-2 top-1/2 -translate-y-1/2"
+          >
             <X className="size-3.5" />
           </button>
         )}
@@ -92,7 +103,11 @@ export function InboxFilterBar({ filters, counts }: { filters: InboxFilters; cou
         />
       </div>
       {filters.tag && (
-        <button type="button" onClick={() => setParam('tag', '', '')} className="inline-flex items-center gap-1 rounded-full bg-surface-muted px-2 py-0.5 text-[12px]">
+        <button
+          type="button"
+          onClick={() => setParam('tag', '', '')}
+          className="bg-surface-muted inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px]"
+        >
           #{filters.tag} <X className="size-3" />
         </button>
       )}

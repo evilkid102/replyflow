@@ -8,9 +8,18 @@ export function json(body: unknown, status = 200, headers: Record<string, string
 }
 
 /** Maps errors from public endpoints to safe JSON responses; internals are logged, never returned. */
-export function channelErrorResponse(err: unknown, context: string, headers: Record<string, string> = {}) {
+export function channelErrorResponse(
+  err: unknown,
+  context: string,
+  headers: Record<string, string> = {},
+) {
   if (err instanceof ChannelError) return json({ error: err.publicMessage }, err.status, headers)
-  if (err instanceof ZodError) return json({ error: 'Invalid request.', fields: err.issues.map((i) => i.path.join('.')) }, 400, headers)
+  if (err instanceof ZodError)
+    return json(
+      { error: 'Invalid request.', fields: err.issues.map((i) => i.path.join('.')) },
+      400,
+      headers,
+    )
   console.error(`[${context}]`, err instanceof Error ? err.message : 'unknown error')
   return json({ error: 'Something went wrong. Please try again.' }, 500, headers)
 }

@@ -16,8 +16,10 @@ export interface NotificationItem {
 const SEEN_KEY = 'rf-notifications-seen'
 
 const ACTION_LABELS: Record<string, (m: Record<string, unknown>) => string> = {
-  'conversation.assigned': (m) => `${m.actorName ?? 'A teammate'} assigned #${m.number ?? ''} to ${m.assigneeName ?? 'someone'}`,
-  'conversation.created': (m) => `New conversation #${m.number ?? ''}${m.channel ? ` via ${m.channel}` : ''}`,
+  'conversation.assigned': (m) =>
+    `${m.actorName ?? 'A teammate'} assigned #${m.number ?? ''} to ${m.assigneeName ?? 'someone'}`,
+  'conversation.created': (m) =>
+    `New conversation #${m.number ?? ''}${m.channel ? ` via ${m.channel}` : ''}`,
   'conversation.resolved': (m) => `${m.actorName ?? 'A teammate'} resolved #${m.number ?? ''}`,
   'member.joined': () => 'A new teammate joined the workspace',
   'member.invited': (m) => `${m.email ?? 'Someone'} was invited`,
@@ -36,7 +38,8 @@ export function NotificationCenter({ items, slug }: { items: NotificationItem[];
   const [shownSince, setShownSince] = useState<number | null>(null)
   const lastSeen = shownSince ?? Number(stored ?? 0)
 
-  const unread = lastSeen === null ? 0 : items.filter((i) => new Date(i.createdAt).getTime() > lastSeen).length
+  const unread =
+    lastSeen === null ? 0 : items.filter((i) => new Date(i.createdAt).getTime() > lastSeen).length
 
   function markSeen(open: boolean) {
     if (open) {
@@ -49,14 +52,19 @@ export function NotificationCenter({ items, slug }: { items: NotificationItem[];
 
   return (
     <Popover onOpenChange={markSeen}>
-      <PopoverTrigger className="relative flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground" aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}>
+      <PopoverTrigger
+        className="text-muted-foreground hover:bg-surface-muted hover:text-foreground relative flex size-8 items-center justify-center rounded-md transition-colors"
+        aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
+      >
         <Bell className="size-4" />
-        {unread > 0 && <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-accent ring-2 ring-surface" />}
+        {unread > 0 && (
+          <span className="bg-accent ring-surface absolute right-1.5 top-1.5 size-2 rounded-full ring-2" />
+        )}
       </PopoverTrigger>
       <PopoverContent className="w-80">
-        <div className="border-b border-border px-4 py-3 text-sm font-semibold">Activity</div>
+        <div className="border-border border-b px-4 py-3 text-sm font-semibold">Activity</div>
         {items.length === 0 ? (
-          <div className="flex flex-col items-center px-6 py-10 text-center text-[13px] text-muted-foreground">
+          <div className="text-muted-foreground flex flex-col items-center px-6 py-10 text-center text-[13px]">
             <BellOff className="mb-2 size-5" /> Nothing new from your team yet.
           </div>
         ) : (
@@ -65,10 +73,14 @@ export function NotificationCenter({ items, slug }: { items: NotificationItem[];
               const isUnread = lastSeen !== null && new Date(item.createdAt).getTime() > lastSeen
               return (
                 <li key={item.id} className="flex gap-3 px-4 py-2.5 text-[13px]">
-                  <span className={`mt-1.5 size-1.5 shrink-0 rounded-full ${isUnread ? 'bg-accent' : 'bg-transparent'}`} />
+                  <span
+                    className={`mt-1.5 size-1.5 shrink-0 rounded-full ${isUnread ? 'bg-accent' : 'bg-transparent'}`}
+                  />
                   <span className="min-w-0">
                     <span className="block">{describe(item)}</span>
-                    <span className="text-[12px] text-muted-foreground">{formatRelativeTime(item.createdAt)}</span>
+                    <span className="text-muted-foreground text-[12px]">
+                      {formatRelativeTime(item.createdAt)}
+                    </span>
                   </span>
                 </li>
               )

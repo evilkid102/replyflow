@@ -22,7 +22,8 @@ export default async function InboxPage({
           title="Select a conversation"
           description={
             <>
-              Pick a conversation from the list, or press <Kbd>J</Kbd> / <Kbd>K</Kbd> to move through them.
+              Pick a conversation from the list, or press <Kbd>J</Kbd> / <Kbd>K</Kbd> to move
+              through them.
             </>
           }
         />

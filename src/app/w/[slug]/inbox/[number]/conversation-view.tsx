@@ -27,11 +27,19 @@ export function ConversationView(props: ConversationViewProps) {
   return (
     <div className="flex h-full">
       <div className="flex min-w-0 flex-1 flex-col">
-        <Link href={backHref} className="flex items-center gap-1 border-b border-border px-4 py-2 text-[13px] text-muted-foreground md:hidden">
+        <Link
+          href={backHref}
+          className="border-border text-muted-foreground flex items-center gap-1 border-b px-4 py-2 text-[13px] md:hidden"
+        >
           <ArrowLeft className="size-3.5" /> All conversations
         </Link>
         <ConversationHeader {...props} />
-        <Thread messages={conversation.messages} members={members} customerName={conversation.customers?.name || conversation.customers?.email || 'Customer'} channel={conversation.channel} />
+        <Thread
+          messages={conversation.messages}
+          members={members}
+          customerName={conversation.customers?.name || conversation.customers?.email || 'Customer'}
+          channel={conversation.channel}
+        />
         <Composer
           slug={slug}
           conversationId={conversation.id}

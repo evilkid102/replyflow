@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { Toaster } from '@/components/ui/toaster'
 import { publicEnv } from '@/lib/env'
@@ -16,7 +17,10 @@ const instrumentSerif = Instrument_Serif({
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.appUrl),
-  title: { default: 'ReplyFlow: the calm shared inbox for small teams', template: '%s · ReplyFlow' },
+  title: {
+    default: 'ReplyFlow: the calm shared inbox for small teams',
+    template: '%s · ReplyFlow',
+  },
   description:
     'ReplyFlow is a shared inbox for small support teams, with AI reply drafts, summaries and triage included in every paid plan.',
   applicationName: 'ReplyFlow',
@@ -41,10 +45,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      </head>
       <body className="min-h-full">
+        <Script id="theme" strategy="beforeInteractive">
+          {THEME_SCRIPT}
+        </Script>
         {children}
         <Toaster />
       </body>

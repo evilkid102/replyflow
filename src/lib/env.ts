@@ -30,9 +30,9 @@ export const features = {
   get billing() {
     return Boolean(
       optionalEnv('STRIPE_SECRET_KEY') &&
-        optionalEnv('STRIPE_WEBHOOK_SECRET') &&
-        optionalEnv('STRIPE_PRICE_PRO') &&
-        optionalEnv('STRIPE_PRICE_BUSINESS'),
+      optionalEnv('STRIPE_WEBHOOK_SECRET') &&
+      optionalEnv('STRIPE_PRICE_PRO') &&
+      optionalEnv('STRIPE_PRICE_BUSINESS'),
     )
   },
   get demo() {

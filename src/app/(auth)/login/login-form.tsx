@@ -46,27 +46,46 @@ export function LoginForm({ next, notice, isDemoAvailable }: LoginFormProps) {
         subtitle={
           <>
             New to ReplyFlow?{' '}
-            <Link href="/signup" className="font-medium text-accent hover:underline">
+            <Link href="/signup" className="text-accent font-medium hover:underline">
               Create an account
             </Link>
           </>
         }
       />
       {notice && (
-        <p role="status" className="mb-4 rounded-md border border-border bg-surface-muted px-3 py-2.5 text-[13px]">
+        <p
+          role="status"
+          className="border-border bg-surface-muted mb-4 rounded-md border px-3 py-2.5 text-[13px]"
+        >
           {notice}
         </p>
       )}
       <FormError message={formError} />
       <form onSubmit={onSubmit} noValidate className="grid gap-4">
         <Field label="Email" htmlFor="email" error={errors.email?.message}>
-          <Input id="email" type="email" autoComplete="email" autoFocus aria-invalid={!!errors.email} {...form.register('email')} />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            autoFocus
+            aria-invalid={!!errors.email}
+            {...form.register('email')}
+          />
         </Field>
         <Field label="Password" htmlFor="password" error={errors.password?.message}>
-          <Input id="password" type="password" autoComplete="current-password" aria-invalid={!!errors.password} {...form.register('password')} />
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            aria-invalid={!!errors.password}
+            {...form.register('password')}
+          />
         </Field>
         <div className="-mt-1 text-right">
-          <Link href="/forgot-password" className="text-[13px] text-muted-foreground hover:text-foreground">
+          <Link
+            href="/forgot-password"
+            className="text-muted-foreground hover:text-foreground text-[13px]"
+          >
             Forgot password?
           </Link>
         </div>
@@ -76,10 +95,16 @@ export function LoginForm({ next, notice, isDemoAvailable }: LoginFormProps) {
       </form>
       {isDemoAvailable && (
         <>
-          <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
-            <span className="h-px flex-1 bg-border" /> or <span className="h-px flex-1 bg-border" />
+          <div className="text-muted-foreground my-6 flex items-center gap-3 text-xs">
+            <span className="bg-border h-px flex-1" /> or <span className="bg-border h-px flex-1" />
           </div>
-          <Button variant="secondary" size="lg" className="w-full" onClick={openDemo} isLoading={isDemoPending}>
+          <Button
+            variant="secondary"
+            size="lg"
+            className="w-full"
+            onClick={openDemo}
+            isLoading={isDemoPending}
+          >
             <PlayCircle /> Explore the live demo
           </Button>
         </>

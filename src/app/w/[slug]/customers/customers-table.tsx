@@ -30,41 +30,75 @@ export interface CustomerRow {
 }
 
 // Module scope keeps features stable across renders (required by TanStack Table v9).
-const features = tableFeatures({ rowSortingFeature, sortedRowModel: createSortedRowModel(), sortFns })
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+})
 const col = createColumnHelper<typeof features, CustomerRow>()
 
 export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow[] }) {
   const [sorting, setSorting] = useState<SortingState>([])
   const [filter, setFilter] = useState('')
 
-  const columns = useMemo(() => col.columns([
-    col.accessor((r) => r.name || r.email, {
-      id: 'name',
-      header: 'Customer',
-      cell: ({ row }) => (
-        <Link href={`/w/${slug}/customers/${row.original.id}`} className="flex items-center gap-3 font-medium hover:underline">
-          <Avatar name={row.original.name || row.original.email} size="sm" />
-          <span className="min-w-0">
-            <span className="block truncate">{row.original.name || 'Unnamed'}</span>
-            <span className="block truncate text-[12px] font-normal text-muted-foreground">{row.original.email}</span>
-          </span>
-        </Link>
-      ),
-    }),
-    col.accessor('company', { header: 'Company', cell: (i) => i.getValue() || <span className="text-muted-foreground">-</span> }),
-    col.accessor('tags', {
-      header: 'Tags',
-      enableSorting: false,
-      cell: (i) => <div className="flex flex-wrap gap-1">{i.getValue().map((t) => <Badge key={t} tone={t === 'vip' ? 'violet' : 'neutral'}>{t}</Badge>)}</div>,
-    }),
-    col.accessor('conversations', { header: 'Conversations', cell: (i) => <span className="tabular">{i.getValue()}</span> }),
-    col.accessor('createdAt', { header: 'Added', cell: (i) => <span className="text-muted-foreground">{formatRelativeTime(i.getValue())}</span> }),
-  ]), [slug])
+  const columns = useMemo(
+    () =>
+      col.columns([
+        col.accessor((r) => r.name || r.email, {
+          id: 'name',
+          header: 'Customer',
+          cell: ({ row }) => (
+            <Link
+              href={`/w/${slug}/customers/${row.original.id}`}
+              className="flex items-center gap-3 font-medium hover:underline"
+            >
+              <Avatar name={row.original.name || row.original.email} size="sm" />
+              <span className="min-w-0">
+                <span className="block truncate">{row.original.name || 'Unnamed'}</span>
+                <span className="text-muted-foreground block truncate text-[12px] font-normal">
+                  {row.original.email}
+                </span>
+              </span>
+            </Link>
+          ),
+        }),
+        col.accessor('company', {
+          header: 'Company',
+          cell: (i) => i.getValue() || <span className="text-muted-foreground">-</span>,
+        }),
+        col.accessor('tags', {
+          header: 'Tags',
+          enableSorting: false,
+          cell: (i) => (
+            <div className="flex flex-wrap gap-1">
+              {i.getValue().map((t) => (
+                <Badge key={t} tone={t === 'vip' ? 'violet' : 'neutral'}>
+                  {t}
+                </Badge>
+              ))}
+            </div>
+          ),
+        }),
+        col.accessor('conversations', {
+          header: 'Conversations',
+          cell: (i) => <span className="tabular">{i.getValue()}</span>,
+        }),
+        col.accessor('createdAt', {
+          header: 'Added',
+          cell: (i) => (
+            <span className="text-muted-foreground">{formatRelativeTime(i.getValue())}</span>
+          ),
+        }),
+      ]),
+    [slug],
+  )
 
   const filtered = useMemo(() => {
     const q = filter.trim().toLowerCase()
     if (!q) return rows
-    return rows.filter((r) => [r.name, r.email, r.company, ...r.tags].some((f) => f.toLowerCase().includes(q)))
+    return rows.filter((r) =>
+      [r.name, r.email, r.company, ...r.tags].some((f) => f.toLowerCase().includes(q)),
+    )
   }, [rows, filter])
 
   const table = useTable({
@@ -78,7 +112,11 @@ export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow
   if (rows.length === 0) {
     return (
       <Card>
-        <EmptyState icon={<UsersRound />} title="No customers yet" description="Customers are added automatically when they message you, or you can add one manually." />
+        <EmptyState
+          icon={<UsersRound />}
+          title="No customers yet"
+          description="Customers are added automatically when they message you, or you can add one manually."
+        />
       </Card>
     )
   }
@@ -86,12 +124,20 @@ export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow
   const visible = table.getRowModel().rows
   return (
     <Card className="overflow-hidden">
-      <div className="flex items-center gap-3 border-b border-border p-3">
+      <div className="border-border flex items-center gap-3 border-b p-3">
         <div className="relative w-full max-w-xs">
-          <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filter by name, email, company or tag" aria-label="Filter customers" className="h-8 pl-8 text-[13px]" />
+          <Search className="text-muted-foreground pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2" />
+          <Input
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            placeholder="Filter by name, email, company or tag"
+            aria-label="Filter customers"
+            className="h-8 pl-8 text-[13px]"
+          />
         </div>
-        <span className="tabular ml-auto text-[12.5px] text-muted-foreground">{visible.length} of {rows.length}</span>
+        <span className="tabular text-muted-foreground ml-auto text-[12.5px]">
+          {visible.length} of {rows.length}
+        </span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-[13.5px]">
@@ -101,11 +147,28 @@ export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow
                 {hg.headers.map((h) => {
                   const sorted = h.column.getIsSorted()
                   return (
-                    <th key={h.id} scope="col" aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'} className="px-4 py-2.5 text-left text-[12px] font-medium text-muted-foreground">
+                    <th
+                      key={h.id}
+                      scope="col"
+                      aria-sort={
+                        sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'
+                      }
+                      className="text-muted-foreground px-4 py-2.5 text-left text-[12px] font-medium"
+                    >
                       {h.column.getCanSort() ? (
-                        <button type="button" onClick={h.column.getToggleSortingHandler()} className="inline-flex items-center gap-1 hover:text-foreground">
+                        <button
+                          type="button"
+                          onClick={h.column.getToggleSortingHandler()}
+                          className="hover:text-foreground inline-flex items-center gap-1"
+                        >
                           {flexRender(h.column.columnDef.header, h.getContext())}
-                          {sorted === 'asc' ? <ArrowUp className="size-3" /> : sorted === 'desc' ? <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-40" />}
+                          {sorted === 'asc' ? (
+                            <ArrowUp className="size-3" />
+                          ) : sorted === 'desc' ? (
+                            <ArrowDown className="size-3" />
+                          ) : (
+                            <ArrowUpDown className="size-3 opacity-40" />
+                          )}
                         </button>
                       ) : (
                         flexRender(h.column.columnDef.header, h.getContext())
@@ -116,17 +179,23 @@ export function CustomersTable({ slug, rows }: { slug: string; rows: CustomerRow
               </tr>
             ))}
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody className="divide-border divide-y">
             {visible.map((row) => (
-              <tr key={row.id} className="transition-colors hover:bg-surface-muted/50">
+              <tr key={row.id} className="hover:bg-surface-muted/50 transition-colors">
                 {row.getAllCells().map((cell) => (
-                  <td key={cell.id} className="px-4 py-3 align-middle">{flexRender(cell.column.columnDef.cell, cell.getContext())}</td>
+                  <td key={cell.id} className="px-4 py-3 align-middle">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
                 ))}
               </tr>
             ))}
           </tbody>
         </table>
-        {visible.length === 0 && <p className="py-10 text-center text-[13px] text-muted-foreground">No customers match “{filter}”.</p>}
+        {visible.length === 0 && (
+          <p className="text-muted-foreground py-10 text-center text-[13px]">
+            No customers match “{filter}”.
+          </p>
+        )}
       </div>
     </Card>
   )

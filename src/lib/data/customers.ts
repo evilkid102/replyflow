@@ -23,7 +23,8 @@ export async function findOrCreateCustomer(
   if (findError) throw findError
   if (existing) {
     // Fill in a missing name without overwriting one an agent set.
-    if (!existing.name && name) await supabase.from('customers').update({ name }).eq('id', existing.id)
+    if (!existing.name && name)
+      await supabase.from('customers').update({ name }).eq('id', existing.id)
     return existing.id
   }
 

@@ -22,7 +22,13 @@ interface ConversationListProps {
   filters: InboxFilters
 }
 
-export function ConversationList({ slug, items, members, activeNumber, filters }: ConversationListProps) {
+export function ConversationList({
+  slug,
+  items,
+  members,
+  activeNumber,
+  filters,
+}: ConversationListProps) {
   const router = useRouter()
   const params = useSearchParams()
   const query = params.toString()
@@ -36,7 +42,8 @@ export function ConversationList({ slug, items, members, activeNumber, filters }
       if (target.closest('input, textarea, [contenteditable], [role="dialog"]')) return
       if (e.key !== 'j' && e.key !== 'k') return
       const index = items.findIndex((c) => c.number === activeNumber)
-      const nextIndex = e.key === 'j' ? Math.min(items.length - 1, index + 1) : Math.max(0, index - 1)
+      const nextIndex =
+        e.key === 'j' ? Math.min(items.length - 1, index + 1) : Math.max(0, index - 1)
       const next = items[index === -1 ? 0 : nextIndex]
       if (next) router.push(hrefFor(next.number), { scroll: false })
     }
@@ -46,12 +53,20 @@ export function ConversationList({ slug, items, members, activeNumber, filters }
 
   if (items.length === 0) {
     return filters.q ? (
-      <EmptyState icon={<SearchX />} title="No matches" description={`Nothing matches “${filters.q}” with the current filters.`} />
+      <EmptyState
+        icon={<SearchX />}
+        title="No matches"
+        description={`Nothing matches “${filters.q}” with the current filters.`}
+      />
     ) : (
       <EmptyState
         icon={<Inbox />}
         title={filters.status === 'open' ? 'Inbox zero 🎉' : 'Nothing here'}
-        description={filters.status === 'open' ? 'No open conversations. New messages from your chat widget or email will appear here.' : 'No conversations match these filters.'}
+        description={
+          filters.status === 'open'
+            ? 'No open conversations. New messages from your chat widget or email will appear here.'
+            : 'No conversations match these filters.'
+        }
       />
     )
   }
@@ -78,24 +93,47 @@ export function ConversationList({ slug, items, members, activeNumber, filters }
                 scroll={false}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative flex gap-3 border-b border-border px-4 py-3 transition-colors',
+                  'border-border relative flex gap-3 border-b px-4 py-3 transition-colors',
                   isActive ? 'bg-accent-soft' : 'hover:bg-surface-muted/70',
                 )}
               >
-                {isActive && <span className="absolute inset-y-0 left-0 w-0.5 bg-accent" />}
+                {isActive && <span className="bg-accent absolute inset-y-0 left-0 w-0.5" />}
                 <Avatar name={name} size="md" className="mt-0.5" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className={cn('truncate text-[13.5px]', isAwaiting ? 'font-semibold' : 'font-medium')}>{name}</span>
-                    {isAwaiting && <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-label="Awaiting reply" />}
-                    <span className="tabular ml-auto shrink-0 text-[11.5px] text-muted-foreground">{formatRelativeTime(c.last_message_at)}</span>
+                    <span
+                      className={cn(
+                        'truncate text-[13.5px]',
+                        isAwaiting ? 'font-semibold' : 'font-medium',
+                      )}
+                    >
+                      {name}
+                    </span>
+                    {isAwaiting && (
+                      <span
+                        className="bg-accent size-1.5 shrink-0 rounded-full"
+                        aria-label="Awaiting reply"
+                      />
+                    )}
+                    <span className="tabular text-muted-foreground ml-auto shrink-0 text-[11.5px]">
+                      {formatRelativeTime(c.last_message_at)}
+                    </span>
                   </div>
-                  <p className={cn('mt-0.5 truncate text-[13px]', isAwaiting ? 'text-foreground' : 'text-foreground/85')}>{c.subject}</p>
-                  <p className="mt-0.5 line-clamp-1 text-[12.5px] text-muted-foreground">
-                    {c.preview?.author_type === 'agent' && <span className="text-muted-foreground/80">Reply: </span>}
+                  <p
+                    className={cn(
+                      'mt-0.5 truncate text-[13px]',
+                      isAwaiting ? 'text-foreground' : 'text-foreground/85',
+                    )}
+                  >
+                    {c.subject}
+                  </p>
+                  <p className="text-muted-foreground mt-0.5 line-clamp-1 text-[12.5px]">
+                    {c.preview?.author_type === 'agent' && (
+                      <span className="text-muted-foreground/80">Reply: </span>
+                    )}
                     {c.preview?.body ?? ''}
                   </p>
-                  <div className="mt-1.5 flex items-center gap-2 text-[11.5px] text-muted-foreground">
+                  <div className="text-muted-foreground mt-1.5 flex items-center gap-2 text-[11.5px]">
                     <span className="tabular">#{c.number}</span>
                     <ChannelIcon className="size-3" aria-label={c.channel} />
                     {c.priority !== 'normal' && <PriorityIcon priority={c.priority} showLabel />}

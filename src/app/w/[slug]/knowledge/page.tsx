@@ -30,15 +30,19 @@ export default async function KnowledgePage({ params }: { params: Promise<{ slug
         title="Knowledge base"
         description={
           <>
-            Policies and answers the AI uses to draft accurate replies. {articles.length} of {formatLimit(ctx.limits.knowledge_articles)} articles used.
+            Policies and answers the AI uses to draft accurate replies. {articles.length} of{' '}
+            {formatLimit(ctx.limits.knowledge_articles)} articles used.
           </>
         }
         actions={canManage ? <ArticleDialog slug={slug} /> : undefined}
       />
-      <div className="mb-5 flex items-start gap-3 rounded-lg border border-ember-200 bg-ember-50/60 p-4 text-[13px] dark:border-ember-900 dark:bg-ember-500/5">
-        <Sparkles className="mt-0.5 size-4 shrink-0 text-ember-500" />
+      <div className="border-ember-200 bg-ember-50/60 dark:border-ember-900 dark:bg-ember-500/5 mb-5 flex items-start gap-3 rounded-lg border p-4 text-[13px]">
+        <Sparkles className="text-ember-500 mt-0.5 size-4 shrink-0" />
         <p>
-          <strong className="font-medium">How this is used:</strong> AI drafts only state facts found here or in the conversation. Missing details appear as placeholders like <code className="rounded bg-surface px-1">[confirm refund amount]</code> for you to fill in.
+          <strong className="font-medium">How this is used:</strong> AI drafts only state facts
+          found here or in the conversation. Missing details appear as placeholders like{' '}
+          <code className="bg-surface rounded px-1">[confirm refund amount]</code> for you to fill
+          in.
         </p>
       </div>
       {articles.length === 0 ? (
@@ -54,12 +58,16 @@ export default async function KnowledgePage({ params }: { params: Promise<{ slug
         <ul className="grid gap-3">
           {articles.map((a) => (
             <li key={a.id}>
-              <Card className="group p-5 transition-shadow hover:shadow-pop">
+              <Card className="hover:shadow-pop group p-5 transition-shadow">
                 <div className="flex items-start gap-3">
                   <div className="min-w-0 flex-1">
                     <h2 className="text-[14.5px] font-semibold">{a.title}</h2>
-                    <p className="mt-1 line-clamp-3 text-[13.5px] whitespace-pre-wrap text-muted-foreground">{a.body}</p>
-                    <p className="mt-2 text-[12px] text-muted-foreground">Updated {formatRelativeTime(a.updated_at)}</p>
+                    <p className="text-muted-foreground mt-1 line-clamp-3 whitespace-pre-wrap text-[13.5px]">
+                      {a.body}
+                    </p>
+                    <p className="text-muted-foreground mt-2 text-[12px]">
+                      Updated {formatRelativeTime(a.updated_at)}
+                    </p>
                   </div>
                   {canManage && <ArticleActions slug={slug} article={a} />}
                 </div>

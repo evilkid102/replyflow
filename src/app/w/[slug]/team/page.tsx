@@ -25,7 +25,12 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
   const supabase = await createClient()
   const [members, { data: invites }] = await Promise.all([
     listMembers(ctx),
-    supabase.from('invitations').select('id, email, role, expires_at, created_at').eq('workspace_id', ctx.workspace.id).is('accepted_at', null).order('created_at', { ascending: false }),
+    supabase
+      .from('invitations')
+      .select('id, email, role, expires_at, created_at')
+      .eq('workspace_id', ctx.workspace.id)
+      .is('accepted_at', null)
+      .order('created_at', { ascending: false }),
   ])
   const canManage = can(ctx.role, 'team.manage') && !ctx.workspace.is_demo
   const pending = (invites ?? []).filter((i) => new Date(i.expires_at) > new Date())
@@ -35,22 +40,45 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
       <PageHeader
         title="Team"
         description={`${members.length + pending.length} of ${formatLimit(ctx.limits.seats)} seats used on the ${ctx.workspace.plan} plan.`}
-        actions={canManage ? <InviteDialog slug={slug} canInviteAdmin={ctx.limits.has_admin_role} /> : undefined}
+        actions={
+          canManage ? (
+            <InviteDialog slug={slug} canInviteAdmin={ctx.limits.has_admin_role} />
+          ) : undefined
+        }
       />
-      {ctx.workspace.is_demo && <p className="mb-4 rounded-md border border-border bg-surface-muted px-3 py-2 text-[13px] text-muted-foreground">Team management is disabled in the shared demo.</p>}
+      {ctx.workspace.is_demo && (
+        <p className="border-border bg-surface-muted text-muted-foreground mb-4 rounded-md border px-3 py-2 text-[13px]">
+          Team management is disabled in the shared demo.
+        </p>
+      )}
 
       <Card>
-        <ul className="divide-y divide-border">
+        <ul className="divide-border divide-y">
           {members.map((m) => (
             <li key={m.id} className="flex items-center gap-3 px-5 py-3.5">
               <Avatar name={m.name} />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[14px] font-medium">{m.name}{m.id === ctx.user.id && <span className="ml-1.5 text-muted-foreground">(you)</span>}</p>
-                <p className="truncate text-[12.5px] text-muted-foreground">{m.email}</p>
+                <p className="truncate text-[14px] font-medium">
+                  {m.name}
+                  {m.id === ctx.user.id && (
+                    <span className="text-muted-foreground ml-1.5">(you)</span>
+                  )}
+                </p>
+                <p className="text-muted-foreground truncate text-[12.5px]">{m.email}</p>
               </div>
-              <Badge tone={m.role === 'owner' ? 'accent' : m.role === 'admin' ? 'violet' : 'neutral'} title={ROLE_COPY[m.role]} className="capitalize">{m.role}</Badge>
+              <Badge
+                tone={m.role === 'owner' ? 'accent' : m.role === 'admin' ? 'violet' : 'neutral'}
+                title={ROLE_COPY[m.role]}
+                className="capitalize"
+              >
+                {m.role}
+              </Badge>
               {canManage && m.role !== 'owner' && m.id !== ctx.user.id && (
-                <MemberActions slug={slug} member={{ id: m.id, name: m.name, role: m.role }} canPromote={ctx.limits.has_admin_role} />
+                <MemberActions
+                  slug={slug}
+                  member={{ id: m.id, name: m.name, role: m.role }}
+                  canPromote={ctx.limits.has_admin_role}
+                />
               )}
             </li>
           ))}
@@ -59,16 +87,23 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
 
       {pending.length > 0 && (
         <Card className="mt-6">
-          <CardHeader><CardTitle>Pending invitations</CardTitle></CardHeader>
-          <ul className="divide-y divide-border border-t border-border">
+          <CardHeader>
+            <CardTitle>Pending invitations</CardTitle>
+          </CardHeader>
+          <ul className="divide-border border-border divide-y border-t">
             {pending.map((i) => (
               <li key={i.id} className="flex items-center gap-3 px-5 py-3">
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[13.5px] font-medium">{i.email}</p>
-                  <p className="text-[12px] text-muted-foreground">Invited {formatRelativeTime(i.created_at)} · expires {formatRelativeTime(i.expires_at)}</p>
+                  <p className="text-muted-foreground text-[12px]">
+                    Invited {formatRelativeTime(i.created_at)} · expires{' '}
+                    {formatRelativeTime(i.expires_at)}
+                  </p>
                 </div>
                 <Badge className="capitalize">{i.role}</Badge>
-                {canManage && <RevokeInviteButton slug={slug} invitationId={i.id} email={i.email} />}
+                {canManage && (
+                  <RevokeInviteButton slug={slug} invitationId={i.id} email={i.email} />
+                )}
               </li>
             ))}
           </ul>
@@ -77,9 +112,9 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
 
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
         {(Object.keys(ROLE_COPY) as Array<keyof typeof ROLE_COPY>).map((role) => (
-          <div key={role} className="rounded-lg border border-border p-4">
+          <div key={role} className="border-border rounded-lg border p-4">
             <p className="text-[13px] font-semibold capitalize">{role}</p>
-            <p className="mt-1 text-[12.5px] text-muted-foreground">{ROLE_COPY[role]}</p>
+            <p className="text-muted-foreground mt-1 text-[12.5px]">{ROLE_COPY[role]}</p>
           </div>
         ))}
       </div>

@@ -15,14 +15,25 @@ export async function startCheckout(slug: string, plan: unknown) {
   const result = await runWorkspaceAction(slug, 'billing.checkout', async (ctx) => {
     assertCan(ctx, 'billing.manage')
     const stripe = getStripe()
-    if (!stripe) return fail('not_configured', 'Billing isn’t set up on this deployment yet. See docs/billing.md.')
+    if (!stripe)
+      return fail(
+        'not_configured',
+        'Billing isn’t set up on this deployment yet. See docs/billing.md.',
+      )
     const target = planSchema.parse(plan)
 
     const supabase = await createClient()
-    const { data: existing } = await supabase.from('subscriptions').select('stripe_customer_id, stripe_subscription_id, status').eq('workspace_id', ctx.workspace.id).maybeSingle()
+    const { data: existing } = await supabase
+      .from('subscriptions')
+      .select('stripe_customer_id, stripe_subscription_id, status')
+      .eq('workspace_id', ctx.workspace.id)
+      .maybeSingle()
     if (existing?.stripe_subscription_id && existing.status !== 'canceled') {
       // Plan changes for existing subscribers go through the portal (proration handled by Stripe).
-      return fail('conflict', 'You already have a subscription. Use “Manage billing” to change plans.')
+      return fail(
+        'conflict',
+        'You already have a subscription. Use “Manage billing” to change plans.',
+      )
     }
 
     const base = `${publicEnv.appUrl}/w/${slug}/settings/billing`
@@ -50,8 +61,13 @@ export async function openBillingPortal(slug: string) {
     const stripe = getStripe()
     if (!stripe) return fail('not_configured', 'Billing isn’t set up on this deployment yet.')
     const supabase = await createClient()
-    const { data } = await supabase.from('subscriptions').select('stripe_customer_id').eq('workspace_id', ctx.workspace.id).maybeSingle()
-    if (!data?.stripe_customer_id) return fail('not_found', 'No billing account yet. Choose a plan first.')
+    const { data } = await supabase
+      .from('subscriptions')
+      .select('stripe_customer_id')
+      .eq('workspace_id', ctx.workspace.id)
+      .maybeSingle()
+    if (!data?.stripe_customer_id)
+      return fail('not_found', 'No billing account yet. Choose a plan first.')
     const session = await stripe.billingPortal.sessions.create({
       customer: data.stripe_customer_id,
       return_url: `${publicEnv.appUrl}/w/${slug}/settings/billing`,

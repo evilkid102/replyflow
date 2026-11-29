@@ -20,14 +20,30 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <AuthHeading title="Choose a new password" subtitle="Use at least 10 characters. A passphrase works well." />
+      <AuthHeading
+        title="Choose a new password"
+        subtitle="Use at least 10 characters. A passphrase works well."
+      />
       <FormError message={formError} />
       <form onSubmit={onSubmit} noValidate className="grid gap-4">
         <Field label="New password" htmlFor="password" error={errors.password?.message}>
-          <Input id="password" type="password" autoComplete="new-password" autoFocus aria-invalid={!!errors.password} {...form.register('password')} />
+          <Input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            autoFocus
+            aria-invalid={!!errors.password}
+            {...form.register('password')}
+          />
         </Field>
         <Field label="Confirm password" htmlFor="confirm" error={errors.confirm?.message}>
-          <Input id="confirm" type="password" autoComplete="new-password" aria-invalid={!!errors.confirm} {...form.register('confirm')} />
+          <Input
+            id="confirm"
+            type="password"
+            autoComplete="new-password"
+            aria-invalid={!!errors.confirm}
+            {...form.register('confirm')}
+          />
         </Field>
         <Button type="submit" size="lg" isLoading={isPending}>
           Update password
