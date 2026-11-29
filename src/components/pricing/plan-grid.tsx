@@ -1,4 +1,4 @@
-import { formatCurrency } from '@side-projects/shared-utils'
+import { formatCurrency } from '@/lib/shared'
 import { Check } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { PLAN_DETAILS } from '@/lib/plans'

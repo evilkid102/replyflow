@@ -1,6 +1,6 @@
 'use client'
 
-import { formatRelativeTime } from '@side-projects/shared-utils'
+import { formatRelativeTime } from '@/lib/shared'
 import { Inbox, Mail, MessageCircle, PenLine, SearchX } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'

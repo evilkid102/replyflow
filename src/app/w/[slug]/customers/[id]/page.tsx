@@ -1,4 +1,4 @@
-import { formatRelativeTime } from '@side-projects/shared-utils'
+import { formatRelativeTime } from '@/lib/shared'
 import { Building2, Mail, MessagesSquare, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'

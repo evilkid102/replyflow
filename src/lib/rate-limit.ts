@@ -1,5 +1,5 @@
 import 'server-only'
-import { createRateLimiter, optionalEnv } from '@side-projects/shared-utils'
+import { createRateLimiter, optionalEnv } from '@/lib/shared'
 import { headers } from 'next/headers'
 
 const MINUTE = 60_000

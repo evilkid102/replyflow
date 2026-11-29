@@ -1,6 +1,6 @@
 'use client'
 
-import { formatRelativeTime } from '@side-projects/shared-utils'
+import { formatRelativeTime } from '@/lib/shared'
 import {
   createColumnHelper,
   createSortedRowModel,

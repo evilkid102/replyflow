@@ -1,4 +1,4 @@
-import { checkLimit } from '@side-projects/shared-utils'
+import { checkLimit } from '@/lib/shared'
 import { Info } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PlanGrid } from '@/components/pricing/plan-grid'

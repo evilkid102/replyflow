@@ -1,5 +1,5 @@
 import 'server-only'
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 import Stripe from 'stripe'
 import type { createAdminClient } from '@/lib/supabase/admin'
 import type { PlanTier } from '@/lib/supabase/types'

@@ -1,4 +1,4 @@
-import { formatRelativeTime } from '@side-projects/shared-utils'
+import { formatRelativeTime } from '@/lib/shared'
 import { BookOpen, Sparkles } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PageHeader } from '@/components/app/page-header'

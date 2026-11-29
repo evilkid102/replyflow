@@ -1,6 +1,6 @@
 'use server'
 
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 import { redirect } from 'next/navigation'
 import { fail, ok, toActionError, type ActionResult } from '@/lib/actions/result'
 import { publicEnv } from '@/lib/env'

@@ -1,7 +1,7 @@
 'use client'
 
-import { AnimatedNumber } from '@side-projects/shared-ui'
-import { formatDuration } from '@side-projects/shared-utils'
+import { AnimatedNumber } from '@/components/motion'
+import { formatDuration } from '@/lib/shared'
 import { ArrowDownRight, ArrowUpRight, Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Tooltip } from '@/components/ui/menu'

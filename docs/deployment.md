@@ -6,9 +6,8 @@ that are enough to launch.
 ## 1. Create the Supabase project
 
 1. Create a project at supabase.com and pick the region closest to your customers.
-2. Install the CLI (already a dev dependency) and link it:
+2. Install the CLI (already a dev dependency) and link it from the repository root:
    ```bash
-   cd apps/replyflow
    npx supabase login
    npx supabase link --project-ref <your-project-ref>
    npx supabase db push            # applies everything in supabase/migrations
@@ -23,8 +22,8 @@ that are enough to launch.
 
 ## 2. Deploy to Vercel
 
-1. Import the GitHub repository and set **Root Directory** to `apps/replyflow`. Vercel detects
-   pnpm workspaces automatically.
+1. Import the GitHub repository. The app lives at the repository root, so no root-directory
+   setting is needed.
 2. Add environment variables (Production and Preview):
 
 | Variable                                                                                  | Required | Notes                                                             |

@@ -1,7 +1,7 @@
 import 'server-only'
 import Anthropic from '@anthropic-ai/sdk'
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod'
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 import { buildSystemPrompt, formatThread, rewritePrompt, TASKS } from './prompts'
 import {
   AiError,

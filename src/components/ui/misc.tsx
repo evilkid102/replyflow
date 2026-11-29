@@ -1,6 +1,6 @@
 'use client'
 
-import { initials } from '@side-projects/shared-utils'
+import { initials } from '@/lib/shared'
 import { motion } from 'motion/react'
 import { Switch as SwitchPrimitive } from 'radix-ui'
 import { useId, type ComponentProps, type ReactNode } from 'react'

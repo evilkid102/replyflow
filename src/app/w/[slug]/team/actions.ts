@@ -1,6 +1,6 @@
 'use server'
 
-import { checkLimit } from '@side-projects/shared-utils'
+import { checkLimit } from '@/lib/shared'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { logActivity } from '@/lib/activity'

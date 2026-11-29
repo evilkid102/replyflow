@@ -1,5 +1,5 @@
 import 'server-only'
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 
 export type DeliveryOutcome = 'sent' | 'failed' | 'not_configured'
 

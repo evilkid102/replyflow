@@ -18,8 +18,7 @@ anything is sent.
 Requirements: Node 20.11+, pnpm 9, Docker Desktop.
 
 ```bash
-pnpm install                       # from the monorepo root
-cd apps/replyflow
+pnpm install
 pnpm db:start                      # local Supabase in Docker (ports 553xx)
 pnpm db:reset                      # apply migrations + seed the demo workspace
 cp .env.example .env.local         # then paste values from `npx supabase status`

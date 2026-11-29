@@ -1,4 +1,4 @@
-import { Reveal } from '@side-projects/shared-ui'
+import { Reveal } from '@/components/motion'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PlanGrid } from '@/components/pricing/plan-grid'

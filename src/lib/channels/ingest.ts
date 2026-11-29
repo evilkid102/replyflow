@@ -1,5 +1,5 @@
 import 'server-only'
-import { checkLimit } from '@side-projects/shared-utils'
+import { checkLimit } from '@/lib/shared'
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { findOrCreateCustomer } from '@/lib/data/customers'
 import type { createAdminClient } from '@/lib/supabase/admin'

@@ -1,4 +1,4 @@
-import { formatDuration } from '@side-projects/shared-utils'
+import { formatDuration } from '@/lib/shared'
 import { Download } from 'lucide-react'
 import type { Metadata } from 'next'
 import { PageHeader } from '@/components/app/page-header'

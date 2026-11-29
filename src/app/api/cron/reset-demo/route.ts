@@ -1,4 +1,4 @@
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { createAdminClient } from '@/lib/supabase/admin'

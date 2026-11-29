@@ -1,5 +1,5 @@
 import 'server-only'
-import { optionalEnv } from '@side-projects/shared-utils'
+import { optionalEnv } from '@/lib/shared'
 import { createAnthropicAssistant } from './anthropic'
 import { createDemoAssistant } from './demo'
 import type { AiAssistant } from './types'

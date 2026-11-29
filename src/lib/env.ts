@@ -1,4 +1,4 @@
-import { optionalEnv, requireEnv } from '@side-projects/shared-utils'
+import { optionalEnv, requireEnv } from '@/lib/shared'
 
 /**
  * Central, typed access to configuration. Public values are inlined by Next at build time, so they

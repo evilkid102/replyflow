@@ -19,8 +19,6 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
     "@hookform/resolvers": "^7.0.9",
-    "@side-projects/shared-ui": "workspace:^",
-    "@side-projects/shared-utils": "workspace:^",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "@tanstack/react-table": "^9.3.1",
@@ -43,7 +41,6 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "@side-projects/shared-config": "workspace:^",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

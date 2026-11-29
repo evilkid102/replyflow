@@ -1,6 +1,6 @@
 'use client'
 
-import { formatDuration } from '@side-projects/shared-utils'
+import { formatDuration } from '@/lib/shared'
 import { Building2, Mail, RefreshCw, Sparkles, Star } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import Link from 'next/link'

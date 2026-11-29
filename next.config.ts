@@ -13,7 +13,6 @@ const securityHeaders = [
 ]
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@side-projects/shared-ui', '@side-projects/shared-utils'],
   poweredByHeader: false,
   turbopack: {
     rules: {

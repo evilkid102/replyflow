@@ -1,5 +1,5 @@
-import { Stagger, StaggerItem } from '@side-projects/shared-ui'
-import { formatRelativeTime } from '@side-projects/shared-utils'
+import { Stagger, StaggerItem } from '@/components/motion'
+import { formatRelativeTime } from '@/lib/shared'
 import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'

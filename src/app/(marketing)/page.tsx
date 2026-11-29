@@ -1,4 +1,4 @@
-import { Reveal } from '@side-projects/shared-ui'
+import { Reveal } from '@/components/motion'
 import {
   ArrowRight,
   BarChart3,
