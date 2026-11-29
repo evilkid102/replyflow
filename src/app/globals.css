@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+/*
+ * ReplyFlow design system
+ * Personality: calm, warm, fast. Ember coral accent on warm stone neutrals, deep ink navigation.
+ * All colours are tokens; components never hard-code hex values.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+
+  /* Ember: brand accent */
+  --color-ember-50: #fff4f0;
+  --color-ember-100: #ffe5db;
+  --color-ember-200: #ffc8b4;
+  --color-ember-300: #ffa184;
+  --color-ember-400: #f77a57;
+  --color-ember-500: #e8553a;
+  --color-ember-600: #cf3f25;
+  --color-ember-700: #ad321d;
+  --color-ember-800: #8c2b1b;
+  --color-ember-900: #73271a;
+
+  /* Ink: navigation surfaces */
+  --color-ink-800: #1f1c1a;
+  --color-ink-900: #161412;
+  --color-ink-950: #0e0d0c;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.05);
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 2px 8px -2px rgb(28 25 23 / 0.06);
+  --shadow-pop: 0 4px 12px -2px rgb(28 25 23 / 0.12), 0 12px 32px -8px rgb(28 25 23 / 0.18);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 160ms var(--ease-out-quint);
+  --animate-fade-out: fade-out 120ms ease-in;
+  --animate-dialog-in: dialog-in 220ms var(--ease-out-quint);
+  --animate-dialog-out: dialog-out 140ms ease-in;
+  --animate-pop-in: pop-in 160ms var(--ease-out-quint);
+  --animate-pop-out: pop-out 110ms ease-in;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -48%) scale(0.97);
+    }
+  }
+  @keyframes dialog-out {
+    to {
+      opacity: 0;
+      transform: translate(-50%, -49%) scale(0.98);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(-3px);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/* Semantic tokens: light */
+:root {
+  --background: var(--color-stone-50);
+  --surface: #ffffff;
+  --surface-muted: var(--color-stone-100);
+  --foreground: var(--color-stone-900);
+  --muted-foreground: var(--color-stone-500);
+  --border: var(--color-stone-200);
+  --border-strong: var(--color-stone-300);
+  --ring: var(--color-ember-400);
+  --accent: var(--color-ember-500);
+  --accent-foreground: #ffffff;
+  --accent-soft: var(--color-ember-50);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #12100f;
+  --surface: #1a1816;
+  --surface-muted: #23201e;
+  --foreground: var(--color-stone-100);
+  --muted-foreground: var(--color-stone-400);
+  --border: #2e2a27;
+  --border-strong: #3d3834;
+  --ring: var(--color-ember-400);
+  --accent: var(--color-ember-500);
+  --accent-foreground: #ffffff;
+  --accent-soft: rgb(232 85 58 / 0.12);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-ember-200);
+    color: var(--color-stone-900);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--surface-muted) 25%,
+      var(--border) 37%,
+      var(--surface-muted) 63%
+    );
+    background-size: 400% 100%;
+    animation: var(--animate-shimmer);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
