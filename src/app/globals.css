@@ -106,6 +106,13 @@
   --accent: var(--color-ember-500);
   --accent-foreground: #ffffff;
   --accent-soft: var(--color-ember-50);
+  /* Chart series (validated for CVD separation + contrast against the light surface) */
+  --series-created: #e8553a;
+  --series-resolved: #00a888;
+  --series-negative: #e8553a;
+  --series-neutral: #a8a29e;
+  --series-positive: #00a888;
+  --chart-grid: var(--color-stone-200);
   color-scheme: light;
 }
 
@@ -121,6 +128,13 @@
   --accent: var(--color-ember-500);
   --accent-foreground: #ffffff;
   --accent-soft: rgb(232 85 58 / 0.12);
+  /* Dark-mode steps, validated against the dark surface */
+  --series-created: #f0694d;
+  --series-resolved: #00a888;
+  --series-negative: #f0694d;
+  --series-neutral: #78716c;
+  --series-positive: #00a888;
+  --chart-grid: #2e2a27;
   color-scheme: dark;
 }
 

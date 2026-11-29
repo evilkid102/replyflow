@@ -49,13 +49,19 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "assignee_id"?: string | null,"category"?: string | null,"channel"?: Database["public"]['Enums']["conversation_channel"],"created_at"?: string,"csat_score"?: number | null,"customer_id": string,"first_response_at"?: string | null,"id"?: string,"last_message_at"?: string,"number": number,"priority"?: Database["public"]['Enums']["conversation_priority"],"resolved_at"?: string | null,"sentiment"?: Database["public"]['Enums']["sentiment"] | null,"status"?: Database["public"]['Enums']["conversation_status"],"subject": string,"summary"?: string | null,"tags"?: (string)[],"updated_at"?: string,"visitor_token_hash"?: string | null,"workspace_id": string
+                    "assignee_id"?: string | null,"category"?: string | null,"channel"?: Database["public"]['Enums']["conversation_channel"],"created_at"?: string,"csat_score"?: number | null,"customer_id": string,"first_response_at"?: string | null,"id"?: string,"last_message_at"?: string,"number"?: number,"priority"?: Database["public"]['Enums']["conversation_priority"],"resolved_at"?: string | null,"sentiment"?: Database["public"]['Enums']["sentiment"] | null,"status"?: Database["public"]['Enums']["conversation_status"],"subject": string,"summary"?: string | null,"tags"?: (string)[],"updated_at"?: string,"visitor_token_hash"?: string | null,"workspace_id": string
                   }
                   Update: {
                     "assignee_id"?: string | null,"category"?: string | null,"channel"?: Database["public"]['Enums']["conversation_channel"],"created_at"?: string,"csat_score"?: number | null,"customer_id"?: string,"first_response_at"?: string | null,"id"?: string,"last_message_at"?: string,"number"?: number,"priority"?: Database["public"]['Enums']["conversation_priority"],"resolved_at"?: string | null,"sentiment"?: Database["public"]['Enums']["sentiment"] | null,"status"?: Database["public"]['Enums']["conversation_status"],"subject"?: string,"summary"?: string | null,"tags"?: (string)[],"updated_at"?: string,"visitor_token_hash"?: string | null,"workspace_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "conversations_assignee_profiles_fkey"
+      columns: ["assignee_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "conversations_customer_id_fkey"
       columns: ["customer_id"]
 isOneToOne: false
@@ -142,6 +148,12 @@ isOneToOne: false
                   }
                   Relationships: [
                     {
+      foreignKeyName: "memberships_user_id_profiles_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "memberships_workspace_id_fkey"
       columns: ["workspace_id"]
 isOneToOne: false
@@ -321,6 +333,9 @@ isOneToOne: false
                            },
 "is_workspace_member":
 { Args: { "ws": string }; Returns: boolean
+                           },
+"search_conversations":
+{ Args: { "max_results"?: number,"q": string,"ws": string }; Returns: string[]
                            },
 "seed_demo_workspace":
 { Args: { "p_agents"?: (string)[],"p_owner": string }; Returns: string

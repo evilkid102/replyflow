@@ -88,7 +88,10 @@ export function Select({ value, onValueChange, options, placeholder, id, classNa
         aria-label={aria['aria-label']}
         className={cn(fieldBase, 'flex items-center justify-between gap-2 text-left', size === 'sm' ? 'h-8 text-[13px]' : 'h-9', className)}
       >
-        <SelectPrimitive.Value placeholder={placeholder} />
+        {/* Render the label ourselves: Radix only knows item text once the content has mounted. */}
+        <SelectPrimitive.Value placeholder={placeholder}>
+          <span className="truncate">{options.find((o) => o.value === value)?.label}</span>
+        </SelectPrimitive.Value>
         <SelectPrimitive.Icon>
           <ChevronDown className="size-4 text-muted-foreground" />
         </SelectPrimitive.Icon>

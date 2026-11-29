@@ -76,6 +76,7 @@ export const conversationUpdateSchema = z
     assigneeId: z.string().uuid().nullable(),
     tags: z.array(tag).max(20),
     category: z.string().trim().max(60).nullable(),
+    sentiment: z.enum(['positive', 'neutral', 'negative']).nullable(),
   })
   .partial()
 

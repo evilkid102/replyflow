@@ -91,7 +91,9 @@ create table public.memberships (
   user_id uuid not null references auth.users (id) on delete cascade,
   role public.member_role not null default 'agent',
   created_at timestamptz not null default now(),
-  primary key (workspace_id, user_id)
+  primary key (workspace_id, user_id),
+  -- Second FK to profiles (same id as auth.users) so PostgREST can embed member profiles.
+  constraint memberships_user_id_profiles_fkey foreign key (user_id) references public.profiles (id) on delete cascade
 );
 create index memberships_user_idx on public.memberships (user_id);
 
@@ -114,7 +116,8 @@ create table public.customers (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
   name text not null default '' check (char_length(name) <= 120),
-  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
+  -- Stored lowercase so (workspace_id, email) is a plain unique key usable for lookups/upserts.
+  email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and email = lower(email)),
   company text not null default '' check (char_length(company) <= 120),
   phone text not null default '' check (char_length(phone) <= 40),
   notes text not null default '' check (char_length(notes) <= 5000),
@@ -122,14 +125,14 @@ create table public.customers (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
-create unique index customers_workspace_email_idx on public.customers (workspace_id, lower(email));
+alter table public.customers add constraint customers_workspace_email_key unique (workspace_id, email);
 create index customers_name_trgm_idx on public.customers using gin (name extensions.gin_trgm_ops);
 
 -- ─── Conversations & messages ───────────────────────────────────────────────
 create table public.conversations (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
-  number integer not null,
+  number integer not null default 0, -- assigned by the conversations_number trigger
   customer_id uuid not null references public.customers (id) on delete cascade,
   subject text not null check (char_length(subject) between 1 and 200),
   status public.conversation_status not null default 'open',
@@ -148,7 +151,8 @@ create table public.conversations (
   resolved_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  unique (workspace_id, number)
+  unique (workspace_id, number),
+  constraint conversations_assignee_profiles_fkey foreign key (assignee_id) references public.profiles (id) on delete set null
 );
 create index conversations_ws_status_idx on public.conversations (workspace_id, status, last_message_at desc);
 create index conversations_ws_assignee_idx on public.conversations (workspace_id, assignee_id);
