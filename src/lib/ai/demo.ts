@@ -6,11 +6,6 @@ import type {
   RewriteStyle,
 } from './types'
 
-/**
- * Deterministic "Demo AI" used when no ANTHROPIC_API_KEY is configured. It uses keyword
- * heuristics and knowledge-base matching, so output is relevant but simpler than a real model.
- * The UI labels every result from this assistant as "Demo AI".
- */
 export function createDemoAssistant(): AiAssistant {
   return {
     mode: 'demo',
@@ -161,7 +156,6 @@ export function demoRewrite(text: string, style: RewriteStyle): string {
   }
 }
 
-// ─── helpers ────────────────────────────────────────────────────────────────
 function lastCustomerText(input: ConversationInput): string {
   return input.messages.filter((m) => m.author === 'customer').at(-1)?.body ?? input.subject
 }

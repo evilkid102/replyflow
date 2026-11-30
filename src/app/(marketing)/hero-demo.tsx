@@ -14,7 +14,6 @@ const LIST = [
   { name: 'Noah Schmidt', subject: 'Grinder squeaking', time: '1h' },
 ]
 
-/** Plays one scripted sequence when scrolled into view: message arrives → AI drafts → sent. */
 export function HeroDemo() {
   const ref = useRef<HTMLDivElement>(null)
   const isInView = useInView(ref, { once: true, margin: '-120px' })
@@ -22,7 +21,6 @@ export function HeroDemo() {
   const [animatedStep, setStep] = useState(0)
   const [animatedTyped, setTyped] = useState(0)
   const [run, setRun] = useState(0)
-  // Reduced motion: show the finished state directly rather than animating to it.
   const step = shouldReduce ? 4 : animatedStep
   const typed = shouldReduce ? DRAFT.length : animatedTyped
 

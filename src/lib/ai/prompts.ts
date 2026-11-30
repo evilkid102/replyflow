@@ -32,7 +32,6 @@ export function formatThread(input: ConversationInput): string {
   const thread = input.messages
     .map((m) => `${m.author === 'customer' ? 'CUSTOMER' : 'AGENT'}: ${m.body}`)
     .join('\n\n')
-  // Keep the most recent part of long threads, which matters most for the next reply.
   const recent = thread.length > MAX_THREAD_CHARS ? thread.slice(-MAX_THREAD_CHARS) : thread
   return [
     `Subject: ${input.subject}`,

@@ -12,7 +12,6 @@ import {
 
 export interface NavItem {
   label: string
-  /** Path relative to /w/[slug] */
   path: string
   icon: LucideIcon
   countKey?: 'open' | 'mine'
@@ -33,7 +32,6 @@ export const SECONDARY_NAV: NavItem[] = [
   { label: 'Settings', path: '/settings', icon: Settings },
 ]
 
-/** Human-readable breadcrumb label for a path segment. */
 export const SEGMENT_LABELS: Record<string, string> = {
   inbox: 'Inbox',
   customers: 'Customers',

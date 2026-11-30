@@ -19,13 +19,13 @@ Requirements: Node 20.11+, pnpm 9, Docker Desktop.
 
 ```bash
 pnpm install
-pnpm db:start                      # local Supabase in Docker (ports 553xx)
-pnpm db:reset                      # apply migrations + seed the demo workspace
-cp .env.example .env.local         # then paste values from `npx supabase status`
-pnpm dev                           # http://localhost:3000
+pnpm db:start
+pnpm db:reset
+cp .env.example .env.local
+pnpm dev
 ```
 
-Sign in with `demo@replyflow.test` / `demo-password-123`, or click **Explore the live demo**.
+Fill `.env.local` from `npx supabase status`, open http://localhost:3000 and sign in with `demo@replyflow.test` / `demo-password-123`, or click **Explore the live demo**.
 Local mail (password resets, invites) is visible in Mailpit at http://127.0.0.1:55324.
 
 ## Scripts

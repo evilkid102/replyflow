@@ -1,8 +1,3 @@
-/**
- * Native channel integrations. The `InboundChannel` contract (see ./types.ts) is what each adapter
- * implements; none are connected until credentials are configured and provider review completes.
- * See docs/integrations.md for the step-by-step setup for each provider.
- */
 export const INTEGRATIONS = [
   {
     id: 'gmail',

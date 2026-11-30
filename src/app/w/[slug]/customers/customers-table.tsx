@@ -29,7 +29,6 @@ export interface CustomerRow {
   conversations: number
 }
 
-// Module scope keeps features stable across renders (required by TanStack Table v9).
 const features = tableFeatures({
   rowSortingFeature,
   sortedRowModel: createSortedRowModel(),

@@ -1,10 +1,8 @@
--- ReplyFlow core schema
 -- Every tenant-owned table carries workspace_id and is protected by RLS (see next migration).
 
 create extension if not exists pg_trgm with schema extensions;
 create extension if not exists pgcrypto with schema extensions;
 
--- ─── Enums ──────────────────────────────────────────────────────────────────
 create type public.plan_tier as enum ('free', 'pro', 'business');
 create type public.member_role as enum ('owner', 'admin', 'agent');
 create type public.workspace_status as enum ('active', 'suspended');
@@ -15,7 +13,6 @@ create type public.sentiment as enum ('positive', 'neutral', 'negative');
 create type public.author_type as enum ('customer', 'agent', 'system');
 create type public.delivery_status as enum ('not_applicable', 'sent', 'failed', 'not_configured');
 
--- ─── Plan limits (single source of truth; read by the app too) ──────────────
 create table public.plan_limits (
   plan public.plan_tier primary key,
   price_monthly_cents integer not null,
@@ -34,7 +31,6 @@ insert into public.plan_limits values
   ('pro',      2900, 3,  2000,   1000, 50,   1, true,  false, false),
   ('business', 7900, 10, 10000,  5000, null, 5, true,  true,  true);
 
--- ─── Profiles ───────────────────────────────────────────────────────────────
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   email text not null,
@@ -65,7 +61,6 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
--- ─── Workspaces & membership ────────────────────────────────────────────────
 create table public.workspaces (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 2 and 80),
@@ -74,11 +69,8 @@ create table public.workspaces (
   plan public.plan_tier not null default 'free' references public.plan_limits (plan),
   status public.workspace_status not null default 'active',
   is_demo boolean not null default false,
-  -- Brand voice used by the AI assistant.
   ai_tone text not null default 'Friendly, concise and professional.' check (char_length(ai_tone) <= 500),
-  -- Secret path token for the inbound-email webhook. Rotatable.
   inbound_token text not null unique default encode(extensions.gen_random_bytes(24), 'hex'),
-  -- Public identifier for the embeddable chat widget (not a secret).
   widget_key text not null unique default encode(extensions.gen_random_bytes(12), 'hex'),
   next_conversation_number integer not null default 1,
   created_at timestamptz not null default now(),
@@ -92,7 +84,6 @@ create table public.memberships (
   role public.member_role not null default 'agent',
   created_at timestamptz not null default now(),
   primary key (workspace_id, user_id),
-  -- Second FK to profiles (same id as auth.users) so PostgREST can embed member profiles.
   constraint memberships_user_id_profiles_fkey foreign key (user_id) references public.profiles (id) on delete cascade
 );
 create index memberships_user_idx on public.memberships (user_id);
@@ -111,12 +102,10 @@ create table public.invitations (
 create unique index invitations_pending_email_idx
   on public.invitations (workspace_id, lower(email)) where accepted_at is null;
 
--- ─── Customers ──────────────────────────────────────────────────────────────
 create table public.customers (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
   name text not null default '' check (char_length(name) <= 120),
-  -- Stored lowercase so (workspace_id, email) is a plain unique key usable for lookups/upserts.
   email text not null check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and email = lower(email)),
   company text not null default '' check (char_length(company) <= 120),
   phone text not null default '' check (char_length(phone) <= 40),
@@ -128,7 +117,6 @@ create table public.customers (
 alter table public.customers add constraint customers_workspace_email_key unique (workspace_id, email);
 create index customers_name_trgm_idx on public.customers using gin (name extensions.gin_trgm_ops);
 
--- ─── Conversations & messages ───────────────────────────────────────────────
 create table public.conversations (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
@@ -144,7 +132,6 @@ create table public.conversations (
   sentiment public.sentiment,
   summary text check (char_length(summary) <= 2000),
   csat_score smallint check (csat_score between 1 and 5),
-  -- sha256 of the token the chat widget holds; lets an anonymous visitor read only their thread.
   visitor_token_hash text,
   last_message_at timestamptz not null default now(),
   first_response_at timestamptz,
@@ -177,7 +164,6 @@ create index messages_conversation_idx on public.messages (conversation_id, crea
 create index messages_ws_idx on public.messages (workspace_id, created_at);
 create index messages_body_trgm_idx on public.messages using gin (body extensions.gin_trgm_ops);
 
--- ─── Knowledge base (grounds AI replies) ────────────────────────────────────
 create table public.knowledge_articles (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
@@ -189,7 +175,6 @@ create table public.knowledge_articles (
 );
 create index knowledge_ws_idx on public.knowledge_articles (workspace_id);
 
--- ─── Usage, billing, audit ──────────────────────────────────────────────────
 create table public.usage_counters (
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
   period date not null, -- first day of the month (UTC)
@@ -220,7 +205,6 @@ create table public.activity_log (
 );
 create index activity_ws_created_idx on public.activity_log (workspace_id, created_at desc);
 
--- ─── Triggers: timestamps, numbering, SLA timestamps ────────────────────────
 create or replace function public.touch_updated_at()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -235,7 +219,6 @@ create trigger touch_customers before update on public.customers for each row ex
 create trigger touch_conversations before update on public.conversations for each row execute function public.touch_updated_at();
 create trigger touch_knowledge before update on public.knowledge_articles for each row execute function public.touch_updated_at();
 
--- Per-workspace sequential conversation numbers (#1, #2…) without leaking global volume.
 create or replace function public.assign_conversation_number()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -250,7 +233,6 @@ $$;
 create trigger conversations_number before insert on public.conversations
   for each row execute function public.assign_conversation_number();
 
--- Keep resolved_at in sync with status.
 create or replace function public.track_resolution()
 returns trigger language plpgsql set search_path = '' as $$
 begin
@@ -266,7 +248,6 @@ $$;
 create trigger conversations_resolution before insert or update of status on public.conversations
   for each row execute function public.track_resolution();
 
--- On each message: bump last_message_at, record first agent response, reopen on customer reply.
 create or replace function public.on_message_inserted()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -289,7 +270,6 @@ $$;
 create trigger messages_after_insert after insert on public.messages
   for each row execute function public.on_message_inserted();
 
--- Messages must belong to the same workspace as their conversation.
 create or replace function public.enforce_message_workspace()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -306,7 +286,6 @@ $$;
 create trigger messages_workspace_check before insert or update on public.messages
   for each row execute function public.enforce_message_workspace();
 
--- Conversation customer and assignee must belong to the conversation's workspace.
 create or replace function public.enforce_conversation_refs()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin
@@ -325,7 +304,6 @@ $$;
 create trigger conversations_refs_check before insert or update of customer_id, assignee_id, workspace_id
   on public.conversations for each row execute function public.enforce_conversation_refs();
 
--- Seat cap: enforced in the database so concurrent invites can't exceed the plan.
 create or replace function public.enforce_seat_limit()
 returns trigger language plpgsql security definer set search_path = '' as $$
 declare
@@ -350,7 +328,6 @@ $$;
 create trigger memberships_seat_limit before insert on public.memberships
   for each row execute function public.enforce_seat_limit();
 
--- A workspace must always keep its owner as an owner member.
 create or replace function public.protect_owner_membership()
 returns trigger language plpgsql security definer set search_path = '' as $$
 begin

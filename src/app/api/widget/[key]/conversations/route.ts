@@ -7,7 +7,6 @@ import { widgetStartSchema } from '@/lib/validation'
 
 const SUBJECT_MAX = 80
 
-/** Public: a website visitor starts a chat. Returns a visitor token that authorises reading the thread. */
 export async function POST(request: NextRequest, { params }: { params: Promise<{ key: string }> }) {
   try {
     if (!limiters.widget.check(`widget:${ipFromRequest(request)}`).allowed) {

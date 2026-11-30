@@ -1,4 +1,3 @@
--- Conversation search across subject, customer name/email and (non-internal) message bodies.
 -- SECURITY INVOKER: RLS limits results to the caller's workspaces.
 create or replace function public.search_conversations(ws uuid, q text, max_results integer default 200)
 returns setof uuid

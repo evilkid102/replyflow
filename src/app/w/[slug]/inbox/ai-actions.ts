@@ -20,7 +20,6 @@ const MAX_REWRITE_CHARS = 8000
 
 type AiMode = 'live' | 'demo'
 
-/** Rate limit + plan quota + error mapping shared by every AI action. */
 async function withAiBudget<T>(
   ctx: WorkspaceContext,
   fn: () => Promise<T>,
@@ -55,7 +54,6 @@ async function withAiBudget<T>(
   }
 }
 
-/** Loads the conversation context the assistant sees. Internal notes are deliberately excluded. */
 async function loadConversationInput(
   ctx: WorkspaceContext,
   conversationId: string,
@@ -111,7 +109,6 @@ export async function aiSummarize(slug: string, conversationId: string) {
     const input = await loadConversationInput(ctx, id)
     const res = await withAiBudget(ctx, () => getAssistant().summarize(input))
     if (res.ok) {
-      // Saving a summary is non-destructive and helps teammates; it's shown as AI-generated.
       const supabase = await createClient()
       await supabase
         .from('conversations')
@@ -123,7 +120,6 @@ export async function aiSummarize(slug: string, conversationId: string) {
   })
 }
 
-/** Returns a suggestion only; the agent decides whether to apply it. */
 export async function aiAnalyze(
   slug: string,
   conversationId: string,

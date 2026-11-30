@@ -25,7 +25,6 @@ const SERIES = [
   { key: 'resolved', label: 'Resolved', color: 'var(--series-resolved)' },
 ] as const
 
-/** Created vs resolved per day. Two series → legend + crosshair tooltip + accessible table. */
 export function VolumeChart({ data }: { data: VolumePoint[] }) {
   const totals = {
     created: data.reduce((s, d) => s + d.created, 0),

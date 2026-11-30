@@ -41,7 +41,6 @@ export function AppShell(props: AppShellProps) {
   const [collapsed, setCollapsed] = useStoredValue(COLLAPSE_KEY)
   const isCollapsed = collapsed === '1'
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  // Close the mobile drawer on navigation (adjusting state during render, not in an effect).
   const [lastPath, setLastPath] = useState(pathname)
   if (lastPath !== pathname) {
     setLastPath(pathname)
@@ -66,7 +65,6 @@ export function AppShell(props: AppShellProps) {
   return (
     <TooltipProvider delayDuration={300}>
       <div className="bg-background flex h-dvh overflow-hidden">
-        {/* Desktop sidebar */}
         <motion.aside
           initial={false}
           animate={{ width: isCollapsed ? 64 : 244 }}
@@ -76,7 +74,6 @@ export function AppShell(props: AppShellProps) {
           {sidebar}
         </motion.aside>
 
-        {/* Mobile drawer */}
         <AnimatePresence>
           {isMobileOpen && (
             <>

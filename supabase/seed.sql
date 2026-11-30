@@ -1,9 +1,3 @@
--- LOCAL DEVELOPMENT SEED ONLY. Never run against production.
--- Creates fictional users and rebuilds the demo workspace.
---   demo@replyflow.test   / demo-password-123   (demo workspace owner — used by "Explore demo")
---   sam@replyflow.test    / demo-password-123   (demo agent)
---   jordan@replyflow.test / demo-password-123   (demo agent)
---   admin@replyflow.test  / admin-password-123  (platform admin, no workspace)
 
 create or replace function pg_temp.make_user(p_email text, p_password text, p_name text)
 returns uuid language plpgsql as $$

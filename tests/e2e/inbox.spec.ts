@@ -23,7 +23,6 @@ test.describe('inbox workflow', () => {
     await expect(page).toHaveURL(new RegExp(`/w/${slug}/inbox/1`))
     await expect(page.getByRole('heading', { name: 'Refund for broken grinder' })).toBeVisible()
 
-    // Internal note
     await page.getByRole('tab', { name: /Note/ }).click()
     await page
       .getByRole('textbox', { name: 'Internal note' })
@@ -32,13 +31,11 @@ test.describe('inbox workflow', () => {
     await expect(page.getByText('Note added')).toBeVisible()
     await expect(page.getByRole('log').getByText('Customer is a wholesale account.')).toBeVisible()
 
-    // AI draft (Demo AI when no key) fills the composer and is labelled
     await page.getByRole('tab', { name: 'Reply' }).click()
     await page.getByRole('button', { name: /Draft/ }).click()
     await expect(page.getByText(/AI draft\. Review before sending\./)).toBeVisible()
     await expect(page.getByRole('textbox', { name: 'Reply to customer' })).toHaveValue(/Hi Jamie/)
 
-    // Send & resolve
     await page.getByRole('button', { name: 'Send & resolve' }).click()
     await expect(page.getByText('Sent and resolved')).toBeVisible()
     await expect(page.getByRole('combobox', { name: 'Status' })).toContainText('Resolved')

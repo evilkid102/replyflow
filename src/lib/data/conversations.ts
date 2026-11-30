@@ -110,7 +110,6 @@ export async function listMembers(ctx: WorkspaceContext) {
 
 export type Member = Awaited<ReturnType<typeof listMembers>>[number]
 
-/** Conversations created this calendar month (UTC), for the plan's monthly cap. */
 export async function countConversationsThisMonth(workspaceId: string): Promise<number> {
   const supabase = await createClient()
   const now = new Date()

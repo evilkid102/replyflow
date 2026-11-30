@@ -46,7 +46,6 @@ export interface ConversationInput {
 }
 
 export interface AiAssistant {
-  /** "live" calls Claude; "demo" is deterministic and clearly labelled in the UI. */
   readonly mode: 'live' | 'demo'
   draftReply(input: ConversationInput): Promise<string>
   summarize(input: ConversationInput): Promise<string>

@@ -15,10 +15,8 @@ import {
 const DEFAULT_MODEL = 'claude-opus-5-5'
 const MAX_OUTPUT_TOKENS = 4_000
 const REQUEST_TIMEOUT_MS = 45_000
-// Server-side refusal fallback: if the primary model declines, the API re-runs on a fallback model.
 const BETAS = ['server-side-fallback-2026-07-01'] as const
 
-/** Claude-backed assistant. Short drafting/classification tasks run at low effort to keep latency down. */
 export function createAnthropicAssistant(apiKey: string): AiAssistant {
   const client = new Anthropic({ apiKey, timeout: REQUEST_TIMEOUT_MS, maxRetries: 2 })
   const model = optionalEnv('ANTHROPIC_MODEL') ?? DEFAULT_MODEL

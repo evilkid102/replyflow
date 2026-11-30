@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import Link from 'next/link'
 
-/** Single-series horizontal bars (one hue, value labelled at the bar end, no legend needed). */
 export function CategoryBars({
   data,
   hrefFor,
@@ -68,7 +67,6 @@ const SENTIMENT_SEGMENTS = [
   { key: 'positive', label: 'Positive', color: 'var(--series-positive)' },
 ] as const
 
-/** Diverging split (negative · neutral · positive) as one segmented bar with labelled legend. */
 export function SentimentSplit({
   sentiment,
 }: {

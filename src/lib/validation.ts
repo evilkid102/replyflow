@@ -100,7 +100,6 @@ export const inboxFiltersSchema = z.object({
 
 export type InboxFilters = z.infer<typeof inboxFiltersSchema>
 
-// ─── Public channel payloads (untrusted input) ───────────────────────────────
 export const widgetStartSchema = z.object({
   name: z.string().trim().max(120).default(''),
   email,
@@ -120,13 +119,11 @@ export const inboundEmailSchema = z.object({
   text: z.string().trim().min(1).max(20000),
 })
 
-/** Pulls `[#123]` style references out of a subject so replies thread onto the right conversation. */
 export function parseConversationRef(subject: string): number | null {
   const match = /\[#(\d{1,9})\]/.exec(subject)
   return match ? Number(match[1]) : null
 }
 
-/** Turns a workspace name into a URL-safe slug suggestion. */
 export function slugify(name: string): string {
   const slug = name
     .toLowerCase()

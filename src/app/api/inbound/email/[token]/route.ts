@@ -11,11 +11,6 @@ import { inboundEmailSchema, parseConversationRef } from '@/lib/validation'
 
 const MAX_BODY_BYTES = 256 * 1024
 
-/**
- * Provider-agnostic inbound email webhook. The secret token in the path identifies and authorises
- * the workspace. Expects a normalised JSON payload: { fromEmail, fromName?, subject?, text }.
- * Replies whose subject contains "[#123]" from the same customer thread onto conversation 123.
- */
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ token: string }> },
@@ -40,7 +35,6 @@ export async function POST(
         .eq('number', ref)
         .eq('customers.email', email.fromEmail)
         .maybeSingle()
-      // Only thread when the sender matches the conversation's customer (prevents hijacking by guessing numbers).
       if (existing) {
         await addCustomerMessage(admin, workspace.id, existing.id, email.text)
         return json({ ok: true, conversationId: existing.id, threaded: true })

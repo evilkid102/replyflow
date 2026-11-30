@@ -35,7 +35,6 @@ export function ConversationList({
   const hrefFor = (n: number) => `/w/${slug}/inbox/${n}${query ? `?${query}` : ''}`
   const memberName = new Map(members.map((m) => [m.id, m.name]))
 
-  // j / k keyboard navigation between conversations (ignored while typing).
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       const target = e.target as HTMLElement

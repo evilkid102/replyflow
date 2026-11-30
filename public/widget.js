@@ -1,6 +1,3 @@
-/*! ReplyFlow chat widget loader. Embed with:
- *  <script src="https://YOUR-APP/widget.js" data-replyflow="WIDGET_KEY" async></script>
- */
 ;(function () {
   'use strict'
   var script = document.currentScript || document.querySelector('script[data-replyflow]')

@@ -35,7 +35,6 @@ export const viewport: Viewport = {
   ],
 }
 
-// Applies the saved theme before paint to avoid a light→dark flash.
 const THEME_SCRIPT = `try{var t=localStorage.getItem('rf-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`
 
 export default function RootLayout({ children }: { children: ReactNode }) {

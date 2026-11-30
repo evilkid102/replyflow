@@ -23,7 +23,6 @@ export function InboxFilterBar({
   const [query, setQuery] = useState(filters.q)
   const [isPending, startTransition] = useTransition()
 
-  // Filters always navigate back to the list root so the selection doesn't point at a hidden item.
   const listPath = pathname.replace(/\/inbox\/\d+$/, '/inbox')
 
   function setParam(key: string, value: string, defaultValue: string) {

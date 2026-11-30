@@ -1,8 +1,5 @@
--- Row Level Security for ReplyFlow.
--- Principle: the browser/server use the user's JWT, so these policies are the real boundary.
 -- Helper functions are SECURITY DEFINER with a pinned search_path to avoid policy recursion.
 
--- ─── Helpers ────────────────────────────────────────────────────────────────
 create or replace function public.is_workspace_member(ws uuid)
 returns boolean language sql stable security definer set search_path = '' as $$
   select exists (
@@ -35,7 +32,6 @@ returns boolean language sql stable security definer set search_path = '' as $$
   );
 $$;
 
--- ─── Enable RLS everywhere ──────────────────────────────────────────────────
 alter table public.plan_limits enable row level security;
 alter table public.profiles enable row level security;
 alter table public.workspaces enable row level security;
@@ -49,19 +45,15 @@ alter table public.usage_counters enable row level security;
 alter table public.subscriptions enable row level security;
 alter table public.activity_log enable row level security;
 
--- ─── plan_limits: public read-only reference data ───────────────────────────
 create policy plan_limits_read on public.plan_limits for select using (true);
 
--- ─── profiles ───────────────────────────────────────────────────────────────
 create policy profiles_select on public.profiles for select
   using (id = auth.uid() or public.shares_workspace_with(id) or public.is_platform_admin());
 create policy profiles_update_self on public.profiles for update
   using (id = auth.uid()) with check (id = auth.uid());
--- Users may only change their display name; is_platform_admin/email are not user-writable.
 revoke update on public.profiles from authenticated, anon;
 grant update (full_name) on public.profiles to authenticated;
 
--- ─── workspaces ─────────────────────────────────────────────────────────────
 create policy workspaces_select on public.workspaces for select
   using (public.is_workspace_member(id) or public.is_platform_admin());
 create policy workspaces_update on public.workspaces for update
@@ -69,15 +61,12 @@ create policy workspaces_update on public.workspaces for update
   with check (public.has_workspace_role(id, array['owner', 'admin']::public.member_role[]));
 create policy workspaces_delete on public.workspaces for delete
   using (owner_id = auth.uid() and not is_demo);
--- No insert policy: workspaces are created through create_workspace() below.
 -- Plan, status, tokens and ownership are never writable by tenants.
 revoke update on public.workspaces from authenticated, anon;
 grant update (name, ai_tone) on public.workspaces to authenticated;
 
--- ─── memberships ────────────────────────────────────────────────────────────
 create policy memberships_select on public.memberships for select
   using (public.is_workspace_member(workspace_id) or public.is_platform_admin());
--- Owners manage anyone; admins manage non-owner rows. Inserts happen via accept_invitation().
 create policy memberships_update on public.memberships for update
   using (
     public.has_workspace_role(workspace_id, array['owner']::public.member_role[])
@@ -96,12 +85,10 @@ create policy memberships_delete on public.memberships for delete
 revoke update on public.memberships from authenticated, anon;
 grant update (role) on public.memberships to authenticated;
 
--- ─── invitations ────────────────────────────────────────────────────────────
 create policy invitations_manage on public.invitations for all
   using (public.has_workspace_role(workspace_id, array['owner', 'admin']::public.member_role[]))
   with check (public.has_workspace_role(workspace_id, array['owner', 'admin']::public.member_role[]));
 
--- ─── tenant data: members read/write, destructive ops for owner/admin ──────
 create policy customers_select on public.customers for select using (public.is_workspace_member(workspace_id));
 create policy customers_insert on public.customers for insert with check (public.is_workspace_member(workspace_id));
 create policy customers_update on public.customers for update
@@ -115,20 +102,17 @@ create policy conversations_update on public.conversations for update
   using (public.is_workspace_member(workspace_id)) with check (public.is_workspace_member(workspace_id));
 create policy conversations_delete on public.conversations for delete
   using (public.has_workspace_role(workspace_id, array['owner', 'admin']::public.member_role[]));
--- Numbering, widget tokens, CSAT (customer-provided) and workspace are not agent-editable.
 revoke update on public.conversations from authenticated, anon;
 grant update (subject, status, priority, assignee_id, tags, category, sentiment, summary)
   on public.conversations to authenticated;
 
 create policy messages_select on public.messages for select using (public.is_workspace_member(workspace_id));
--- Agents can only post as themselves; customer messages arrive via server-side channels.
 create policy messages_insert on public.messages for insert
   with check (
     public.is_workspace_member(workspace_id)
     and author_type in ('agent', 'system')
     and (author_id = auth.uid() or author_type = 'system')
   );
--- Messages are an immutable record: no update/delete policies for tenants.
 
 create policy knowledge_select on public.knowledge_articles for select using (public.is_workspace_member(workspace_id));
 create policy knowledge_write on public.knowledge_articles for insert
@@ -139,7 +123,6 @@ create policy knowledge_update on public.knowledge_articles for update
 create policy knowledge_delete on public.knowledge_articles for delete
   using (public.has_workspace_role(workspace_id, array['owner', 'admin']::public.member_role[]));
 
--- workspace_id is immutable for tenants (prevents moving rows between workspaces).
 revoke update on public.customers from authenticated, anon;
 grant update (name, email, company, phone, notes, tags) on public.customers to authenticated;
 revoke update on public.knowledge_articles from authenticated, anon;
@@ -153,9 +136,7 @@ create policy activity_select on public.activity_log for select
 create policy activity_insert on public.activity_log for insert
   with check (public.is_workspace_member(workspace_id) and actor_id = auth.uid());
 
--- ─── RPCs for operations that must be atomic or cross tenant boundaries ────
 
--- Create a workspace and the owner membership in one transaction, enforcing the owner's cap.
 create or replace function public.create_workspace(p_name text, p_slug text)
 returns public.workspaces
 language plpgsql security definer set search_path = '' as $$
@@ -169,7 +150,6 @@ begin
     raise exception 'not authenticated' using errcode = '42501';
   end if;
   select count(*) into owned from public.workspaces where owner_id = uid and not is_demo;
-  -- The cap is the best plan any of the user's workspaces is on (multi-brand is a Business feature).
   select coalesce(max(pl.workspaces_per_owner), 1) into cap
     from public.workspaces w join public.plan_limits pl on pl.plan = w.plan
    where w.owner_id = uid and not w.is_demo;
@@ -185,7 +165,6 @@ begin
 end;
 $$;
 
--- Accept an invitation addressed to the signed-in user's email.
 create or replace function public.accept_invitation(p_token text)
 returns uuid
 language plpgsql security definer set search_path = '' as $$
@@ -217,7 +196,6 @@ begin
 end;
 $$;
 
--- Look up an invitation's public details for the accept page (no secrets returned).
 create or replace function public.get_invitation(p_token text)
 returns table (workspace_name text, email text, role public.member_role, expired boolean)
 language sql stable security definer set search_path = '' as $$
@@ -226,7 +204,6 @@ language sql stable security definer set search_path = '' as $$
    where i.token = p_token;
 $$;
 
--- Atomically consume one AI action if the workspace is under its monthly cap.
 create or replace function public.consume_ai_action(ws uuid)
 returns table (allowed boolean, used integer, cap integer)
 language plpgsql security definer set search_path = '' as $$
@@ -254,7 +231,6 @@ begin
 end;
 $$;
 
--- Only expose RPCs to signed-in users.
 revoke execute on function public.create_workspace(text, text) from public, anon;
 revoke execute on function public.accept_invitation(text) from public, anon;
 revoke execute on function public.consume_ai_action(uuid) from public, anon;

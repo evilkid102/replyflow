@@ -5,11 +5,9 @@ import { headers } from 'next/headers'
 const MINUTE = 60_000
 const DEFAULT_AUTH_ATTEMPTS = 10
 
-/** Auth attempts per IP per 10 minutes. Override only for automated test environments. */
 const authLimit =
   Number(optionalEnv('AUTH_RATE_LIMIT') ?? DEFAULT_AUTH_ATTEMPTS) || DEFAULT_AUTH_ATTEMPTS
 
-/** Per-instance limiters (see shared-utils docs for multi-instance deployments). */
 export const limiters = {
   auth: createRateLimiter({ limit: authLimit, windowMs: 10 * MINUTE }),
   passwordReset: createRateLimiter({ limit: 5, windowMs: 60 * MINUTE }),

@@ -18,7 +18,6 @@ const BUBBLES = [
   { who: 'Maya · Customer', text: 'Perfect, thank you so much!', side: 'left' as const },
 ]
 
-/** Decorative product glimpse on auth pages. Hidden on small screens and from screen readers. */
 export function AuthShowcase() {
   const shouldReduce = useReducedMotion()
   return (

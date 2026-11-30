@@ -15,7 +15,6 @@ interface InboxViewProps {
   children: ReactNode
 }
 
-/** Two-pane inbox: list on the left, conversation (or empty state) on the right. */
 export async function InboxView({ slug, searchParams, activeNumber, children }: InboxViewProps) {
   const ctx = await getWorkspaceContext(slug)
   const filters = inboxFiltersSchema.parse({

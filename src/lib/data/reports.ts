@@ -33,7 +33,6 @@ function rangeBounds(days: number, offsetDays = 0) {
   return { from_ts: from.toISOString(), to_ts: to.toISOString() }
 }
 
-/** Current period plus the previous period of the same length, for trend deltas. */
 export async function getOverview(
   ctx: WorkspaceContext,
   days: number,
@@ -89,7 +88,6 @@ export async function getAgentPerformance(ctx: WorkspaceContext, days: number) {
   }))
 }
 
-/** Percent change between periods, or null when the previous period is zero/absent. */
 export function percentChange(current: number | null, previous: number | null): number | null {
   if (current === null || previous === null || previous === 0) return null
   return ((current - previous) / previous) * 100

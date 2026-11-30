@@ -43,7 +43,6 @@ export function ChatWidget({
   widgetKey: string
   workspaceName: string
 }) {
-  // '' on the server means "not yet known", so nothing renders until the client reads storage.
   const [stored, setStored] = useStoredValue(storageKey(widgetKey), '')
   const isRestored = stored !== ''
   const session = parseSession(stored)
@@ -188,7 +187,6 @@ function Thread({
   }, [load])
 
   useEffect(() => {
-    // Braces matter: newer browsers return a Promise from scrollIntoView, which React rejects as a cleanup.
     void endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }, [messages.length])
 

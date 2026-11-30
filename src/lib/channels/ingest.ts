@@ -89,7 +89,6 @@ interface NewConversationInput {
   visitorTokenHash?: string
 }
 
-/** Creates a customer conversation from a public channel, enforcing the plan's monthly cap. */
 export async function startConversation(
   admin: Admin,
   input: NewConversationInput,

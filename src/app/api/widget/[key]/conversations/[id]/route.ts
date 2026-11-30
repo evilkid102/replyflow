@@ -19,7 +19,6 @@ const bodySchema = z.object({
 
 type Admin = ReturnType<typeof createAdminClient>
 
-/** Loads a conversation only if the visitor token matches. Same 404 for missing and forbidden. */
 async function authorise(admin: Admin, key: string, id: string, token: string) {
   const workspace = await workspaceByWidgetKey(admin, key)
   if (!z.string().uuid().safeParse(id).success)
@@ -69,7 +68,6 @@ export async function GET(
   }
 }
 
-/** Public: the visitor sends a follow-up message or a satisfaction rating. */
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ key: string; id: string }> },

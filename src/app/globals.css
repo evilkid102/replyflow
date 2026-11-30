@@ -1,11 +1,5 @@
 @import 'tailwindcss';
 
-/*
- * ReplyFlow design system
- * Personality: calm, warm, fast. Ember coral accent on warm stone neutrals, deep ink navigation.
- * All colours are tokens; components never hard-code hex values.
- */
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
@@ -13,7 +7,6 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
 
-  /* Ember: brand accent */
   --color-ember-50: #fff4f0;
   --color-ember-100: #ffe5db;
   --color-ember-200: #ffc8b4;
@@ -25,7 +18,6 @@
   --color-ember-800: #8c2b1b;
   --color-ember-900: #73271a;
 
-  /* Ink: navigation surfaces */
   --color-ink-800: #1f1c1a;
   --color-ink-900: #161412;
   --color-ink-950: #0e0d0c;
@@ -93,7 +85,6 @@
   }
 }
 
-/* Semantic tokens: light */
 :root {
   --background: var(--color-stone-50);
   --surface: #ffffff;
@@ -106,7 +97,6 @@
   --accent: var(--color-ember-500);
   --accent-foreground: #ffffff;
   --accent-soft: var(--color-ember-50);
-  /* Chart series (validated for CVD separation + contrast against the light surface) */
   --series-created: #e8553a;
   --series-resolved: #00a888;
   --series-negative: #e8553a;
@@ -128,7 +118,6 @@
   --accent: var(--color-ember-500);
   --accent-foreground: #ffffff;
   --accent-soft: rgb(232 85 58 / 0.12);
-  /* Dark-mode steps, validated against the dark surface */
   --series-created: #f0694d;
   --series-resolved: #00a888;
   --series-negative: #f0694d;

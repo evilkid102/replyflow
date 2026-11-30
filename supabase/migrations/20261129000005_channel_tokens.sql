@@ -1,4 +1,3 @@
--- Rotating the inbound-email secret invalidates any leaked webhook URL. Owners/admins only.
 create or replace function public.rotate_inbound_token(ws uuid)
 returns text
 language plpgsql security definer set search_path = '' as $$

@@ -1,10 +1,5 @@
 import type { NextConfig } from 'next'
 
-/**
- * Cache Components is intentionally OFF. Nearly every ReplyFlow page is per-user, per-workspace
- * data behind auth, so the classic dynamic model is simpler and less error-prone for maintainers.
- * See docs/architecture.md → "Rendering & caching".
- */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

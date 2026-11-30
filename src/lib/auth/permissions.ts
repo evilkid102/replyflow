@@ -21,7 +21,6 @@ export function can(role: MemberRole, capability: Capability): boolean {
   return (CAPABILITIES[capability] as readonly MemberRole[]).includes(role)
 }
 
-/** Capabilities that are disabled in the shared public demo workspace. */
 const DEMO_BLOCKED: readonly Capability[] = [
   'workspace.delete',
   'team.manage',

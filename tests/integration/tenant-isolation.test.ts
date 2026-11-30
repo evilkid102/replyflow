@@ -9,10 +9,6 @@ import {
   type TestUser,
 } from './helpers'
 
-/**
- * Proves workspace isolation and permission rules at the database level (RLS + grants + triggers),
- * independent of any application code. Each user talks to Postgres with their own JWT.
- */
 describe.skipIf(!hasDatabase)('tenant isolation & permissions (RLS)', () => {
   let alice: TestUser
   let bob: TestUser
@@ -176,7 +172,6 @@ describe.skipIf(!hasDatabase)('tenant isolation & permissions (RLS)', () => {
         .from('knowledge_articles')
         .insert({ workspace_id: wsB.id, title: 'Owner article', body: 'x' })
       expect(asOwner.error).toBeNull()
-      // Agents can still read articles (they ground AI drafts).
       const { data } = await dave.client
         .from('knowledge_articles')
         .select('id')
@@ -192,7 +187,7 @@ describe.skipIf(!hasDatabase)('tenant isolation & permissions (RLS)', () => {
       Array.from({ length: 25 }, () => alice.client.rpc('consume_ai_action', { ws: wsA.id })),
     )
     const allowed = results.filter((r) => r.data?.[0]?.allowed).length
-    expect(allowed).toBe(20) // Free plan cap, even under concurrency
+    expect(allowed).toBe(20)
   })
 
   test('a non-member cannot consume another workspace’s AI quota', async () => {

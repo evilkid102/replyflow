@@ -1,4 +1,3 @@
--- Reporting functions (SECURITY INVOKER: RLS applies, so callers only see their own workspace).
 
 create or replace function public.workspace_overview(ws uuid, from_ts timestamptz, to_ts timestamptz)
 returns jsonb
@@ -75,8 +74,6 @@ grant execute on function public.conversation_volume(uuid, timestamptz, timestam
 grant execute on function public.agent_performance(uuid, timestamptz, timestamptz) to authenticated;
 grant execute on function public.category_breakdown(uuid, timestamptz, timestamptz) to authenticated;
 
--- ─── Demo workspace seeder ──────────────────────────────────────────────────
--- Rebuilds the public demo workspace for a fictional business. Used by local seed.sql and by
 -- the production reset cron (service role only). All names are fictional.
 create or replace function public.seed_demo_workspace(p_owner uuid, p_agents uuid[] default '{}')
 returns uuid
@@ -130,7 +127,6 @@ begin
   end loop;
   agent_ids := array_prepend(p_owner, coalesce(p_agents, '{}'));
 
-  -- Customers
   for i in 1..36 loop
     insert into public.customers (workspace_id, name, email, company, tags)
     values (
@@ -145,7 +141,6 @@ begin
     cust_ids := cust_ids || cust_id;
   end loop;
 
-  -- Knowledge base
   insert into public.knowledge_articles (workspace_id, title, body, created_by) values
     (ws_id, 'Shipping times & costs', 'Domestic standard: 2–4 business days, free over $50, otherwise $7. Express: next business day, $14. New Zealand: $14, 5–8 days, free over $90. We roast Monday–Thursday and ship within 7 days of roasting.', p_owner),
     (ws_id, 'Subscriptions: pause, skip, cancel', 'Customers can pause for up to 3 months, skip a delivery, or cancel anytime under Account → Subscriptions. No cancellation fees. Agents may pause on a customer''s behalf.', p_owner),
@@ -153,7 +148,6 @@ begin
     (ws_id, 'Equipment warranty', 'All grinders and brewers carry a 12-month warranty. Send a prepaid return label; ship the replacement once the return is scanned.', p_owner),
     (ws_id, 'Wholesale & corporate', 'Wholesale tiers from 10kg/week with free delivery. Corporate gift boxes from $32 each with custom cards; 10 business days lead time.', p_owner);
 
-  -- Conversations across the last 30 days
   n_scen := jsonb_array_length(scenarios);
   for i in 1..72 loop
     s := (i * 5) % n_scen;
@@ -182,7 +176,6 @@ begin
     insert into public.messages (workspace_id, conversation_id, author_type, body, created_at)
     values (ws_id, conv_id, 'customer', sc ->> 'c', started);
 
-    -- Open conversations with i <= 6 have no reply yet (shows "awaiting first response").
     if not (v_status = 'open' and i <= 6) then
       replied := started + (interval '4 minutes' + random() * interval '5 hours');
       if replied > now() then replied := now() - interval '1 minute'; end if;

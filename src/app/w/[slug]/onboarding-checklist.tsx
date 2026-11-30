@@ -40,9 +40,7 @@ const STEP_COPY: Array<{ key: keyof Steps; title: string; body: string; path: st
   },
 ]
 
-/** First-run guidance. Hides itself when complete or dismissed. */
 export function OnboardingChecklist({ slug, steps }: { slug: string; steps: Steps }) {
-  // Hidden on the server; animates in after hydration unless previously dismissed (no flash).
   const [dismissed, setDismissed] = useStoredValue(`rf-checklist-dismissed:${slug}`, '1')
   const isDismissed = dismissed === '1'
 

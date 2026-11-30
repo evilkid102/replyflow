@@ -24,7 +24,6 @@ export async function sendReply(slug: string, input: unknown) {
       .single()
     if (error) throw error
 
-    // Email delivery happens before the insert because messages are immutable once written.
     let delivery: DeliveryOutcome | 'not_applicable' = 'not_applicable'
     if (!values.isInternal && conversation.channel === 'email' && conversation.customers?.email) {
       delivery = ctx.workspace.is_demo
@@ -62,7 +61,6 @@ export async function sendReply(slug: string, input: unknown) {
         metadata: { number: conversation.number, actorName: ctx.user.fullName },
       })
     } else if (!values.isInternal && conversation.status === 'open') {
-      // Replying hands the ball to the customer.
       await supabase.from('conversations').update({ status: 'pending' }).eq('id', conversation.id)
     }
 
@@ -126,7 +124,6 @@ export async function updateConversation(slug: string, conversationId: string, p
   })
 }
 
-/** Agent-initiated (outbound) conversation, e.g. following up a phone call. */
 export async function createConversation(slug: string, input: unknown) {
   return runWorkspaceAction(slug, 'inbox.create', async (ctx) => {
     const values = newConversationSchema.parse(input)
